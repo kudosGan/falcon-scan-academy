@@ -1,6 +1,7 @@
-"""Checks the tutorial before it is published.
+"""Checks the tutorial before it is published. Run "npm run build" as well: it type-checks the components.
 
-    python tools/check.py                              the website itself: it builds, and every link, picture and anchor exists
+    python tools/check.py                              the lessons: every chapter has its page, every picture, download and
+                                                       section link exists, and every .tsx component has its .css file
     python tools/check.py --app "../Automation Scan"   also: practice files still give the numbers the lessons promise,
                                                        and lessons whose app files changed are listed
     python tools/check.py --app ... --reviewed         record that the listed lessons have been reviewed and are up to date
@@ -15,27 +16,35 @@ import pathlib
 import re
 import sys
 
-from build import ROOT, build
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+SRC = ROOT / "src"
+
+
+def read(path: pathlib.Path) -> str:
+    return path.read_text(encoding="utf-8")
 
 
 def site_problems() -> list[str]:
-    out = build()
-    pages = {p.name: p.read_text(encoding="utf-8") for p in out.glob("*.html")}
-    anchors = {name: set(re.findall(r'\bid="([^"]+)"', text)) for name, text in pages.items()}
     problems = []
-    for name, text in pages.items():
-        for link in re.findall(r'\b(?:href|src)="([^"]+)"', text):
-            if re.match(r"(https?:|mailto:)", link):
-                continue
-            target, _, anchor = link.partition("#")
-            target = target or name
-            if not (out / target).is_file():
-                problems.append(f"{name}: missing file {link}")
-            elif anchor and anchor not in anchors.get(target, set()):
-                problems.append(f"{name}: no heading for {link}")
-        for img in re.findall(r"<img\b[^>]*>", text):
-            if " alt=" not in img:
-                problems.append(f"{name}: picture without a text description: {img[:60]}")
+    chapters = read(SRC / "data" / "chapters.ts")
+    ready = re.findall(r'chapter\("([^"]+)",[^\n]*?, true(?:, "[^"]*")?\)', chapters)
+    registry = dict(re.findall(r'"([^"]+)": (\w+),', read(SRC / "lessons" / "index.ts")))
+    problems += [f"chapter '{slug}' is marked ready but has no lesson in src/lessons/index.ts" for slug in ready if slug not in registry]
+    problems += [f"lesson '{slug}' is registered but its chapter is not marked ready" for slug in registry if slug not in ready]
+    for slug, name in registry.items():
+        file = SRC / "lessons" / f"{name}.tsx"
+        if not file.is_file():
+            problems.append(f"missing {file.name}")
+            continue
+        text = read(file)
+        ids = set(re.findall(r'<Heading id="([^"]+)"', text))
+        problems += [f"{file.name}: no heading for section '{x}'" for x in re.findall(r'<SectionLink section="([^"]+)"', text) if x not in ids]
+        problems += [f"{file.name}: missing picture {x}" for x in re.findall(r'<Figure image="([^"]+)"', text) if not (ROOT / "public" / "img" / x).is_file()]
+        problems += [f"{file.name}: missing download {x}" for x in re.findall(r'file: "([^"]+)"', text) if not (ROOT / "public" / "practice" / x).is_file()]
+    for tsx in list((SRC / "components").glob("*.tsx")) + list((SRC / "pages").glob("*.tsx")):
+        css = tsx.with_suffix(".css")
+        if not css.is_file() or f'import "./{css.name}";' not in read(tsx):
+            problems.append(f"{tsx.name}: its own {css.name} is missing or not imported")
     return problems
 
 
@@ -46,7 +55,7 @@ def practice_problems(app: pathlib.Path, expected: dict) -> list[str]:
 
     problems = []
     for name, want in expected.items():
-        path = ROOT / name
+        path = ROOT / "public" / name
         if path.suffix == ".zip":
             items = [(f["filename"], f["content"]) for f in extract_solution(path.read_bytes())["flows"]]
         else:

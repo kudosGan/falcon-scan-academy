@@ -15,7 +15,7 @@ import { fileURLToPath } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const APP = path.resolve(process.argv[2] ?? path.join(ROOT, "..", "Automation Scan"));
-const OUT = path.join(ROOT, "assets", "img");
+const OUT = path.join(ROOT, "public", "img");
 const SITE = "http://localhost:5199";
 const DEBUG_PORT = 9333;
 const WIDTH = 1366, HEIGHT = 850;
@@ -90,7 +90,7 @@ async function shot(name) {
   console.log("  took", name);
 }
 const go = async (url) => { await send("Page.navigate", { url: SITE + url }); await sleep(900); await evaluate(HELPERS); };
-const practice = (name) => path.join(ROOT, "practice", name);
+const practice = (name) => path.join(ROOT, "public", "practice", name);
 
 async function newApplication(type, name, file, shots = {}) {
   await click(".wiz-radio", type);

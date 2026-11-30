@@ -6,20 +6,26 @@ Chapters 1 to 5 are written. Chapters 6 to 13 are listed on the site as coming s
 
 ## See it on your computer
 
-    python tools/build.py
+Needs Node 22 or later.
 
-Then open `site/index.html` in a browser.
+    npm install
+    npm run dev          # http://localhost:5300, updates as you edit
+
+`npm run build` type-checks and builds the website into `dist/`.
 
 ## What is where
 
+It is a React + TypeScript site built with Vite. Each component and page has its `.css` file beside its `.tsx` file.
+
 | Folder or file | What it is |
 |---|---|
-| `site.json` | The chapter list. Set `ready` to show a chapter; add a `video` id when there is a video |
-| `lessons/` | One HTML file per chapter |
-| `assets/` | Style, script and screenshots |
-| `practice/` | Made-up practice files. Every credential in them is fake |
+| `src/data/chapters.ts` | The chapter list. Set `ready` to show a chapter; add a `video` id when there is a video |
+| `src/lessons/` | One `.tsx` file per lesson, listed in `index.ts` |
+| `src/components/` | The building blocks: menu, search, tip and warning boxes, figures, tables, questions |
+| `src/pages/` | Home, lesson and "not found" pages |
+| `public/img/`, `public/practice/` | Screenshots, and made-up practice files. Every credential in them is fake |
 | `features.json` | Which app files each lesson describes, and the results the practice files should give |
-| `tools/` | Build, check, practice-file and screenshot scripts |
+| `tools/` | Check, practice-file and screenshot scripts |
 
 ## When Falcon Scan changes
 
@@ -27,14 +33,14 @@ Then open `site/index.html` in a browser.
 
 1. Read each lesson the check lists, and correct it.
 2. If screens changed, retake the pictures: `node tools/screenshots.mjs` (it uses a temporary demo copy of the app).
-3. Look through the pictures, then build and read the changed pages.
+3. Look through the pictures, then read the changed pages with `npm run dev`.
 4. Record the review: run the check again with `--reviewed`, then once more without it.
 
 The check notices changed files. It cannot tell whether the words are still right; a person has to read them.
 
 ## Videos
 
-Videos are optional and none are included yet. Put the 11-character YouTube id in a chapter's `video` field in `site.json`.
+Videos are optional and none are included yet. Put the 11-character YouTube id in a chapter's `video` value in `src/data/chapters.ts`.
 While it is empty, the lesson shows nothing in its place.
 
 ## Rules for content

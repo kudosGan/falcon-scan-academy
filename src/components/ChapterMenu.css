@@ -1,0 +1,10 @@
+.chapter-menu p { margin:18px 6px 4px; font-weight:700; font-size:12px; letter-spacing:.04em; text-transform:uppercase; color:var(--muted); }
+.chapter-menu ol { list-style:none; margin:0; padding:0; }
+.chapter-menu .home, .chapter-menu .item { display:block; padding:6px 8px; border-radius:6px; text-decoration:none; color:var(--text); }
+.chapter-menu .home { margin-top:10px; }
+.chapter-menu a:hover { background:#e7edf7; }
+.chapter-menu a.on { background:#fff; box-shadow:inset 3px 0 0 var(--cyan); font-weight:600; }
+.chapter-menu .item { padding-left:34px; text-indent:-26px; }
+.chapter-menu .item span { display:inline-block; min-width:26px; text-indent:0; color:var(--muted); }
+.chapter-menu .item.soon { color:#8a93a5; }
+.chapter-menu em { font-size:12px; }

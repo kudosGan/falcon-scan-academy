@@ -1,0 +1,6 @@
+.search input { width:100%; padding:8px 10px; border:1px solid var(--line); border-radius:6px; font:inherit; }
+.search ul { list-style:none; margin:8px 0 0; padding:0; }
+.search a { display:block; padding:6px 8px; border-radius:6px; text-decoration:none; color:var(--text); }
+.search a:hover { background:#e7edf7; }
+.search small { display:block; color:var(--muted); }
+.search .none { padding:6px 8px; color:var(--muted); }

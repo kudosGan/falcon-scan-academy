@@ -1,0 +1,6 @@
+.callout { margin:18px 0; padding:10px 16px; border:1px solid; border-left-width:5px; border-radius:6px; }
+.callout-title { display:block; }
+.callout.tip { background:#f0f9f2; border-color:#3c9a56; }
+.callout.warn { background:#fff8ec; border-color:#d98a12; }
+.callout.check { background:#eef7fd; border-color:var(--cyan); }
+.callout.goal { background:var(--soft); border-color:#8794ad; }

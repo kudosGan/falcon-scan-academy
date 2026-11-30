@@ -1,0 +1,12 @@
+.skip { position:absolute; left:-999px; }
+.skip:focus { left:8px; top:8px; z-index:20; background:#fff; padding:6px 10px; }
+.layout { display:flex; align-items:flex-start; }
+.sidebar { position:sticky; top:57px; flex:0 0 300px; height:calc(100vh - 57px); overflow:auto; padding:14px 12px 30px; background:var(--soft); border-right:1px solid var(--line); font-size:14px; }
+.content { flex:1; min-width:0; max-width:900px; padding:22px 36px 60px; outline:none; }
+@media (max-width: 880px) {
+  .layout { display:block; }
+  .sidebar { display:none; position:static; width:100%; height:auto; }
+  .sidebar.open { display:block; }
+  .content { padding:18px 16px 50px; }
+}
+@media print { .sidebar { display:none; } .content { max-width:none; padding:0; } }

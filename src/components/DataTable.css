@@ -1,0 +1,4 @@
+.data-table { overflow-x:auto; }
+.data-table table { width:100%; border-collapse:collapse; margin:12px 0; font-size:14.5px; }
+.data-table th, .data-table td { border:1px solid var(--line); padding:7px 10px; text-align:left; vertical-align:top; }
+.data-table th { background:#eef1f7; }

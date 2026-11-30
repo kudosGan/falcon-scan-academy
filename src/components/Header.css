@@ -1,0 +1,5 @@
+.header { position:sticky; top:0; z-index:10; display:flex; align-items:center; justify-content:space-between; padding:8px 18px; background:var(--navy); border-bottom:3px solid var(--cyan); }
+.header .brand { display:flex; align-items:center; gap:10px; color:#fff; font-weight:700; text-decoration:none; font-size:18px; }
+.menu-button { display:none; background:none; border:1px solid #fff; color:#fff; border-radius:4px; padding:5px 12px; font:inherit; cursor:pointer; }
+@media (max-width: 880px) { .menu-button { display:block; } }
+@media print { .header { display:none; } }

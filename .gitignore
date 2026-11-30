@@ -1,4 +1,6 @@
-site/
+node_modules/
+dist/
 __pycache__/
-assets/img/_failure.png
+public/img/_failure.png
+*.tsbuildinfo
 .env

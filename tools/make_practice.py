@@ -2,6 +2,8 @@
 
     python tools/make_practice.py
 
+They are written to public/practice/.
+
 practice/model-driven-risky.zip   a claims app with deliberate mistakes
 practice/model-driven-fixed.zip   the same app with the mistakes corrected
 
@@ -12,7 +14,7 @@ import json
 import pathlib
 import zipfile
 
-OUT = pathlib.Path(__file__).resolve().parents[1] / "practice"
+OUT = pathlib.Path(__file__).resolve().parents[1] / "public" / "practice"
 
 RISKY_SCRIPT = '''function onLoad(executionContext) {
   var apiKey = "Zq8mK2vXp9Lr4TnB7wYc";

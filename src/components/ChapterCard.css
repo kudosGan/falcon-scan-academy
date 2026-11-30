@@ -1,0 +1,6 @@
+.chapter-card { display:flex; flex-direction:column; gap:4px; border:1px solid var(--line); border-radius:8px; padding:12px 14px; text-decoration:none; color:var(--text); }
+a.chapter-card:hover { border-color:var(--cyan); box-shadow:0 4px 14px rgba(6,20,42,.1); }
+.chapter-card small { color:var(--muted); }
+.chapter-card span { font-size:14px; color:var(--muted); }
+.chapter-card.soon { background:var(--soft); }
+.chapter-card em { font-size:12.5px; color:#8a93a5; }

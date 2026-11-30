@@ -45,8 +45,8 @@ export const QUIZZES: Record<string, QuizQuestion[]> = {
       "A key that was in a script must be treated as stolen."),
   ],
   "power-automate": [
-    q("You upload a flow's Export ▸ Package (.zip) file as it is. What happens?", ["Every flow in it is scanned", "No flow is found, so nothing was scanned", "It is converted into a solution"], 1,
-      "Unzip it and upload definition.json, or export a solution."),
+    q("Falcon Scan warns that nothing in your .zip could be read. What does that mean?", ["The flows are safe", "Nothing in it was scanned", "It was scanned and had no findings"], 1,
+      "Check the file you downloaded, and make sure your flow is listed after you add it."),
     q("Which of these can auto-fix change?", ["A typed secret", "Who may start the flow", "A typed http:// address"], 2,
       "Auto-fix is limited to a few mechanical changes, made in a copy."),
     q("After your fix, a new External HTTP call finding appears where Unencrypted HTTP call was. What does it mean?", ["Your change made the flow less safe", "The call is encrypted now, and the destination still needs approval", "The scanner is broken"], 1,

@@ -49,7 +49,7 @@ export default function Troubleshooting() {
       <DataTable
         head={["Problem", "Likely cause and fix"]}
         rows={[
-          ["A Power Automate package .zip gives no flow", <>That kind of package is not read yet. Unzip it and add <code>definition.json</code> (chapter 6).</>],
+          ["A warning says nothing could be read, or a file type is not supported", <>That file was not scanned. Check that it is the right export (see Help Hint). For a flow package, you can also unzip it and add <code>definition.json</code> (chapter 6).</>],
           ["The file is not recognised", "Check it is a supported export, not a screenshot, document or YAML file. Help Hint shows which file each product needs."],
           [<>"… is not valid JSON"</>, "The file is damaged or is not JSON. Export it again, and do not edit it by hand."],
           ["Parts of a model-driven app are missing", "Add them to the solution and export again. Canvas apps, compiled plug-in code and classic workflows are not analysed."],

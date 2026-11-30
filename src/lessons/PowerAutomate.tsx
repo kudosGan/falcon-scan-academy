@@ -44,13 +44,9 @@ export default function PowerAutomate() {
         <li>Choose <b>Export solution</b>, follow the prompts, then <b>Download</b>. Keep the file zipped.</li>
       </ol>
       <h3>If you only have a flow's package download</h3>
-      <p>On a flow's page, <b>Export &#9656; Package (.zip)</b> makes a different kind of file.</p>
-      <ol>
-        <li>Unzip it.</li>
-        <li>Open the folders <code>Microsoft.Flow</code>, then <code>flows</code>, then the flow's folder.</li>
-        <li>Give Falcon Scan the <code>definition.json</code> file you find there.</li>
-      </ol>
-      <Callout kind="warn" title="The package .zip itself is not read yet">If you upload it as it is, Falcon Scan finds no flow in it. That does not mean the flow is safe: nothing was scanned.</Callout>
+      <p>On a flow's page, <b>Export &#9656; Package (.zip)</b> makes a different kind of file. Give it to Falcon Scan as it is: there is no need to unzip it. Then check that your flow is listed.</p>
+      <p>Package reading has been tested on made-up packages, not yet on a real export. If your flow is not listed, unzip the file, open <code>Microsoft.Flow</code>, then <code>flows</code>, then the flow's folder, and give Falcon Scan the <code>definition.json</code> file.</p>
+      <Callout kind="warn" title="A warning means nothing was scanned">If Falcon Scan says that nothing in a file could be read, or that a file type is not supported, that file was not checked. It does not mean the flow is safe.</Callout>
       <Callout kind="warn" title="Protect the file">A flow definition can hold internal addresses, email addresses and secrets. Scan only flows you are allowed to review, and do not share the file or paste its contents into chats.</Callout>
 
       <Heading id="practice">Practice: the order flows</Heading>
@@ -174,7 +170,7 @@ export default function PowerAutomate() {
       </ul>
 
       <Callout kind="check" title="Check yourself">
-        <Question ask={<>You uploaded a flow's package <code>.zip</code> and saw no findings. Is the flow safe?</>}><p>You cannot tell. The package is not read yet, so check that a flow was actually listed. Unzip it and upload <code>definition.json</code>.</p></Question>
+        <Question ask={<>You uploaded a <code>.zip</code> and saw a warning that nothing could be read. Is the flow safe?</>}><p>You cannot tell: nothing was scanned. Check that you downloaded the right file, and that your flow is listed after you add it.</p></Question>
         <Question ask="You ran auto-fix. Is the flow in Power Automate fixed?"><p>No. Auto-fix only makes a copy. Somebody has to review it and make the change in Power Automate.</p></Question>
         <Question ask="After auto-fix, the typed key is still in the copy. Why?"><p>Auto-fix does not guess where secrets should be kept. A person has to replace the key and move it to a safe place.</p></Question>
       </Callout>

@@ -56,11 +56,11 @@
     "backend/platforms.py": "5c47e1163a3387ca",
     "backend/scanner.py": "f0010410c9c765f7",
     "frontend/src/components/workbench/FindingsPanel.tsx": "90a259952e2269d3",
-    "frontend/src/components/workbench/HelpHintTab.tsx": "9a27f1e91d3d28a9",
+    "frontend/src/components/workbench/HelpHintTab.tsx": "d47db81569120497",
     "frontend/src/components/workbench/NewApplicationWizard.tsx": "e14b663465415b4e",
     "frontend/src/components/workbench/PropertiesTab.tsx": "73e774304c67afe0",
     "frontend/src/components/workbench/WelcomeTab.tsx": "613e430143ab517d",
-    "frontend/src/data/helpHints.ts": "0e0c0da6564f69b5",
+    "frontend/src/data/helpHints.ts": "92473c0c61e5709b",
     "frontend/src/pages/Login.tsx": "1aa83aaa33e12451",
     "frontend/src/pages/Workbench.tsx": "89bb5ab8948e4800"
   }

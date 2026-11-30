@@ -205,7 +205,7 @@
     "frontend/src/components/workbench/ScanConfigDialog.tsx": "42253de42660b473",
     "frontend/src/components/workbench/SchedulesPanel.tsx": "4339152f1022df07",
     "frontend/src/components/workbench/WelcomeTab.tsx": "613e430143ab517d",
-    "frontend/src/data/helpHints.ts": "92473c0c61e5709b",
+    "frontend/src/data/helpHints.ts": "39e6bf174b5228a7",
     "frontend/src/lib/execReport.ts": "2194b3da92bec0af",
     "frontend/src/lib/report.ts": "d8fbe32dabbe2b88",
     "frontend/src/lib/saaReport.ts": "b650f5cf43b09b9b",

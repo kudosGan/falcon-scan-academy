@@ -1,0 +1,50 @@
+<div class="goal"><b>After this lesson you can</b>
+<ul><li>decide what to work on first</li><li>read a finding</li><li>record a decision, including a false alarm</li></ul>
+<p>Use the scan from chapter 3.</p></div>
+
+<h2 id="severity">Severity: what to do first</h2>
+<div class="scroll"><table>
+<tr><th>Severity</th><th>A sensible reaction</th></tr>
+<tr><td><b>High</b></td><td>Look now. Fix it before release, or have someone with the authority accept the risk in writing.</td></tr>
+<tr><td><b>Medium</b></td><td>Plan it. Give it an owner and a date.</td></tr>
+<tr><td><b>Low</b></td><td>Tidy up when you can, or note why it is acceptable.</td></tr>
+</table></div>
+<p>Severity is a starting point. A Medium finding on very sensitive data can matter more than a High one in a throw-away test.</p>
+
+<h2 id="read">Read a finding</h2>
+<figure><img src="img/triage.png" alt="A finding's details: description, rule code, related controls and how to fix it"></figure>
+<ol>
+<li><b>What and where:</b> the title, a sentence about the problem, and the step it is in.</li>
+<li><b>Codes:</b> the rule code, and references such as CWE and OWASP that other security tools also use.</li>
+<li><b>Related controls:</b> NIST, ISO 27001, SOC 2 and CIS numbers. They show which controls a finding relates to. They have not been checked by an assessor and do not prove compliance.</li>
+<li><b>How to fix:</b> steps, sometimes a before and after example, and often another way to solve it.</li>
+</ol>
+
+<h2 id="false-alarm">Is it real? False alarms</h2>
+<p>Falcon Scan works from patterns and names, so it can be wrong. Before you act:</p>
+<ol>
+<li>Open the place named in the finding and look at it.</li>
+<li>Ask: could the described harm happen here? For example, a column called "Bank account" might hold only a yes or no.</li>
+<li>If you are not sure, ask the person who built it.</li>
+</ol>
+<div class="warn"><b>A secret is exposed even if the rest is a false alarm</b>If a real password or key was in a file, change it. Deleting it from the file does not make the old value safe, because copies may exist.</div>
+
+<h2 id="status">Record your decision</h2>
+<p>At the bottom of a finding's details, choose a <b>Status</b> and write a <b>Comment</b>.</p>
+<div class="scroll"><table>
+<tr><th>Status</th><th>Use it when</th><th>Good comment</th></tr>
+<tr><td><b>Open</b></td><td>Nobody has dealt with it yet.</td><td></td></tr>
+<tr><td><b>In progress</b></td><td>Someone is fixing it.</td><td>Who, and by when.</td></tr>
+<tr><td><b>Fixed</b></td><td>It has been corrected. Scan the new file to confirm.</td><td>What was changed.</td></tr>
+<tr><td><b>Accepted risk</b></td><td>It is real, and someone with authority accepts it.</td><td>Who accepted it, why, and when to look again.</td></tr>
+<tr><td><b>Noise</b></td><td>It is a false alarm.</td><td>Why it is not a real problem.</td></tr>
+</table></div>
+<div class="tip"><b>Setting "Fixed" does not change your file</b>It records what you say. The proof is a new scan of the corrected file, which you will do in chapter 5.</div>
+
+<h2 id="gate">Check before release</h2>
+<p>Choose <kbd>Scan &#9656; Release gate check</kbd>. In the workbench it fails while any High finding is <b>Open</b> or <b>In progress</b>. Findings marked Fixed, Accepted risk or Noise do not block it, so those decisions need to be honest and explained.</p>
+
+<div class="check"><b>Check yourself</b>
+<ol><li>Mark one finding <b>In progress</b> and write who would fix it.</li><li>Run <kbd>Scan &#9656; Release gate check</kbd> and read the Console.</li></ol>
+<details><summary>Why does the gate still fail?</summary><p>High findings that are Open or In progress still block it.</p></details>
+<details><summary>A finding is real, but your manager wants to release today. Is "Noise" the right status?</summary><p>No. Noise means it is not a real problem. Use Accepted risk, with the name of the person who accepted it and why.</p></details></div>

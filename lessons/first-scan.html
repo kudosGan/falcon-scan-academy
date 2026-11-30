@@ -1,0 +1,36 @@
+<div class="goal"><b>After this lesson you can</b>
+<ul><li>create an application</li><li>add a file to it</li><li>run a scan and open the findings</li></ul>
+<p>You need an account with the <b>Assessor</b> or <b>Administrator</b> role. About 10 minutes.</p></div>
+
+<h2 id="practice-file">Get the practice file</h2>
+<p class="files"><a class="button" href="practice/risky-flow.json" download>Download risky-flow.json</a></p>
+<p>It is a made-up Power Automate flow with deliberate mistakes. Its password is fake.</p>
+
+<h2 id="create">Step 1: create an application</h2>
+<ol>
+<li>On the <kbd>Welcome</kbd> tab, click <kbd>Create a new application…</kbd></li>
+<li>Choose the project type <b>Power Automate cloud flows</b>, then click <kbd>Next</kbd>.</li>
+</ol>
+<figure><img src="img/wizard-type.png" alt="The New Application Wizard asking for the project type"><figcaption>The project type decides which files the browse button offers.</figcaption></figure>
+
+<h2 id="add-file">Step 2: name it and add the file</h2>
+<ol>
+<li>In <b>Name</b>, type <code>My first scan</code>.</li>
+<li>Click <kbd>Files…</kbd> and choose <code>risky-flow.json</code>.</li>
+<li>Check that you see <b>1 flow file(s) loaded</b>, then click <kbd>Finish</kbd>.</li>
+</ol>
+<figure><img src="img/wizard-files.png" alt="The wizard with the name filled in and one flow file loaded"></figure>
+<div class="tip"><b>A folder or single files?</b>The <kbd>…</kbd> button takes a whole folder, and your browser asks you to confirm. <kbd>Files…</kbd> takes the files you pick.</div>
+<figure><img src="img/properties.png" alt="The Properties tab listing the file in the new application"><figcaption>The Properties tab lists the application's files. You can add more here later.</figcaption></figure>
+
+<h2 id="scan">Step 3: scan</h2>
+<p>With the application selected, click <kbd>&#9654; Scan</kbd> in the toolbar. The <b>Analysis</b> view replays the scan one step at a time. Use <kbd>Skip to end</kbd> if you do not want to watch.</p>
+<figure><img src="img/analysis.png" alt="The Analysis view inspecting the first step of the flow"><figcaption>Left: the steps. Middle: the part being inspected. Right: findings so far.</figcaption></figure>
+
+<h2 id="results">Step 4: open the findings</h2>
+<p>Click <kbd>Triage</kbd>, then click a row. Try <b>Hard-coded secret</b>. The left side explains the problem and how to fix it.</p>
+<figure><img src="img/triage.png" alt="The Triage view with seven findings and the details of the hard-coded secret"></figure>
+
+<div class="check"><b>Check your result</b>
+<p>The bottom panel shows <b>7 findings</b>: 2 High, 3 Medium and 2 Low. If you see a different number, check that you chose the practice file and ask whether your team switched any rules off under <kbd>Tools &#9656; Scan Configuration</kbd>.</p>
+<details><summary>Which two findings are High?</summary><p>"Unencrypted HTTP call" and "Hard-coded secret", both in the step <code>Call_Partner_API</code>.</p></details></div>

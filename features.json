@@ -1,0 +1,67 @@
+{
+  "about": "Which Falcon Scan files each lesson describes. 'python tools/check.py --app <app folder>' flags a lesson when one of its files has changed since the lesson was last reviewed; '--reviewed' records the current state.",
+  "lessons": {
+    "what-is-falcon-scan": [
+      "backend/platforms.py",
+      "backend/dispatch.py"
+    ],
+    "sign-in-and-tour": [
+      "frontend/src/pages/Login.tsx",
+      "backend/accounts.py",
+      "frontend/src/pages/Workbench.tsx",
+      "frontend/src/components/workbench/WelcomeTab.tsx",
+      "frontend/src/components/workbench/HelpHintTab.tsx"
+    ],
+    "first-scan": [
+      "frontend/src/components/workbench/NewApplicationWizard.tsx",
+      "frontend/src/components/workbench/PropertiesTab.tsx",
+      "frontend/src/pages/Workbench.tsx",
+      "backend/scanner.py"
+    ],
+    "understanding-results": [
+      "frontend/src/components/workbench/FindingsPanel.tsx",
+      "frontend/src/pages/Workbench.tsx",
+      "backend/controls.py"
+    ],
+    "model-driven-apps": [
+      "backend/modeldriven.py",
+      "backend/flowio.py",
+      "frontend/src/data/helpHints.ts",
+      "frontend/src/components/workbench/NewApplicationWizard.tsx"
+    ]
+  },
+  "expected": {
+    "practice/risky-flow.json": {
+      "High": 2,
+      "Medium": 3,
+      "Low": 2
+    },
+    "practice/model-driven-risky.zip": {
+      "High": 9,
+      "Medium": 11,
+      "Low": 5
+    },
+    "practice/model-driven-fixed.zip": {
+      "High": 0,
+      "Medium": 0,
+      "Low": 2
+    }
+  },
+  "reviewed": {
+    "backend/accounts.py": "5fa95959b9e55528",
+    "backend/controls.py": "0849a1939668cdec",
+    "backend/dispatch.py": "f253fccd94cbb11a",
+    "backend/flowio.py": "f971ba88a0206c75",
+    "backend/modeldriven.py": "f9b01e4cd4a87425",
+    "backend/platforms.py": "5c47e1163a3387ca",
+    "backend/scanner.py": "f0010410c9c765f7",
+    "frontend/src/components/workbench/FindingsPanel.tsx": "90a259952e2269d3",
+    "frontend/src/components/workbench/HelpHintTab.tsx": "9a27f1e91d3d28a9",
+    "frontend/src/components/workbench/NewApplicationWizard.tsx": "e14b663465415b4e",
+    "frontend/src/components/workbench/PropertiesTab.tsx": "73e774304c67afe0",
+    "frontend/src/components/workbench/WelcomeTab.tsx": "613e430143ab517d",
+    "frontend/src/data/helpHints.ts": "0e0c0da6564f69b5",
+    "frontend/src/pages/Login.tsx": "1aa83aaa33e12451",
+    "frontend/src/pages/Workbench.tsx": "89bb5ab8948e4800"
+  }
+}

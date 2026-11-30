@@ -1,0 +1,41 @@
+<div class="goal"><b>After this lesson you can</b>
+<ul><li>sign in</li><li>name the main parts of the screen</li><li>find help on which file to scan</li></ul></div>
+
+<h2 id="get-access">Get access</h2>
+<p>You need an address for Falcon Scan and an account.</p>
+<ul>
+<li><b>Someone else runs it:</b> ask your Falcon Scan administrator for the address and an account.</li>
+<li><b>You run it yourself:</b> follow the <a href="https://github.com/kudosGan/FalconScan-Automation-AI-Security-Analyzer/blob/main/docs/guide.md">Falcon Scan guide</a>. On your own computer the address is usually <code>http://localhost:5173</code>. The first time, it asks you to create the first administrator.</li>
+</ul>
+<figure><img src="img/sign-in.png" alt="The Falcon Scan sign-in screen with username and password fields"><figcaption>The sign-in screen. Your version may also show "Sign in with GitHub" if your administrator turned it on.</figcaption></figure>
+<div class="tip"><b>Tip</b>Passwords need at least 12 characters. Five wrong passwords lock the account for 15 minutes. You are signed out after 2 hours without activity, and after 12 hours in any case.</div>
+
+<h2 id="roles">Roles: what you are allowed to do</h2>
+<div class="scroll"><table>
+<tr><th>Role</th><th>Can do</th></tr>
+<tr><td><b>Viewer</b></td><td>Read results and make reports.</td></tr>
+<tr><td><b>Assessor</b></td><td>Everything a viewer can, plus add applications, scan, triage, schedule scans and create tickets.</td></tr>
+<tr><td><b>Administrator</b></td><td>Everything, plus manage users and read the audit log.</td></tr>
+</table></div>
+<p>If a button is greyed out, your role may not allow it, or there is nothing selected yet.</p>
+
+<h2 id="tour">A tour of the screen</h2>
+<figure><img src="img/welcome.png" alt="The Falcon Scan workbench showing the Welcome tab, the Explorer on the left and the findings panel below"><figcaption>The workbench, signed in as a demo administrator.</figcaption></figure>
+<div class="scroll"><table>
+<tr><th>Part</th><th>Where</th><th>What it is for</th></tr>
+<tr><td><b>Menus</b></td><td>Top</td><td>All actions, including reports under <kbd>File</kbd> and checks under <kbd>Scan</kbd>.</td></tr>
+<tr><td><b>Perspectives</b></td><td>Under the menus</td><td><kbd>Configuration</kbd> to set up, <kbd>Triage</kbd> to work on findings, <kbd>Analysis</kbd> to watch the steps, <kbd>Dashboard</kbd> for totals.</td></tr>
+<tr><td><b>Toolbar buttons</b></td><td>Beside the perspectives</td><td><kbd>New scan</kbd> clears the view, <kbd>SA&amp;A report</kbd> builds a report, <kbd>&#9654; Scan</kbd> scans the selected application.</td></tr>
+<tr><td><b>Explorer</b></td><td>Left</td><td>Your applications. Click one to select it.</td></tr>
+<tr><td><b>Centre tabs</b></td><td>Middle</td><td>Welcome, Properties (an application's files), My Assessments, Help Hint and more.</td></tr>
+<tr><td><b>Bottom panel</b></td><td>Bottom</td><td><kbd>Console</kbd> (messages), <kbd>Findings</kbd>, and <kbd>Changes</kbd> (what is new or fixed).</td></tr>
+</table></div>
+<div class="tip"><b>New scan does not delete anything</b>It clears what you are looking at. Saved assessments stay under My Assessments.</div>
+
+<h2 id="help-hint">Find the right file with Help Hint</h2>
+<p>Open the <kbd>Help Hint</kbd> tab (or <kbd>Help</kbd> in the menus), then choose your kind of application on the left. It shows which file Falcon Scan needs, how to get it, and what is not checked.</p>
+<figure><img src="img/help-hint.png" alt="The Help Hint tab with application types on the left and instructions for model-driven apps"></figure>
+
+<div class="check"><b>Check yourself</b>
+<ol><li>Sign in and open <b>Help Hint</b>.</li><li>Choose <b>n8n</b>. What file does Falcon Scan need?</li><li>Find <kbd>Console</kbd> in the bottom panel.</li></ol>
+<details><summary>Show the answer to step 2</summary><p>The workflow exported as a <code>.json</code> file.</p></details></div>

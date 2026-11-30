@@ -1,0 +1,25 @@
+{
+  "title": "Falcon Scan Academy",
+  "tagline": "Learn to check your automations and apps for security risks, one practical lesson at a time.",
+  "parts": [
+    { "title": "Basics", "chapters": [
+      { "slug": "what-is-falcon-scan", "title": "What Falcon Scan does", "summary": "What it checks, what it cannot check, and the words you will meet.", "ready": true, "video": "" },
+      { "slug": "sign-in-and-tour", "title": "Signing in and finding your way around", "summary": "Accounts, roles and the parts of the screen.", "ready": true, "video": "" },
+      { "slug": "first-scan", "title": "Your first scan", "summary": "Scan a practice flow from start to finish.", "ready": true, "video": "" },
+      { "slug": "understanding-results", "title": "Understanding results and false alarms", "summary": "Severity, how to read a finding, and what to do with each one.", "ready": true, "video": "" }
+    ] },
+    { "title": "Platforms", "chapters": [
+      { "slug": "model-driven-apps", "title": "Model-driven apps", "summary": "Export a solution, scan a claims app, fix it and prove it with a second scan.", "ready": true, "video": "" },
+      { "slug": "power-automate", "title": "Power Automate", "summary": "Cloud flows and solution files.", "ready": false, "video": "" },
+      { "slug": "rpa", "title": "UiPath, Automation Anywhere and Blue Prism", "summary": "Robotic process automation files.", "ready": false, "video": "" },
+      { "slug": "n8n-and-make", "title": "n8n and Make", "summary": "Workflow exports.", "ready": false, "video": "" },
+      { "slug": "mcp-and-ai-agents", "title": "MCP and AI agents", "summary": "AI tool and agent configuration files.", "ready": false, "video": "" }
+    ] },
+    { "title": "Going further", "chapters": [
+      { "slug": "reports-and-controls", "title": "Reports and control mapping", "summary": "SA&A report, POA&M and related controls.", "ready": false, "video": "" },
+      { "slug": "release-checks", "title": "Release checks and pipelines", "summary": "Stop risky releases.", "ready": false, "video": "" },
+      { "slug": "team-features", "title": "Users, schedules, tickets and custom rules", "summary": "Working as a team.", "ready": false, "video": "" },
+      { "slug": "troubleshooting", "title": "Troubleshooting and limits", "summary": "When something does not work.", "ready": false, "video": "" }
+    ] }
+  ]
+}

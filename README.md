@@ -2,7 +2,9 @@
 
 The tutorial website for [Falcon Scan](https://github.com/kudosGan/FalconScan-Automation-AI-Security-Analyzer): practical lessons for IT beginners.
 
-Chapters 1 to 5 are written. Chapters 6 to 13 are listed on the site as coming soon.
+All 13 chapters are written. Each ends with a 3-question quiz; passing it earns a badge, and all 13 badges unlock a certificate of
+completion. Progress and the certificate name are kept only in the learner's browser (localStorage). This records self-paced completion: identity
+and results are not verified, and it is not an accredited or professional certification. Do not add anything that suggests it can be checked.
 
 ## See it on your computer
 
@@ -21,6 +23,8 @@ It is a React + TypeScript site built with Vite. Each component and page has its
 |---|---|
 | `src/data/chapters.ts` | The chapter list. Set `ready` to show a chapter; add a `video` id when there is a video |
 | `src/lessons/` | One `.tsx` file per lesson, listed in `index.ts` |
+| `src/data/quizzes.ts` | The quiz for each lesson. Update it when a lesson changes |
+| `src/lib/awards.ts`, `src/lib/progress.ts` | Draws badges and the certificate; keeps progress in the browser |
 | `src/components/` | The building blocks: menu, search, tip and warning boxes, figures, tables, questions |
 | `src/pages/` | Home, lesson and "not found" pages |
 | `public/img/`, `public/practice/` | Screenshots, and made-up practice files. Every credential in them is fake |

@@ -28,6 +28,74 @@
       "backend/flowio.py",
       "frontend/src/data/helpHints.ts",
       "frontend/src/components/workbench/NewApplicationWizard.tsx"
+    ],
+    "power-automate": [
+      "backend/scanner.py",
+      "backend/fixer.py",
+      "backend/flowio.py",
+      "backend/connectors.py",
+      "backend/falconscan.py",
+      "backend/gate.py",
+      "frontend/src/components/workbench/Explorer.tsx",
+      "frontend/src/data/helpHints.ts",
+      "frontend/src/components/workbench/NewApplicationWizard.tsx",
+      "frontend/src/pages/Workbench.tsx"
+    ],
+    "rpa": [
+      "backend/rpascan.py",
+      "backend/fixer.py",
+      "backend/flowio.py",
+      "frontend/src/components/workbench/NewApplicationWizard.tsx",
+      "frontend/src/data/helpHints.ts"
+    ],
+    "n8n-and-make": [
+      "backend/workflowscan.py",
+      "backend/fixer.py",
+      "frontend/src/components/workbench/NewApplicationWizard.tsx",
+      "frontend/src/data/helpHints.ts"
+    ],
+    "mcp-and-ai-agents": [
+      "backend/agentscan.py",
+      "backend/fixer.py",
+      "frontend/src/components/workbench/NewApplicationWizard.tsx",
+      "frontend/src/data/helpHints.ts"
+    ],
+    "reports-and-controls": [
+      "backend/controls.py",
+      "backend/pdf.py",
+      "frontend/src/lib/saaReport.ts",
+      "frontend/src/lib/execReport.ts",
+      "frontend/src/lib/report.ts",
+      "frontend/src/components/workbench/SaaReportDialog.tsx",
+      "frontend/src/components/workbench/RuleLibraryTab.tsx",
+      "frontend/src/pages/Workbench.tsx"
+    ],
+    "release-checks": [
+      "backend/falconscan.py",
+      "backend/gate.py",
+      "backend/sarif.py",
+      "backend/fixer.py",
+      "backend/requirements.txt",
+      "frontend/src/pages/Workbench.tsx"
+    ],
+    "team-features": [
+      "backend/accounts.py",
+      "backend/audit.py",
+      "backend/scheduler.py",
+      "backend/tickets.py",
+      "backend/customrules.py",
+      "backend/enterprise.py",
+      "frontend/src/components/workbench/AdminPanel.tsx",
+      "frontend/src/components/workbench/SchedulesPanel.tsx",
+      "frontend/src/components/workbench/ScanConfigDialog.tsx",
+      "frontend/src/components/workbench/RuleLibraryTab.tsx"
+    ],
+    "troubleshooting": [
+      "backend/accounts.py",
+      "frontend/src/api/client.ts",
+      "backend/dispatch.py",
+      "frontend/src/lib/solutionZip.ts",
+      "frontend/src/components/workbench/PropertiesTab.tsx"
     ]
   },
   "expected": {
@@ -45,22 +113,103 @@
       "High": 0,
       "Medium": 0,
       "Low": 2
+    },
+    "practice/power-automate-risky.zip": {
+      "High": 4,
+      "Medium": 3,
+      "Low": 4
+    },
+    "practice/power-automate-fixed.zip": {
+      "High": 0,
+      "Medium": 2,
+      "Low": 1
+    },
+    "practice/uipath-risky.zip": {
+      "High": 4,
+      "Medium": 5,
+      "Low": 3
+    },
+    "practice/uipath-fixed.zip": {
+      "High": 0,
+      "Medium": 0,
+      "Low": 1
+    },
+    "practice/risky/lead-intake.json": {
+      "High": 5,
+      "Medium": 3,
+      "Low": 2
+    },
+    "practice/fixed/lead-intake.json": {
+      "High": 0,
+      "Medium": 1,
+      "Low": 0
+    },
+    "practice/make-order-sync.json": {
+      "High": 3,
+      "Medium": 3,
+      "Low": 1
+    },
+    "practice/risky/mcp.json": {
+      "High": 6,
+      "Medium": 5,
+      "Low": 0
+    },
+    "practice/fixed/mcp.json": {
+      "High": 0,
+      "Medium": 0,
+      "Low": 0
+    },
+    "practice/risky/support-agent.json": {
+      "High": 5,
+      "Medium": 6,
+      "Low": 3
+    },
+    "practice/fixed/support-agent.json": {
+      "High": 0,
+      "Medium": 1,
+      "Low": 0
     }
   },
   "reviewed": {
     "backend/accounts.py": "5fa95959b9e55528",
+    "backend/agentscan.py": "f77d727e57421f1d",
+    "backend/audit.py": "86b5bf7ec8645596",
+    "backend/connectors.py": "a3490e095dee8e0b",
     "backend/controls.py": "0849a1939668cdec",
+    "backend/customrules.py": "c0c377118ee0fd73",
     "backend/dispatch.py": "f253fccd94cbb11a",
+    "backend/enterprise.py": "d8830f124acc97a1",
+    "backend/falconscan.py": "fe1e567fbe6a797c",
+    "backend/fixer.py": "07fa109685ace672",
     "backend/flowio.py": "f971ba88a0206c75",
+    "backend/gate.py": "ed5b93a91d0c644a",
     "backend/modeldriven.py": "f9b01e4cd4a87425",
+    "backend/pdf.py": "cb81627c04372c9d",
     "backend/platforms.py": "5c47e1163a3387ca",
+    "backend/requirements.txt": "dc61404720b1f7e5",
+    "backend/rpascan.py": "826e183c0d1bfef5",
+    "backend/sarif.py": "53afcd06f54d7bd3",
     "backend/scanner.py": "f0010410c9c765f7",
+    "backend/scheduler.py": "373e0747ca6af59f",
+    "backend/tickets.py": "b62becd66637d683",
+    "backend/workflowscan.py": "cb6195724b6817f3",
+    "frontend/src/api/client.ts": "cb3c2142be1e8b46",
+    "frontend/src/components/workbench/AdminPanel.tsx": "f064dc2668f1c707",
+    "frontend/src/components/workbench/Explorer.tsx": "5b7fca461c5d9a0b",
     "frontend/src/components/workbench/FindingsPanel.tsx": "90a259952e2269d3",
     "frontend/src/components/workbench/HelpHintTab.tsx": "d47db81569120497",
     "frontend/src/components/workbench/NewApplicationWizard.tsx": "e14b663465415b4e",
     "frontend/src/components/workbench/PropertiesTab.tsx": "73e774304c67afe0",
+    "frontend/src/components/workbench/RuleLibraryTab.tsx": "60181f4ecf5b007d",
+    "frontend/src/components/workbench/SaaReportDialog.tsx": "e7eb6e6bf6a7aa04",
+    "frontend/src/components/workbench/ScanConfigDialog.tsx": "42253de42660b473",
+    "frontend/src/components/workbench/SchedulesPanel.tsx": "4339152f1022df07",
     "frontend/src/components/workbench/WelcomeTab.tsx": "613e430143ab517d",
     "frontend/src/data/helpHints.ts": "92473c0c61e5709b",
+    "frontend/src/lib/execReport.ts": "2194b3da92bec0af",
+    "frontend/src/lib/report.ts": "d8fbe32dabbe2b88",
+    "frontend/src/lib/saaReport.ts": "b650f5cf43b09b9b",
+    "frontend/src/lib/solutionZip.ts": "4bb37df090bd4f0c",
     "frontend/src/pages/Login.tsx": "1aa83aaa33e12451",
     "frontend/src/pages/Workbench.tsx": "89bb5ab8948e4800"
   }

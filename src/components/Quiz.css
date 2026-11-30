@@ -1,0 +1,16 @@
+.quiz { margin-top:40px; padding:4px 18px 14px; border:1px solid var(--line); border-top:4px solid var(--cyan); border-radius:8px; background:var(--soft); }
+.quiz h2 { margin-top:14px; }
+.quiz fieldset { margin:0 0 14px; padding:10px 14px; background:#fff; border:1px solid var(--line); border-radius:6px; min-width:0; }
+.quiz fieldset.right { border-color:#3c9a56; }
+.quiz fieldset.wrong { border-color:#c4392f; }
+.quiz legend { font-weight:600; padding:0 4px; }
+.quiz label { display:flex; gap:10px; align-items:flex-start; padding:5px 2px; cursor:pointer; }
+.quiz input[type=radio] { margin-top:6px; flex:none; }
+.quiz-why { margin:8px 0 0; padding-top:8px; border-top:1px dashed var(--line); font-size:14.5px; }
+.quiz-button { background:var(--blue); color:#fff; border:1px solid var(--blue); border-radius:6px; padding:9px 18px; font:inherit; font-weight:600; cursor:pointer; }
+.quiz-button.secondary { background:#fff; color:var(--blue); }
+.quiz-score { font-weight:700; }
+.quiz-earned { color:#1f6f38; font-weight:600; }
+.quiz-note { font-size:13px; color:var(--muted); }
+.quiz .badge { align-items:flex-start; margin-top:14px; }
+@media print { .quiz { display:none; } }

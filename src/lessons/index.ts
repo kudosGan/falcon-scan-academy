@@ -4,6 +4,14 @@ import SignInAndTour from "./SignInAndTour";
 import FirstScan from "./FirstScan";
 import UnderstandingResults from "./UnderstandingResults";
 import ModelDrivenApps from "./ModelDrivenApps";
+import PowerAutomate from "./PowerAutomate";
+import Rpa from "./Rpa";
+import N8nAndMake from "./N8nAndMake";
+import McpAndAiAgents from "./McpAndAiAgents";
+import ReportsAndControls from "./ReportsAndControls";
+import ReleaseChecks from "./ReleaseChecks";
+import TeamFeatures from "./TeamFeatures";
+import Troubleshooting from "./Troubleshooting";
 
 /** The written lessons, by chapter slug (src/data/chapters.ts). */
 export const LESSONS: Record<string, ComponentType> = {
@@ -12,4 +20,12 @@ export const LESSONS: Record<string, ComponentType> = {
   "first-scan": FirstScan,
   "understanding-results": UnderstandingResults,
   "model-driven-apps": ModelDrivenApps,
+  "power-automate": PowerAutomate,
+  "rpa": Rpa,
+  "n8n-and-make": N8nAndMake,
+  "mcp-and-ai-agents": McpAndAiAgents,
+  "reports-and-controls": ReportsAndControls,
+  "release-checks": ReleaseChecks,
+  "team-features": TeamFeatures,
+  "troubleshooting": Troubleshooting,
 };

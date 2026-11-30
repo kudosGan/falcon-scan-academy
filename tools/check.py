@@ -41,6 +41,12 @@ def site_problems() -> list[str]:
         problems += [f"{file.name}: no heading for section '{x}'" for x in re.findall(r'<SectionLink section="([^"]+)"', text) if x not in ids]
         problems += [f"{file.name}: missing picture {x}" for x in re.findall(r'<Figure image="([^"]+)"', text) if not (ROOT / "public" / "img" / x).is_file()]
         problems += [f"{file.name}: missing download {x}" for x in re.findall(r'file: "([^"]+)"', text) if not (ROOT / "public" / "practice" / x).is_file()]
+    quizzes = read(SRC / "data" / "quizzes.ts")
+    blocks = dict(re.findall(r'^  "([^"]+)": \[\n(.*?)\n  \],', quizzes, re.S | re.M))
+    for slug in registry:
+        asked = len(re.findall(r"^    q\(", blocks.get(slug, ""), re.M))
+        if asked != 3:
+            problems.append(f"lesson '{slug}' needs a quiz of 3 questions in src/data/quizzes.ts, found {asked}")
     for tsx in list((SRC / "components").glob("*.tsx")) + list((SRC / "pages").glob("*.tsx")):
         css = tsx.with_suffix(".css")
         if not css.is_file() or f'import "./{css.name}";' not in read(tsx):

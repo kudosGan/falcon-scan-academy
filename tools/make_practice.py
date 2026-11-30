@@ -14,6 +14,9 @@ import json
 import pathlib
 import zipfile
 
+from make_practice_flows import build_flows
+from make_practice_platforms import build_single_files, build_uipath
+
 OUT = pathlib.Path(__file__).resolve().parents[1] / "public" / "practice"
 
 RISKY_SCRIPT = '''function onLoad(executionContext) {
@@ -117,4 +120,11 @@ if __name__ == "__main__":
     OUT.mkdir(exist_ok=True)
     write(OUT / "model-driven-risky.zip", build(fixed=False))
     write(OUT / "model-driven-fixed.zip", build(fixed=True))
-    print("practice solutions written")
+    write(OUT / "power-automate-risky.zip", build_flows(fixed=False))
+    write(OUT / "power-automate-fixed.zip", build_flows(fixed=True))
+    write(OUT / "uipath-risky.zip", build_uipath(fixed=False))
+    write(OUT / "uipath-fixed.zip", build_uipath(fixed=True))
+    for name, text in build_single_files().items():
+        (OUT / name).parent.mkdir(parents=True, exist_ok=True)
+        (OUT / name).write_text(text, encoding="utf-8", newline="\n")
+    print("practice files written")

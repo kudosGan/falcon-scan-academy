@@ -1,0 +1,11 @@
+.certificate label { display:block; font-weight:600; }
+.certificate input { width:100%; max-width:420px; padding:9px 12px; border:1px solid var(--line); border-radius:6px; font:inherit; }
+.certificate-note { font-size:13px; color:var(--muted); margin-top:4px; }
+.certificate-picture { display:block; width:100%; border:1px solid var(--line); box-shadow:0 6px 18px rgba(6,20,42,.12); }
+.certificate-actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:14px; }
+.certificate-actions a, .certificate-actions button { background:var(--blue); color:#fff; border:1px solid var(--blue); border-radius:6px; padding:9px 18px; font:inherit; font-weight:600; text-decoration:none; cursor:pointer; }
+.certificate-actions button { background:#fff; color:var(--blue); }
+@media print {
+  .certificate-controls { display:none !important; }
+  .certificate-picture { border:0; box-shadow:none; max-height:96vh; width:auto; max-width:100%; margin:0 auto; }
+}

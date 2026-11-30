@@ -1,0 +1,4 @@
+.badge { display:flex; flex-direction:column; align-items:center; gap:6px; text-align:center; }
+.badge img { width:200px; max-width:100%; height:auto; }
+.badge a { font-weight:600; font-size:14px; }
+.badge-wait { width:200px; max-width:100%; color:var(--muted); font-size:13px; }

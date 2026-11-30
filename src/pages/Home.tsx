@@ -17,7 +17,8 @@ export default function Home() {
           <Link className="hero-button" to={`/${READY[0].slug}`}>Start with chapter 1</Link>
         </div>
       </div>
-      <Callout kind="tip" title="New here?">Take chapters 1 to 4 in order. Already comfortable with Falcon Scan? Go straight to your platform.</Callout>
+      <Callout kind="tip" title="New here?">Take chapters 1 to 4 in order. Then take the platform chapters you need (5 to 9), and continue with reports and teamwork.</Callout>
+      <p>Pass the quiz at the end of a chapter to earn its badge. With all {READY.length} badges you can make a certificate of completion. <Link to="/progress">See my progress</Link>.</p>
       {PARTS.map((part) => (
         <section key={part.title}>
           <h2>{part.title}</h2>

@@ -2,6 +2,7 @@ import "./LessonPage.css";
 import { useEffect } from "react";
 import { useParams } from "react-router-dom";
 import Pager from "../components/Pager";
+import Quiz from "../components/Quiz";
 import VideoSlot from "../components/VideoSlot";
 import { READY, SITE } from "../data/chapters";
 import { LESSONS } from "../lessons";
@@ -28,6 +29,7 @@ export default function LessonPage() {
       <p className="lead">{chapter.summary}</p>
       <VideoSlot id={chapter.video} title={chapter.title} />
       <Lesson />
+      <Quiz key={chapter.slug} chapter={chapter} />
       <Pager previous={READY[at - 1]} next={READY[at + 1]} />
     </article>
   );

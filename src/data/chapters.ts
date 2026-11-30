@@ -1,4 +1,4 @@
-/** The chapter list. Set `ready` when a lesson is written (and add it to src/lessons/index.ts). */
+/** The chapter list. A new chapter needs `ready`, a lesson in src/lessons/index.ts and a quiz in src/data/quizzes.ts. */
 export type Chapter = {
   slug: string;
   title: string;
@@ -25,16 +25,16 @@ export const PARTS: Part[] = [
   ] },
   { title: "Platforms", chapters: [
     chapter("model-driven-apps", "Model-driven apps", "Export a solution, scan a claims app, fix it and prove it with a second scan.", true),
-    chapter("power-automate", "Power Automate", "Cloud flows and solution files."),
-    chapter("rpa", "UiPath, Automation Anywhere and Blue Prism", "Robotic process automation files."),
-    chapter("n8n-and-make", "n8n and Make", "Workflow exports."),
-    chapter("mcp-and-ai-agents", "MCP and AI agents", "AI tool and agent configuration files."),
+    chapter("power-automate", "Power Automate", "Export cloud flows, fix two risky order flows, try auto-fix and prove the result.", true),
+    chapter("rpa", "UiPath, Automation Anywhere and Blue Prism", "Scan and fix a UiPath robot, and know the limits for the other two.", true),
+    chapter("n8n-and-make", "n8n and Make", "Open webhooks, typed keys and risky queries in workflow exports.", true),
+    chapter("mcp-and-ai-agents", "MCP and AI agents", "Limit what an AI agent and its tools can do.", true),
   ] },
   { title: "Going further", chapters: [
-    chapter("reports-and-controls", "Reports and control mapping", "SA&A report, POA&M and related controls."),
-    chapter("release-checks", "Release checks and pipelines", "Stop risky releases."),
-    chapter("team-features", "Users, schedules, tickets and custom rules", "Working as a team."),
-    chapter("troubleshooting", "Troubleshooting and limits", "When something does not work."),
+    chapter("reports-and-controls", "Reports and control mapping", "Choose, make and share reports, and use control numbers honestly.", true),
+    chapter("release-checks", "Release checks and pipelines", "Release gate, waivers, exit codes and a pipeline example.", true),
+    chapter("team-features", "Users, schedules, tickets and custom rules", "Accounts, audit log, schedules, scan settings and your own rules.", true),
+    chapter("troubleshooting", "Troubleshooting and limits", "Common problems, asking for help safely and what scans cannot tell you.", true),
   ] },
 ];
 

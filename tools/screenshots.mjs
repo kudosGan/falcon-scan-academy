@@ -195,6 +195,124 @@ async function run() {
   await click(".bottom .tabstrip button", "Changes");
   await sees("0 new · 23 fixed · 2 unchanged");
   await shot("md-changes");
+
+  // Chapter 6: the Power Automate order flows, auto-fix, then before and after
+  await click(".perspectives button", "Configuration");
+  await click(".tabstrip button", "Welcome");
+  await click("button", "Create a new application");
+  await newApplication("Power Platform solution package", "Order flows", practice("power-automate-risky.zip"));
+  await scan();
+  await click(".perspectives button", "Triage");
+  await sees("11 finding(s)");
+  await click(".bottom .tabstrip button", "Findings");
+  await click("table.grid tr.row", "HTTP trigger open to anyone");
+  await shot("pa-findings");
+
+  await click(".perspectives button", "Configuration");
+  await evaluate(`__find(".explorer .tree-row", "Order flows").querySelector(".tw").click()`);
+  await sees("Send order to partner.json");
+  await evaluate(`(() => { const row = __find(".explorer .tree-row", "Send order to partner.json"), r = row.getBoundingClientRect();
+    row.dispatchEvent(new MouseEvent("contextmenu", { bubbles: true, cancelable: true, clientX: r.left + 90, clientY: r.top + 10 })); })()`);
+  await sees("Generate fixed copy");
+  await shot("pa-autofix-menu");
+  await send("Browser.setDownloadBehavior", { behavior: "allow", downloadPath: temp });     // the copy stays in the throw-away folder
+  await click("button, [role=menuitem], li, .ctx-item", "Generate fixed copy");
+  await sees("Findings 7 -> 5 (High 3 -> 2)");
+  await evaluate(`(() => { const c = document.querySelector(".console"); c.scrollTop = c.scrollHeight; })()`);
+  await shot("pa-autofix-console");
+
+  await click(".explorer .tree-row", "Order flows");
+  await click(".tabstrip button", "Properties");
+  await choose(".center-body input[type=file]", [practice("power-automate-fixed.zip")]);
+  await click(".bottom .tabstrip button", "Console");
+  await sees("2 flow file(s) added");
+  await sleep(600);
+  await scan();
+  await click(".perspectives button", "Triage");
+  await click(".bottom .tabstrip button", "Changes");
+  await sees("1 new · 9 fixed · 2 unchanged");
+  await shot("pa-changes");
+
+  // Chapters 7 to 9: one picture of each platform's risky practice file
+  async function platform(type, name, file, count, row, picture) {
+    await click(".perspectives button", "Configuration");
+    await click(".tabstrip button", "Welcome");
+    await click("button", "Create a new application");
+    await newApplication(type, name, practice(file));
+    await scan();
+    await click(".perspectives button", "Triage");
+    await sees(`${count} finding(s)`);
+    await click(".bottom .tabstrip button", "Findings");
+    await click("table.grid tr.row", row);
+    if (picture) await shot(picture);
+  }
+  await platform("UiPath", "Invoice robot", "uipath-risky.zip", 12, "Hard-coded credential", "rpa-findings");
+  await platform("n8n workflow", "Lead intake", "risky/lead-intake.json", 10, "Webhook trigger open to anyone", "n8n-findings");
+  await platform("MCP server configuration", "MCP setup", "risky/mcp.json", 11, "Hard-coded secret", "mcp-findings");
+
+  // chapter 9 quotes the auto-fix totals, so check them on the real screen
+  await click(".perspectives button", "Configuration");
+  await evaluate(`__find(".explorer .tree-row", "MCP setup").querySelector(".tw").click()`);
+  await sees("mcp.json");
+  await evaluate(`(() => { const row = __find(".explorer .tree-row", "mcp.json"), r = row.getBoundingClientRect();
+    row.dispatchEvent(new MouseEvent("contextmenu", { bubbles: true, cancelable: true, clientX: r.left + 90, clientY: r.top + 10 })); })()`);
+  await click("[role=menuitem]", "Generate fixed copy");
+  await click(".bottom .tabstrip button", "Console");
+  await sees("Findings 11 -> 8 (High 6 -> 4)");
+
+  // every "prove the fix" step in chapters 7 to 9
+  async function rescan(app, file, added, summary) {
+    await click(".perspectives button", "Configuration");
+    await click(".explorer .tree-row", app);
+    await click(".tabstrip button", "Properties");
+    await choose(".center-body input[type=file]", [practice(file)]);
+    await click(".bottom .tabstrip button", "Console");
+    await sees(`${added} flow file(s) added`);
+    await sleep(500);
+    await scan();
+    await click(".perspectives button", "Triage");
+    await click(".bottom .tabstrip button", "Changes");
+    await sees(summary);
+    console.log("  checked", app, summary);
+  }
+  await rescan("MCP setup", "fixed/mcp.json", 1, "0 new · 11 fixed · 0 unchanged");
+  await rescan("Invoice robot", "uipath-fixed.zip", 2, "0 new · 11 fixed · 1 unchanged");
+  await rescan("Lead intake", "fixed/lead-intake.json", 1, "0 new · 9 fixed · 1 unchanged");
+
+  await platform("AI agent definition", "Support agent", "risky/support-agent.json", 14, "Prompt-injection path", "agent-findings");
+  await rescan("Support agent", "fixed/support-agent.json", 1, "0 new · 13 fixed · 1 unchanged");
+  await platform("Make scenario blueprint", "Order sync", "make-order-sync.json", 7, "Webhook trigger", "");   // chapter 8 quotes the count; no picture
+
+  // Chapters 10 and 12: report dialog, rule library, custom rules, schedules, users and audit log
+  await click(".perspectives button", "SA&A report");
+  await sees("Control mapping");
+  await shot("report-dialog");
+  await click(".saa-foot button", "Cancel");
+  await click(".perspectives button", "Configuration");
+  await click("button", "View");
+  await click("button, [role=menuitem], li, .menu-item", "Pattern Rule Library");
+  await sees("Related controls");
+  await evaluate(`__find(".rules-filter", "Bundle").scrollIntoView()`);
+  await shot("rule-library");
+  await click(".rules-tab button", "+ Add custom rule");
+  await fill("", "Retired server", ".rules-table tbody tr td:nth-child(3)");
+  await fill("", "old-sql-01", ".rules-table tbody tr td:nth-child(4)");
+  await evaluate(`document.querySelector("#custom-rules").scrollIntoView()`);
+  await shot("custom-rules");
+  await click(".tabstrip button", "Schedules");
+  await sees("New schedule");
+  await evaluate(`__type(__find(".admin-form input[placeholder=Name]", ""), "Daily order check")`);
+  await click(".admin-form button", "Create schedule");
+  await sees("created");
+  await click("button", "Run now");
+  await sees("ran.");
+  await shot("schedules");
+  await click(".tabstrip button", "Administration");
+  await sees("Add a user");
+  await shot("admin-users");
+  await click(".subtabs button", "Audit log");
+  await sees("Log intact");
+  await shot("audit-log");
 }
 
 let failed = false;

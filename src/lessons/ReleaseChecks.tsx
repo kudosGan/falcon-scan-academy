@@ -82,32 +82,39 @@ export default function ReleaseChecks() {
       <CodeBlock code={"python falconscan.py panda-test-power-automate-risky.zip --fix-dir fixed"} />
       <p><code>--fix-dir</code> writes corrected copies only where a safe automatic fix exists. Here it writes one copy. It does not change your files or your live flows, and the command still reports the result for the original files.</p>
 
-      <Heading id="pipeline">Example: GitHub Actions</Heading>
-      <Callout kind="warn" title="An example to adapt, not a tested template">Falcon Scan does not include pipeline templates yet. This example has not been run in a real pipeline. Test it in a practice repository first.</Callout>
-      <p>It assumes your exported solutions are in a folder called <code>exports</code>, with <code>gate.json</code> beside it.</p>
-      <CodeBlock code={`name: Falcon Scan release gate
-on: [pull_request]
-
-permissions:
-  contents: read
-
-jobs:
-  scan:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/checkout@v4
-        with:
-          repository: kudosGan/FalconScan-Automation-AI-Security-Analyzer
-          ref: <a commit you have reviewed>
-          path: falconscan
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.11"
-      - run: pip install -r falconscan/backend/requirements.txt
-      - run: python falconscan/backend/falconscan.py exports/ --policy gate.json`} />
-      <p>Replace <code>&lt;a commit you have reviewed&gt;</code>, so the check does not change under you. When the command exits with 1 or 2, the step fails. To block a merge, your repository also has to require this check.</p>
-      <Callout kind="warn" title="Exports are sensitive">Before you put real exports in any repository or pipeline, check who can read them and the logs. Never use a public repository for real exports.</Callout>
+      <Heading id="pipeline">Put the check in your CI/CD pipeline</Heading>
+      <p>A <b>pipeline</b> is the set of automatic steps that build and release software. Falcon Scan has ready-to-copy templates for <b>GitHub Actions</b>, <b>Azure DevOps</b> and <b>GitLab CI</b> in the app's <code>deploy/pipelines</code> folder. The <a href="https://github.com/kudosGan/FalconScan-Automation-AI-Security-Analyzer/blob/main/docs/pipelines.md" target="_blank" rel="noopener noreferrer">pipeline guide</a> shows where to copy each one.</p>
+      <Callout kind="warn" title="Try them in a test project first">Their check commands have been tested, but the templates have not been confirmed inside Azure DevOps or GitLab, or as a copied workflow in another GitHub project. They check web, Node and C#/.NET code. To check exported automations, change the scan command.</Callout>
+      <p>Each template:</p>
+      <ol>
+        <li>downloads one exact version of Falcon Scan, so the check does not change by itself</li>
+        <li>scans your code and fails on <b>High</b> findings</li>
+        <li>saves the report, also when the release is stopped</li>
+        <li>can check your live site after release, only when you give the address and say you may test it</li>
+      </ol>
+      <DataTable
+        head={["Setting", "Starts as", "Think before you change it"]}
+        rows={[
+          ["Level that stops a release", "High", <><code>none</code> only reports, so nothing is stopped</>],
+          ["Library check", "no", "yes sends package names and versions to an outside service"],
+          ["Findings printed in the log", "no", "Anyone who can read the log would see your weaknesses"],
+          ["Live site", "empty", "Only a site you own or may test. Put your deployment step before this check."],
+        ]}
+      />
+      <h3>Practice: prove that the check can fail</h3>
+      <p>A check that never fails proves nothing. In a <b>private practice repository</b>, set the code path to each made-up file from the app's <code>samples</code> folder.</p>
+      <DataTable
+        head={["File", "Expected"]}
+        rows={[
+          [<code>Panda Test .NET.zip</code>, "The check fails and a report is saved"],
+          [<code>Panda Test Safe Web.zip</code>, "The check passes and a report is saved"],
+        ]}
+      />
+      <ul>
+        <li>A failed check only stops a release when something depends on it: require it in branch protection or release approval, or make the deployment wait for it.</li>
+        <li>Penetration and signed-in tests are not part of the templates. A person starts them in the app.</li>
+      </ul>
+      <Callout kind="warn" title="Reports and exports are sensitive">Reports describe weaknesses in your system. In a public project other people may read logs and download reports. Never put real exports in a public repository.</Callout>
 
       <Heading id="not-checked">What a passing gate means</Heading>
       <p>It means no finding at your chosen level is left unwaived, among the files and rules that were scanned. It is one piece of evidence for a release decision, not the whole decision.</p>

@@ -178,7 +178,35 @@ export default function WebApps() {
         ]}
       />
       <Callout kind="warn" title="Use a test copy with made-up data">A GET request can still change data on a badly built site. Falcon Scan skips pages whose names suggest deleting, paying, sending or signing out, but names cannot be trusted completely. Agree the test with the people who run the site first.</Callout>
-      <p>Save results in their own application. A finding is a strong sign to check the code. No finding does not mean the site is secure. This is <b>not a full penetration test</b>: there is no sign-in, exploring, data extraction or testing by a person.</p>
+      <p>Save results in their own application. A finding is a strong sign to check the code. No finding does not mean the site is secure. This is <b>not a full penetration test</b>: there is no exploring, data extraction or testing by a person.</p>
+
+      <Heading id="signed-in">Test pages behind a login</Heading>
+      <DataTable
+        head={["Way to sign in", "When to use it"]}
+        rows={[
+          [<b>Session cookie</b>, "You sign in yourself, including any extra sign-in step, and give the cookie. Some sites will not accept it from another computer."],
+          [<b>Access token</b>, "An API or app that uses a token."],
+          [<b>Sign-in form</b>, "A simple form with a user name and password on the same site."],
+          [<b>Sign-in API</b>, "The app signs in by sending JSON to an address."],
+        ]}
+      />
+      <Callout kind="warn" title="Treat sign-in details like passwords">Use dedicated test accounts with made-up data and as little access as possible. Never use your own or an administrator's real account. Falcon Scan uses the details for that one run and does not save them. Do not paste them into chats, tickets or screenshots, and sign the test session out afterwards.</Callout>
+      <ul>
+        <li>Give a <b>signed-in check page</b>, and text that only a signed-in user sees there. If the sign-in cannot be confirmed, nothing is tested.</li>
+        <li>A password is tried once, so a mistake does not keep retrying. There are no scheduled sign-ins.</li>
+        <li>Plain HTTP is refused, except for a practice site on the same computer.</li>
+        <li>Single sign-on and extra sign-in steps are not automated. Use a cookie or token.</li>
+      </ul>
+
+      <Heading id="permissions">Can one user see another user's information?</Heading>
+      <p>This is called <b>broken access control</b>. The <b>two-account permission test</b> opens the first account's pages with no sign-in, and with a second account.</p>
+      <ol>
+        <li>Make two test accounts. Give the first one a record the second must not see.</li>
+        <li>List its address and add some made-up text only the owner should see, such as <code>/orders/101 | Panda Test address</code>.</li>
+        <li>If that text shows to someone else, you get a <b>High</b> finding. Without the text, results are weaker and need checking by hand.</li>
+      </ol>
+      <Callout kind="tip" title="Script-built pages">Many apps send everyone the same page and load the data afterwards. List the API address that returns the data.</Callout>
+      <p>The test only reads the pages you list. It does not show that changing or deleting is protected, or that other records are safe.</p>
 
       <Heading id="repeat">Scan again on a schedule</Heading>
       <p>When sign-in is on, <b>How often</b> can repeat the scan every hour, 6 hours, day or week. The server must stay running. Each repeat visits the sites again but checks <b>the same code you uploaded</b>. Upload new code after changes.</p>

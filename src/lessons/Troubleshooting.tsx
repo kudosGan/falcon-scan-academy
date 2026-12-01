@@ -86,7 +86,7 @@ export default function Troubleshooting() {
 
       <Heading id="limits">The limits of Falcon Scan</Heading>
       <ul>
-        <li>It never runs your automations or your code. A running website is visited only when you give its address, and only with read-only requests. It does not do penetration testing.</li>
+        <li>It never runs your automations or your code. A website scan uses only read-only requests. Test input is sent only by the separate safe penetration check, on approved test sites. It is not a full penetration test.</li>
         <li>It finds what its rules look for. It can miss problems and raise false alarms.</li>
         <li>It sees only what is in the files you give it.</li>
         <li>Some support is basic or not yet confirmed on real exports. Each platform chapter says so.</li>

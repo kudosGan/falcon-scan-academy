@@ -114,10 +114,26 @@ export default function WebApps() {
       <Heading id="supply">Packages, pipelines and suppliers</Heading>
       <ul>
         <li>Falcon Scan reads package settings and build pipeline files: GitHub Actions, Azure Pipelines, GitLab CI and Dockerfiles. Several pipeline rules work for GitHub Actions only.</li>
-        <li>It looks nothing up online, so it <b>does not tell you whether a library has a known weakness</b>. Use a dependency checking tool for that.</li>
+        <li>Known weaknesses in libraries are checked <b>only if you ask for it</b>. See <SectionLink section="libraries">the library check</SectionLink>.</li>
         <li>The scan details list outside addresses named in the files. Use it to start a list of suppliers to review. It cannot judge whether a supplier is safe, and it is not a complete list.</li>
         <li>Hardware and operational technology cannot be checked by scanning code.</li>
       </ul>
+
+      <Heading id="libraries">Check libraries for known weaknesses</Heading>
+      <p>After you choose a source code .zip, you can tick <b>Check libraries for known vulnerabilities</b>. Falcon Scan then asks <b>OSV.dev</b>, a public database of known problems, about your npm and NuGet packages.</p>
+      <DataTable
+        head={["Sent to OSV.dev", "Not sent"]}
+        rows={[["Package names, versions and whether each is npm or NuGet", "Your code, file names and application name"]]}
+      />
+      <Callout kind="warn" title="Ask before you tick it">The box starts empty. A list of packages can reveal private names or how your system is built. Check that your organisation allows sending it. Falcon Scan holds back packages it can see come from a private registry, but it cannot always tell. An administrator can name private prefixes in <code>FALCON_LIBRARY_PRIVATE_PREFIXES</code>, or turn the check off with <code>FALCON_LIBRARY_LOOKUP=off</code>.</Callout>
+      <ul>
+        <li>It needs exact versions, so include the lock file or the .NET project file.</li>
+        <li>The choice is saved with the code. Later and repeat scans send the list again, and the app records each time in the audit log.</li>
+        <li><code>WEB-LIB-001</code> names the package, the advisory and, when known, the version with the fix. Update, then test your application.</li>
+        <li><code>WEB-LIB-002</code> means the check was <b>not complete</b>. Do not treat the libraries as passed.</li>
+        <li>No finding means the database listed nothing for those versions at that time. It does not prove a library is safe.</li>
+      </ul>
+      <p>The practice shop uses made-up packages, so <b>leave the box empty</b> in this lesson.</p>
 
       <Heading id="dotnet">C# and .NET</Heading>
       <p>Use the same window. Falcon Scan reads <code>.cs</code>, <code>.cshtml</code>, <code>.sql</code>, <code>.csproj</code> and the common settings files. It skips <code>obj</code>, <code>bin/Debug</code> and <code>bin/Release</code>. It does not open compiled <code>.dll</code> or <code>.exe</code> files. <code>.aspx</code> pages and Visual Basic code are reported as not scanned.</p>
@@ -145,8 +161,24 @@ export default function WebApps() {
         <li>Falcon Scan records your permission statement and logs each visit. It <b>does not verify</b> that you own the site.</li>
         <li>Sites on your computer or a private network are blocked until an administrator allows the host with <code>FALCON_WEB_PRIVATE_HOSTS</code> on the server.</li>
         <li>If a site cannot be checked, it is listed as <b>not scanned</b> and the release check fails.</li>
-        <li>This is <b>not a penetration test</b>. It does not try attacks, sign in or explore other pages.</li>
+        <li>This website check is <b>not a penetration test</b>. It does not try attacks, sign in or explore other pages. See <SectionLink section="pentest">the separate safe penetration check</SectionLink>.</li>
       </ul>
+
+      <Heading id="pentest">Safe penetration check</Heading>
+      <p>This is a separate action: <b>Scan</b> &#9656; <b>Safe penetration check…</b>. Unlike the other checks, it <b>sends test input to a running site</b>. There is no practice site, so read this section and use it only on a site you are allowed to test.</p>
+      <DataTable
+        head={["Rule", "What it means"]}
+        rows={[
+          ["Approved sites only", "An administrator lists the site and sets a key on the server. Without both, the feature is off."],
+          ["The site agrees", "The site publishes a verification line that Falcon Scan checks before every run."],
+          ["Development or Test only", "Production cannot be chosen."],
+          ["Run by hand", "You confirm each run. Saved scans, schedules and release checks never start it."],
+          ["Limited", "Only the pages you list, using GET with pauses and a fixed maximum. Nothing is explored."],
+          ["Three probes", "Input shown without escaping, a database error after one quote, and a redirect to another site."],
+        ]}
+      />
+      <Callout kind="warn" title="Use a test copy with made-up data">A GET request can still change data on a badly built site. Falcon Scan skips pages whose names suggest deleting, paying, sending or signing out, but names cannot be trusted completely. Agree the test with the people who run the site first.</Callout>
+      <p>Save results in their own application. A finding is a strong sign to check the code. No finding does not mean the site is secure. This is <b>not a full penetration test</b>: there is no sign-in, exploring, data extraction or testing by a person.</p>
 
       <Heading id="repeat">Scan again on a schedule</Heading>
       <p>When sign-in is on, <b>How often</b> can repeat the scan every hour, 6 hours, day or week. The server must stay running. Each repeat visits the sites again but checks <b>the same code you uploaded</b>. Upload new code after changes.</p>
@@ -156,8 +188,8 @@ export default function WebApps() {
       <Heading id="not-checked">What is not checked</Heading>
       <ul>
         <li>How input travels through functions or from one file to another</li>
-        <li>Known weaknesses in libraries</li>
-        <li>Pages behind sign-in, other pages of a site, and attacks against a running system</li>
+        <li>Known weaknesses in libraries, unless you chose the library check. Container images and operating system packages are never checked.</li>
+        <li>Pages behind sign-in, other pages of a site, and attacks beyond the three safe probes</li>
         <li>Server settings that cannot be seen from outside</li>
       </ul>
       <p>Say <b>"basic web code and website security checks"</b>. Do not call this a full vulnerability assessment.</p>

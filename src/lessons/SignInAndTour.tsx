@@ -15,7 +15,7 @@ export default function SignInAndTour() {
       <Heading id="get-access">Get access</Heading>
       <p>You need an address for Falcon Scan and an account.</p>
       <ul>
-      <li><b>Someone else runs it:</b> ask your Falcon Scan administrator for the address and an account.</li>
+      <li><b>Someone else runs it:</b> ask your Falcon Scan administrator for the address and an account. If your organisation connected Active Directory or LDAP, you may use your work account.</li>
       <li><b>You run it yourself:</b> follow the <a href="https://github.com/kudosGan/FalconScan-Automation-AI-Security-Analyzer/blob/main/docs/guide.md" target="_blank" rel="noopener noreferrer">Falcon Scan guide</a>. On your own computer the address is usually <code>http://localhost:5173</code>. The first time, it asks you to create the first administrator.</li>
       </ul>
       <Figure image="sign-in.png" alt="The Falcon Scan sign-in screen with username and password fields" caption={"The sign-in screen. Your version may also show \"Sign in with GitHub\" if your administrator turned it on."} />

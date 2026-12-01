@@ -48,6 +48,26 @@ export default function TeamFeatures() {
         <li><Key>Export CSV</Key> saves the <b>whole log</b>, oldest entry first. Export often, and keep the copies somewhere else, so that you can tell if recent entries are later removed.</li>
       </ul>
 
+      <Heading id="directory">Sign in with Active Directory or LDAP</Heading>
+      <p>The person who runs the server can connect one or more directories. Passwords stay in the directory.</p>
+      <ul>
+        <li><b>Group rules</b> set the role: for example, members of one directory group become assessors. Someone in no listed group cannot sign in.</li>
+        <li>An account is created at first sign-in, named <code>name@directory</code>. Its role and password are managed in the directory.</li>
+        <li>A timed sync, normally every 15 minutes, signs out people who were disabled or removed. Until then an open session can continue.</li>
+        <li>Keep a <b>local administrator</b> account for the day the directory is unreachable.</li>
+        <li><Key>Administration</Key> &#9656; <b>Directory &amp; access</b> shows the rules, tests the connection and syncs on demand.</li>
+      </ul>
+      <Callout kind="warn" title="Not confirmed with a real directory">This has been tested with a simulated directory only. Try it in a test environment first. Single sign-on, multi-factor sign-in and Windows Group Policy extensions are not included.</Callout>
+
+      <Heading id="access">Who can see an application and its reports</Heading>
+      <p>In <b>Directory &amp; access</b>, an administrator can give an application a list of people (<code>user:name</code>) and directory groups (<code>group:directory/full group name</code>). Then only administrators and those listed can see it, with its results, notes, tickets and schedules.</p>
+      <ul>
+        <li>An application <b>without a list is open</b> to every signed-in user, so restrict new ones when needed.</li>
+        <li>Roles still apply: a listed viewer can read but not change.</li>
+        <li>Report exports made with the app's buttons, access changes and refused requests are recorded in the audit log. Screen viewing is not recorded.</li>
+        <li>A report someone has downloaded cannot be taken back.</li>
+      </ul>
+
       <Heading id="schedules">Scheduled scans</Heading>
       <ol>
         <li>Open the <Key>Schedules</Key> tab.</li>
@@ -87,7 +107,7 @@ export default function TeamFeatures() {
       <Callout kind="warn" title="Not confirmed against live services">These connections follow the products' documented interfaces and are tested against a local stand-in only. Try them with a test project first.</Callout>
 
       <Heading id="not-built">Not built yet</Heading>
-      <p>Sign-in with Microsoft Entra ID, a second sign-in step (multi-factor), password reset by email, and email or chat alerts.</p>
+      <p>Single sign-on with Microsoft Entra ID, SAML or Kerberos, a second sign-in step (multi-factor), automatic account provisioning (SCIM), password reset by email, and email or chat alerts.</p>
 
       <Callout kind="check" title="Check yourself">
         <Question ask="A colleague only needs to download reports. Which role?"><p>viewer.</p></Question>

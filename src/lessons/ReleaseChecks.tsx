@@ -32,8 +32,8 @@ export default function ReleaseChecks() {
 
       <Heading id="cli">On the command line</Heading>
       <p>The command line tool is <code>falconscan.py</code> in the app's <code>backend</code> folder. Open a terminal there, with the app's Python environment active. Use the two practice files from chapter 6.</p>
-      <Downloads files={[{ file: "power-automate-risky.zip", label: "Risky flows" }, { file: "power-automate-fixed.zip", label: "Fixed flows" }]} />
-      <CodeBlock code={"python falconscan.py power-automate-risky.zip"} />
+      <Downloads files={[{ file: "panda-test-power-automate-risky.zip", label: "Risky flows" }, { file: "panda-test-power-automate-fixed.zip", label: "Fixed flows" }]} />
+      <CodeBlock code={"python falconscan.py panda-test-power-automate-risky.zip"} />
       <p>Give the path to wherever you saved the file. By default the gate fails on High findings.</p>
       <DataTable
         head={["Exit code", "Meaning"]}
@@ -47,7 +47,7 @@ export default function ReleaseChecks() {
       <Callout kind="warn" title="A folder must be fully read">When you scan a folder, a <code>.zip</code> or <code>.nupkg</code> that is damaged or has nothing readable fails the gate, and is listed as <b>NOT SCANNED</b>. A waiver cannot cover it: fix or remove the file. With <code>--fail-on none</code> it is listed but does not fail. A <code>.zip</code> that was only partly read, or a damaged single file, does not fail the gate, so check the notes the command prints.</Callout>
       <Callout kind="warn" title="The command line ignores your triage">It does not read statuses from the workbench. To allow an exception, write a waiver in a policy file.</Callout>
       <h3>Choose how strict to be</h3>
-      <CodeBlock code={"python falconscan.py power-automate-fixed.zip --fail-on Medium"} />
+      <CodeBlock code={"python falconscan.py panda-test-power-automate-fixed.zip --fail-on Medium"} />
       <Callout kind="check" title="Check your result">The fixed flows pass with the default setting, but with <code>--fail-on Medium</code> they fail with <b>2 blocking findings</b>.</Callout>
 
       <Heading id="waivers">Waivers: approved exceptions with an end date</Heading>
@@ -63,7 +63,7 @@ export default function ReleaseChecks() {
       "expires": "2027-03-31" }
   ]
 }`} />
-      <CodeBlock code={"python falconscan.py power-automate-risky.zip --policy gate.json"} />
+      <CodeBlock code={"python falconscan.py panda-test-power-automate-risky.zip --policy gate.json"} />
       <Callout kind="check" title="Check your result">The output marks one finding as <b>waived</b>. The gate still fails, with <b>3 blocking findings</b>. (While the example date is in the future.)</Callout>
       <ul>
         <li>A waiver needs a <code>ruleId</code>, a <code>reason</code> and an <code>expires</code> date written as year-month-day.</li>
@@ -71,15 +71,15 @@ export default function ReleaseChecks() {
         <li>An expired or incomplete waiver is not applied, and the output says why.</li>
       </ul>
       <p>To see what happens after the date, pretend it is a later day:</p>
-      <CodeBlock code={"python falconscan.py power-automate-risky.zip --policy gate.json --today 2027-04-01"} />
+      <CodeBlock code={"python falconscan.py panda-test-power-automate-risky.zip --policy gate.json --today 2027-04-01"} />
       <p>The waiver no longer applies, and there are 4 blocking findings.</p>
       <Callout kind="tip" title="Narrow and short">Name the flow and the step, give a real reason and an owner, and choose a near date. Keep the policy file in version control so changes to it are reviewed.</Callout>
       <p>A policy file can also turn rules off (<code>disabled</code>), change severities (<code>severity</code>), add a connector rule (<code>dlp</code>, chapter 6) and add custom rules (<code>custom</code>). Because it can hide findings, protect who may edit it.</p>
 
       <Heading id="outputs">Reports for other tools</Heading>
-      <CodeBlock code={"python falconscan.py power-automate-risky.zip --format sarif --output falcon.sarif"} />
+      <CodeBlock code={"python falconscan.py panda-test-power-automate-risky.zip --format sarif --output falcon.sarif"} />
       <p><b>SARIF</b> is a standard file format that many code-scanning dashboards can read. <code>--format json</code> and <code>--format text</code> are also available.</p>
-      <CodeBlock code={"python falconscan.py power-automate-risky.zip --fix-dir fixed"} />
+      <CodeBlock code={"python falconscan.py panda-test-power-automate-risky.zip --fix-dir fixed"} />
       <p><code>--fix-dir</code> writes corrected copies only where a safe automatic fix exists. Here it writes one copy. It does not change your files or your live flows, and the command still reports the result for the original files.</p>
 
       <Heading id="pipeline">Example: GitHub Actions</Heading>

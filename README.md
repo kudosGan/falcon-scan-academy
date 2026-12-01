@@ -2,7 +2,7 @@
 
 The tutorial website for [Falcon Scan](https://github.com/kudosGan/FalconScan-Automation-AI-Security-Analyzer): practical lessons for IT beginners.
 
-All 13 chapters are written. Each ends with a 3-question quiz; passing it earns a badge, and all 13 badges unlock a certificate of
+All 14 chapters are written. Each ends with a 3-question quiz; passing it earns a badge, and all 14 badges unlock a certificate of
 completion. Progress and the certificate name are kept only in the learner's browser (localStorage). This records self-paced completion: identity
 and results are not verified, and it is not an accredited or professional certification. Do not add anything that suggests it can be checked.
 

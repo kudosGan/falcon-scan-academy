@@ -76,6 +76,14 @@ export const QUIZZES: Record<string, QuizQuestion[]> = {
     q("A path finding is based only on a tool's name. What should you do?", ["Check what the tool really does, then decide and write why", "Mark it Noise without looking", "Assume it is a proven attack"], 0,
       "The path checks are judgements, not proof."),
   ],
+  "web-applications": [
+    q("Which change protects a database query from SQL injection?", ["Keeping the query text fixed and passing values as parameters", "Joining the value into the text more carefully by hand", "Renaming the database table"], 0,
+      "A parameter cannot change what the command does."),
+    q("A scan reports a possible backdoor. What does that mean?", ["Someone has definitely attacked the system", "A person must look at the code and find out why it is there", "It can always be ignored"], 1,
+      "Normal code can look this way. If nobody can explain it, follow the incident process."),
+    q("What does Falcon Scan do when it checks a running website?", ["Sends attacks to find weaknesses", "Signs in and clicks through every page", "Makes a few read-only requests, after you confirm you may test it"], 2,
+      "It is not a penetration test."),
+  ],
   "reports-and-controls": [
     q("Which findings does the POA&M export list?", ["Open and In progress findings", "Only fixed findings", "Only findings marked Noise"], 0,
       "It is the plan for the work that is still open."),

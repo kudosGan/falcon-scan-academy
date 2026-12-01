@@ -63,7 +63,7 @@ export default function Troubleshooting() {
         head={["Problem", "What to check"]}
         rows={[
           [<><Key>&#9654; Scan</Key> is greyed out</>, "Select an application that has files. A viewer cannot scan."],
-          ["Fewer findings than expected", "Check the Scan Configuration for rules that are off (chapter 12), and that the part you expect is really in the file."],
+          ["Fewer findings than expected", "Check the Scan Configuration for rules that are off (chapter 13), and that the part you expect is really in the file."],
           ["A finding you think is wrong", "Look at the place it names. If it is a false alarm, mark it Noise and say why (chapter 4)."],
           ["No guidance on an old finding", "Scan again to refresh it."],
           ["Changes is empty", "It needs an earlier assessment of the same application."],
@@ -86,7 +86,7 @@ export default function Troubleshooting() {
 
       <Heading id="limits">The limits of Falcon Scan</Heading>
       <ul>
-        <li>It reads files. It does not run your automations or test a live system.</li>
+        <li>It never runs your automations or your code. A running website is visited only when you give its address, and only with read-only requests. It does not do penetration testing.</li>
         <li>It finds what its rules look for. It can miss problems and raise false alarms.</li>
         <li>It sees only what is in the files you give it.</li>
         <li>Some support is basic or not yet confirmed on real exports. Each platform chapter says so.</li>

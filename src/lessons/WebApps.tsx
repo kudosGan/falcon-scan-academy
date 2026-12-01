@@ -1,0 +1,171 @@
+import "./Lesson.css";
+import Callout from "../components/Callout";
+import CodeBlock from "../components/CodeBlock";
+import DataTable from "../components/DataTable";
+import Downloads from "../components/Downloads";
+import Figure from "../components/Figure";
+import Heading from "../components/Heading";
+import Key from "../components/Key";
+import Question from "../components/Question";
+import SectionLink from "../components/SectionLink";
+
+export default function WebApps() {
+  return (
+    <>
+      <Callout kind="goal" title="After this lesson you can">
+        <ul>
+          <li>scan the source code of a web or C#/.NET application</li>
+          <li>recognise findings about APIs, SQL injection, possible backdoors, packages and build pipelines</li>
+          <li>check a running website safely, and know what that check cannot do</li>
+        </ul>
+        <p>Take chapters 3 and 4 first. About 35 minutes. The practice needs no website and no development tools.</p>
+      </Callout>
+
+      <Heading id="basics">Words for this lesson</Heading>
+      <DataTable
+        head={["Word", "Meaning"]}
+        rows={[
+          [<b>API</b>, "A door that lets one program ask another for data or actions."],
+          [<b>SQL injection</b>, "Typed text that changes what a database command does."],
+          [<b>Backdoor</b>, "A hidden way into a program, such as a secret password in the code."],
+          [<b>Package</b>, "Code written by someone else that your project downloads and uses."],
+          [<b>Build pipeline</b>, "Automatic steps that build, test or release your code."],
+          [<b>Static check</b>, "Reading files without running them."],
+        ]}
+      />
+
+      <Heading id="what">What can be scanned</Heading>
+      <DataTable
+        head={["What you give", "What Falcon Scan does"]}
+        rows={[
+          ["A .zip of the source code", "Reads HTML, CSS, JavaScript, TypeScript, React, Next.js, Node, C# (.cs, .cshtml), .sql files, settings files, package files and pipeline files. Nothing is installed or run."],
+          ["The address of a running site", "Visits it with a few read-only requests. It does not sign in, fill in forms or send attack input."],
+          ["Both", "Does each, and keeps the results in one application."],
+        ]}
+      />
+      <Callout kind="warn" title="Python, PHP, Java and other languages are not checked">When the scan sees program files in a language it cannot read, it reports that part of the application was not scanned. Do not treat those files as passed.</Callout>
+
+      <Heading id="prepare">Prepare your own project</Heading>
+      <ol>
+        <li>Zip the project folder. Include <code>package.json</code> or the <code>.csproj</code> file, the lock file and the <code>.github</code> folder if you have them.</li>
+        <li>You do not need <code>node_modules</code> or build output. They are skipped.</li>
+        <li>Check that you are allowed to scan the code.</li>
+      </ol>
+      <Callout kind="warn" title="Code can hold secrets">Falcon Scan removes the secrets it recognises before it saves the code. It cannot recognise every secret, so treat saved results and your .zip as private.</Callout>
+
+      <Heading id="practice">Practice: the Panda Test Web Shop</Heading>
+      <p>A made-up online shop with a Node server, a React screen, one C# file and a GitHub Actions pipeline. It has deliberate mistakes. Every password, key and address is fake.</p>
+      <Downloads files={[{ file: "panda-test-web-shop-risky.zip", label: "Download the risky shop" }, { file: "panda-test-web-shop-fixed.zip", label: "Download the fixed shop" }]} />
+      <Callout kind="warn" title="Only scan the practice code">Do not run it, install it or publish it. It is unsafe on purpose.</Callout>
+      <ol>
+        <li>Click <Key>Create a new application</Key>.</li>
+        <li>Under <b>Web applications</b>, choose <b>Web, Node or C#/.NET application</b>, then click <Key>Next</Key>. The <b>Web application scan</b> window opens.</li>
+        <li>In <b>Application name</b>, type <code>Panda Test Web Shop</code>.</li>
+        <li>Under <b>Source code</b>, choose <code>panda-test-web-shop-risky.zip</code>. Leave the addresses empty.</li>
+        <li>Leave <b>Before release</b> selected and click <Key>Scan</Key>.</li>
+        <li>When the scan finishes, click <Key>Triage</Key>.</li>
+      </ol>
+      <Figure image="web-dialog.png" alt="The Web application scan window with the Panda Test Web Shop source code chosen" />
+      <Callout kind="check" title="Check your result">You should see <b>15 findings</b>: 7 High, 6 Medium and 2 Low.</Callout>
+      <Figure image="web-findings.png" alt="Fifteen findings from the Panda Test Web Shop, with a database query built from request input selected" />
+
+      <Heading id="read">Read the findings in groups</Heading>
+      <DataTable
+        head={["Group", "In the practice shop", "The fix"]}
+        rows={[
+          [<>SQL injection (<code>WEB-SQL-001</code>, <code>002</code>)</>, "A name from the request, and a C# value, are put into the text of a query", "Keep the query text fixed and pass values as parameters."],
+          [<>API (<code>WEB-API-001</code>, <code>003</code>, <code>004</code>)</>, "A key in a web address, actions with no visible sign-in check, and a server that calls any address the visitor sends", "Send keys in a header, require sign-in and permission, and call only addresses from your own list."],
+          [<>Possible backdoor (<code>WEB-BD-001</code>)</>, "A password written into the sign-in code gives administrator access", <>Remove it. See <SectionLink section="backdoors">what to do about a possible backdoor</SectionLink>.</>],
+          [<>Secrets (<code>WEB-SEC-001</code>, <code>WEB-ENV-001</code>)</>, "A password in the code, and a secret with a public name that would be built into the browser code", "Change the secret and keep it on the server only."],
+          [<>Unsafe screen code (<code>WEB-REACT-001</code>)</>, "A review comment is shown as raw HTML", "Show it as text."],
+          [<>Packages (<code>WEB-DEP-002</code>, <code>004</code>)</>, "A package that accepts any version, and no lock file", "Fix the version and keep the lock file."],
+          [<>Build pipeline (<code>WEB-CI-001</code>, <code>003</code>)</>, "An outside step that can change, and a request title placed into a command", "Pin the outside step to a full commit ID, and pass the title in a variable."],
+        ]}
+      />
+      <p>The risky query joins the name into the command:</p>
+      <CodeBlock code={'db.query("SELECT * FROM orders WHERE customer = \'" + req.query.name + "\'");'} />
+      <p>The fixed one sends the name separately, so it cannot change the command:</p>
+      <CodeBlock code={'db.query("SELECT * FROM orders WHERE customer = $1", [req.query.name]);'} />
+      <Callout kind="tip" title="Secrets are hidden">Open the secret findings. Falcon Scan shows the file and line, not the value.</Callout>
+
+      <Heading id="fix">Prove the fix with a second scan</Heading>
+      <p>There is no auto-fix for web applications. A developer changes the code, and you scan the new code.</p>
+      <ol>
+        <li>Choose <b>Scan</b> &#9656; <b>Web application scan…</b></li>
+        <li>In <b>Add to</b>, choose <b>Panda Test Web Shop</b>.</li>
+        <li>Choose <code>panda-test-web-shop-fixed.zip</code> and click <Key>Scan</Key>. The new code replaces the old code.</li>
+        <li>Click <Key>Triage</Key>, then <Key>Changes</Key>.</li>
+      </ol>
+      <Callout kind="check" title="Check your result"><b>0 new, 14 fixed, 1 unchanged.</b></Callout>
+      <h3>Judge what remains</h3>
+      <p>The finding that stays is <b>API action with no visible sign-in check</b> in the C# file. A comment says that sign-in is required for the whole application in another file. Falcon Scan reads one file at a time, so it cannot see that rule.</p>
+      <p>A comment is not proof. On a real project, find the rule, check that it covers this action and requires the right role, and test that a visitor who is not signed in is refused. Only then mark the finding <b>Noise</b> and write what you checked. If you cannot confirm it, keep it open.</p>
+
+      <Heading id="backdoors">What to do about a possible backdoor</Heading>
+      <p>A <code>WEB-BD</code> finding means <b>a person must look</b>. It is not proof that someone attacked you, and normal code can look this way.</p>
+      <ol>
+        <li>Do not just delete it quietly. Note the file, the line and when it was added.</li>
+        <li>Ask the people responsible why it is there. Your source control history shows who changed it.</li>
+        <li>If nobody can explain it, or it reached a shared or live system, follow your organisation's security incident process.</li>
+        <li>Change the passwords and keys it could reach, after your security team agrees on the timing, and review access logs.</li>
+      </ol>
+      <Callout kind="warn" title="No finding is not a clean bill of health">A well hidden backdoor will not match these checks. Libraries and compiled files are not examined.</Callout>
+
+      <Heading id="supply">Packages, pipelines and suppliers</Heading>
+      <ul>
+        <li>Falcon Scan reads package settings and build pipeline files: GitHub Actions, Azure Pipelines, GitLab CI and Dockerfiles. Several pipeline rules work for GitHub Actions only.</li>
+        <li>It looks nothing up online, so it <b>does not tell you whether a library has a known weakness</b>. Use a dependency checking tool for that.</li>
+        <li>The scan details list outside addresses named in the files. Use it to start a list of suppliers to review. It cannot judge whether a supplier is safe, and it is not a complete list.</li>
+        <li>Hardware and operational technology cannot be checked by scanning code.</li>
+      </ul>
+
+      <Heading id="dotnet">C# and .NET</Heading>
+      <p>Use the same window. Falcon Scan reads <code>.cs</code>, <code>.cshtml</code>, <code>.sql</code>, <code>.csproj</code> and the common settings files. It skips <code>obj</code>, <code>bin/Debug</code> and <code>bin/Release</code>. It does not open compiled <code>.dll</code> or <code>.exe</code> files. <code>.aspx</code> pages and Visual Basic code are reported as not scanned.</p>
+      <p>The app's code includes a second practice file, <code>samples/Panda Test .NET.zip</code>.</p>
+      <Callout kind="warn" title="Tested with made-up code only">The C# checks have not yet been confirmed on real projects. Compare the results with what you know about your code.</Callout>
+
+      <Heading id="site">Check a running website</Heading>
+      <Callout kind="warn" title="Only sites you may test">Scan a site only if you own it or have written permission. Do not practise on other people's websites. Your hosting provider may have its own rules.</Callout>
+      <ol>
+        <li>Open <b>Scan</b> &#9656; <b>Web application scan…</b></li>
+        <li>Enter the addresses under <b>Development</b>, <b>Test</b> or <b>Production</b>.</li>
+        <li>Tick the box that says you own the sites or have permission to test them.</li>
+        <li>Choose <b>Before release</b>, <b>After release</b> or <b>Routine check</b>, then click <Key>Scan</Key>.</li>
+      </ol>
+      <DataTable
+        head={["The site check looks at", "Examples"]}
+        rows={[
+          ["Encryption", "HTTPS, the certificate and redirects from HTTP"],
+          ["Browser protection settings", "Security headers, cookie settings and which websites may read responses"],
+          ["What the browser receives", "Secrets and source maps in the main page and some of its scripts"],
+          ["Two private files", "Whether /.env or /.git/HEAD can be downloaded. Their contents are not kept."],
+        ]}
+      />
+      <ul>
+        <li>Falcon Scan records your permission statement and logs each visit. It <b>does not verify</b> that you own the site.</li>
+        <li>Sites on your computer or a private network are blocked until an administrator allows the host with <code>FALCON_WEB_PRIVATE_HOSTS</code> on the server.</li>
+        <li>If a site cannot be checked, it is listed as <b>not scanned</b> and the release check fails.</li>
+        <li>This is <b>not a penetration test</b>. It does not try attacks, sign in or explore other pages.</li>
+      </ul>
+
+      <Heading id="repeat">Scan again on a schedule</Heading>
+      <p>When sign-in is on, <b>How often</b> can repeat the scan every hour, 6 hours, day or week. The server must stay running. Each repeat visits the sites again but checks <b>the same code you uploaded</b>. Upload new code after changes.</p>
+      <p>A pipeline can check the code before a release and the site after it. Run these from the app's <code>backend</code> folder:</p>
+      <CodeBlock code={'python falconscan.py --web-code ./my-app\npython falconscan.py --web-url https://www.your-site.com --environment Production --when "After release" --i-am-authorized'} />
+
+      <Heading id="not-checked">What is not checked</Heading>
+      <ul>
+        <li>How input travels through functions or from one file to another</li>
+        <li>Known weaknesses in libraries</li>
+        <li>Pages behind sign-in, other pages of a site, and attacks against a running system</li>
+        <li>Server settings that cannot be seen from outside</li>
+      </ul>
+      <p>Say <b>"basic web code and website security checks"</b>. Do not call this a full vulnerability assessment.</p>
+
+      <Callout kind="check" title="Check yourself">
+        <Question ask="The code scan shows no WEB-BD findings. Can you say there is no backdoor?"><p>No. You can only say these checks found no sign of one in the files they read.</p></Question>
+        <Question ask="You uploaded new code to your server. Will tomorrow's repeat scan check it?"><p>No. A repeat scan checks the code that was uploaded to Falcon Scan. Add the new .zip to the application.</p></Question>
+      </Callout>
+    </>
+  );
+}

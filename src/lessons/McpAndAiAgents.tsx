@@ -44,10 +44,10 @@ export default function McpAndAiAgents() {
       <Callout kind="tip" title="Same file names">The risky and fixed practice files share a name so Falcon Scan can compare them. If your browser adds <code>(1)</code> to a second download, delete or move the first one and rename the second back.</Callout>
 
       <Heading id="mcp">Part A: an MCP configuration</Heading>
-      <Downloads files={[{ file: "risky/mcp.json", label: "Download the risky mcp.json" }, { file: "fixed/mcp.json", label: "Download the fixed mcp.json" }]} />
+      <Downloads files={[{ file: "risky/panda-test-mcp.json", label: "Download the risky panda-test-mcp.json" }, { file: "fixed/panda-test-mcp.json", label: "Download the fixed panda-test-mcp.json" }]} />
       <ol>
         <li>Create a new application and choose <b>MCP server configuration</b>.</li>
-        <li>Name it <code>MCP setup</code>, add the risky <code>mcp.json</code> and click <Key>Finish</Key>.</li>
+        <li>Name it <code>Panda Test MCP</code>, add the risky <code>panda-test-mcp.json</code> and click <Key>Finish</Key>.</li>
         <li>Click <Key>&#9654; Scan</Key>, then <Key>Triage</Key>.</li>
       </ol>
       <Callout kind="check" title="Check your result"><b>11 findings</b>: 6 High and 5 Medium.</Callout>
@@ -67,21 +67,21 @@ export default function McpAndAiAgents() {
       <Callout kind="warn" title="Check your client supports variables">The <code>{"${NAME}"}</code> form is a placeholder. How a configuration reads secrets depends on the AI client you use, so follow its documentation. Version numbers in the practice file are examples: pin a version that you have reviewed.</Callout>
 
       <Heading id="autofix">Try auto-fix</Heading>
-      <p>In the Explorer, open the application, right-click <code>mcp.json</code> and choose <b>Generate fixed copy…</b>. For this practice file it makes three changes: it changes the address to <code>https://</code>, turns certificate checking back on, and removes automatic approval.</p>
+      <p>In the Explorer, open the application, right-click <code>panda-test-mcp.json</code> and choose <b>Generate fixed copy…</b>. For this practice file it makes three changes: it changes the address to <code>https://</code>, turns certificate checking back on, and removes automatic approval.</p>
       <Callout kind="check" title="Check your result">The Console reports findings going from <b>11 to 8</b>, and High from <b>6 to 4</b>. The typed token, the broad file access and the downloaded script are left for you.</Callout>
 
       <Heading id="mcp-rescan">Prove the fix</Heading>
       <ol>
-        <li>Open <Key>Properties</Key> for <b>MCP setup</b> and add the fixed <code>mcp.json</code>.</li>
+        <li>Open <Key>Properties</Key> for <b>Panda Test MCP</b> and add the fixed <code>panda-test-mcp.json</code>.</li>
         <li>Scan again, then open <Key>Triage</Key> and <Key>Changes</Key>.</li>
       </ol>
       <Callout kind="check" title="Check your result"><b>0 new, 11 fixed, 0 unchanged.</b> No findings means these checks found nothing. It does not prove the servers themselves are trustworthy.</Callout>
 
       <Heading id="agent">Part B: an AI agent</Heading>
       <p>A made-up <b>Support Assistant</b> can read web pages, search files, run code and database commands, and send email.</p>
-      <Downloads files={[{ file: "risky/support-agent.json", label: "Download the risky agent" }, { file: "fixed/support-agent.json", label: "Download the fixed agent" }]} />
+      <Downloads files={[{ file: "risky/panda-test-ai-agent.json", label: "Download the risky agent" }, { file: "fixed/panda-test-ai-agent.json", label: "Download the fixed agent" }]} />
       <ol>
-        <li>Create a new application, choose <b>AI agent definition</b>, add the risky <code>support-agent.json</code> and finish.</li>
+        <li>Create a new application, choose <b>AI agent definition</b>, add the risky <code>panda-test-ai-agent.json</code> and finish.</li>
         <li>Scan it and open <Key>Triage</Key>.</li>
       </ol>
       <Callout kind="check" title="Check your result"><b>14 findings</b>: 5 High, 6 Medium and 3 Low.</Callout>
@@ -99,7 +99,7 @@ export default function McpAndAiAgents() {
       <Callout kind="tip" title="Instructions are not a lock">Telling a model to ignore instructions in outside text helps, but it can still be fooled. Limit what the tools can do, and ask a person before anything important.</Callout>
 
       <Heading id="agent-rescan">Prove the fix, then judge what remains</Heading>
-      <ol><li>Add the fixed <code>support-agent.json</code> to the same application, scan again and open <Key>Changes</Key>.</li></ol>
+      <ol><li>Add the fixed <code>panda-test-ai-agent.json</code> to the same application, scan again and open <Key>Changes</Key>.</li></ol>
       <Callout kind="check" title="Check your result"><b>0 new, 13 fixed, 1 unchanged.</b></Callout>
       <p>The remaining finding is <b>Private data can leave through a tool</b>. It names only <code>send_email</code>: a name and description with "email" in them suggest both reading private mail and sending data out. This tool only sends, to the customer on the open case, after approval.</p>
       <p>Falcon Scan's path checks are <b>judgements based on tool names and descriptions</b>, not proof. Check what the tool's real code can read and where it can send. If it cannot read private mail, mark the finding <b>Noise</b> and write what you checked. If it can, keep it open.</p>

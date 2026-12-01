@@ -60,13 +60,13 @@ export default function ModelDrivenApps() {
 
       <Heading id="practice">Practice: the claims app</Heading>
       <p>Imagine you are reviewing a made-up insurance <b>claims app</b> before it goes live. It has been built with deliberate mistakes. Every password and key in it is fake.</p>
-      <Downloads files={[{ file: "model-driven-risky.zip", label: "Download the risky app" }, { file: "model-driven-fixed.zip", label: "Download the fixed app" }]} />
+      <Downloads files={[{ file: "panda-test-model-driven-risky.zip", label: "Download the risky app" }, { file: "panda-test-model-driven-fixed.zip", label: "Download the fixed app" }]} />
       <p>These two files are simplified practice files for Falcon Scan. Do not import them into Power Apps.</p>
 
       <Heading id="step-scan">Step 1: scan the risky app</Heading>
       <ol>
       <li>Create a new application. Choose <b>Model-driven app (solution .zip)</b>.</li>
-      <li>Name it <code>Claims app</code>, click <Key>Files…</Key> and choose <code>model-driven-risky.zip</code>.</li>
+      <li>Name it <code>Panda Test Model-driven App</code>, click <Key>Files…</Key> and choose <code>panda-test-model-driven-risky.zip</code>.</li>
       </ol>
       <Figure image="md-wizard.png" alt="The wizard after loading the model-driven solution file" />
       <ol start={3}>
@@ -109,8 +109,8 @@ export default function ModelDrivenApps() {
 
       <Heading id="step-rescan">Step 4: prove the fix with a second scan</Heading>
       <ol>
-      <li>Click <Key>Configuration</Key>, select <b>Claims app</b> and open <Key>Properties</Key>.</li>
-      <li>Add <code>model-driven-fixed.zip</code> in the file box. It has the same solution name, so it replaces the risky item.</li>
+      <li>Click <Key>Configuration</Key>, select <b>Panda Test Model-driven App</b> and open <Key>Properties</Key>.</li>
+      <li>Add <code>panda-test-model-driven-fixed.zip</code> in the file box. It has the same solution name, so it replaces the risky item.</li>
       <li>Click <Key>▶ Scan</Key>, then <Key>Triage</Key>, then <Key>Changes</Key> in the bottom panel.</li>
       </ol>
       <Figure image="md-changes.png" alt="The Changes tab showing no new findings, 23 fixed and 2 unchanged" />

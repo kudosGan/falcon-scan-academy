@@ -47,13 +47,13 @@ export default function N8nAndMake() {
 
       <Heading id="practice">Practice: the lead intake workflow</Heading>
       <p>A made-up n8n workflow receives sales leads, saves them to a partner's system, looks up the customer and asks an AI model for a summary. It has deliberate mistakes. Every key is fake, and so is the person in its sample data.</p>
-      <Downloads files={[{ file: "risky/lead-intake.json", label: "Download the risky workflow" }, { file: "fixed/lead-intake.json", label: "Download the fixed workflow" }]} />
-      <Callout kind="warn" title="Both files are called lead-intake.json">That is on purpose: Falcon Scan compares scans file by file. Your browser may save the second one as <code>lead-intake (1).json</code>. If it does, delete or move the first download and rename the second back to <code>lead-intake.json</code>.</Callout>
+      <Downloads files={[{ file: "risky/panda-test-n8n.json", label: "Download the risky workflow" }, { file: "fixed/panda-test-n8n.json", label: "Download the fixed workflow" }]} />
+      <Callout kind="warn" title="Both files are called panda-test-n8n.json">That is on purpose: Falcon Scan compares scans file by file. Your browser may save the second one as <code>lead-intake (1).json</code>. If it does, delete or move the first download and rename the second back to <code>panda-test-n8n.json</code>.</Callout>
 
       <Heading id="step-scan">Step 1: scan the risky workflow</Heading>
       <ol>
         <li>Create a new application and choose <b>n8n workflow</b>.</li>
-        <li>Name it <code>Lead intake</code>, click <Key>Files…</Key> and choose the risky <code>lead-intake.json</code>.</li>
+        <li>Name it <code>Panda Test n8n</code>, click <Key>Files…</Key> and choose the risky <code>panda-test-n8n.json</code>.</li>
         <li>Click <Key>Finish</Key>, then <Key>&#9654; Scan</Key>, then <Key>Triage</Key>.</li>
       </ol>
       <Callout kind="check" title="Check your result">You should see <b>10 findings</b>: 5 High, 3 Medium and 2 Low.</Callout>
@@ -81,8 +81,8 @@ export default function N8nAndMake() {
 
       <Heading id="step-rescan">Step 4: prove the fix with a second scan</Heading>
       <ol>
-        <li>Click <Key>Configuration</Key>, select <b>Lead intake</b> and open <Key>Properties</Key>.</li>
-        <li>Add the fixed <code>lead-intake.json</code> in the file box. It replaces the risky one.</li>
+        <li>Click <Key>Configuration</Key>, select <b>Panda Test n8n</b> and open <Key>Properties</Key>.</li>
+        <li>Add the fixed <code>panda-test-n8n.json</code> in the file box. It replaces the risky one.</li>
         <li>Click <Key>&#9654; Scan</Key>, then <Key>Triage</Key>, then <Key>Changes</Key>.</li>
       </ol>
       <Callout kind="check" title="Check your result"><b>0 new, 9 fixed, 1 unchanged.</b></Callout>
@@ -92,7 +92,7 @@ export default function N8nAndMake() {
 
       <Heading id="make">Make</Heading>
       <p>Make works the same way. This made-up scenario has open webhook, typed key, plain HTTP, certificate, database, AI and ignored-error problems, including one step inside a router branch.</p>
-      <Downloads files={[{ file: "make-order-sync.json", label: "Download the Make practice scenario" }]} />
+      <Downloads files={[{ file: "panda-test-make.json", label: "Download the Make practice scenario" }]} />
       <ol>
         <li>Create a new application, choose <b>Make scenario blueprint</b> and add the file.</li>
         <li>Scan it and open <Key>Triage</Key>.</li>

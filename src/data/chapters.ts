@@ -29,6 +29,7 @@ export const PARTS: Part[] = [
     chapter("rpa", "UiPath, Automation Anywhere and Blue Prism", "Scan and fix a UiPath robot, and know the limits for the other two.", true),
     chapter("n8n-and-make", "n8n and Make", "Open webhooks, typed keys and risky queries in workflow exports.", true),
     chapter("mcp-and-ai-agents", "MCP and AI agents", "Limit what an AI agent and its tools can do.", true),
+    chapter("web-applications", "Web applications and .NET", "API, SQL injection, backdoor and pipeline checks, and safe website checks.", true),
   ] },
   { title: "Going further", chapters: [
     chapter("reports-and-controls", "Reports and control mapping", "Choose, make and share reports, and use control numbers honestly.", true),

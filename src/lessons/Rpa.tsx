@@ -42,13 +42,13 @@ export default function Rpa() {
 
       <Heading id="practice">Practice: the invoice robot</Heading>
       <p>A made-up robot called <b>InvoiceBot</b> reads supplier invoices, calls a partner and looks up users in a database. It has deliberate mistakes. Every password and key is fake.</p>
-      <Downloads files={[{ file: "uipath-risky.zip", label: "Download the risky robot" }, { file: "uipath-fixed.zip", label: "Download the fixed robot" }]} />
+      <Downloads files={[{ file: "panda-test-uipath-risky.zip", label: "Download the risky robot" }, { file: "panda-test-uipath-fixed.zip", label: "Download the fixed robot" }]} />
       <p>These are simplified practice files for Falcon Scan. They are not meant to run in UiPath.</p>
 
       <Heading id="step-scan">Step 1: scan the risky robot</Heading>
       <ol>
         <li>Create a new application and choose <b>UiPath</b>.</li>
-        <li>Name it <code>Invoice robot</code>, click <Key>Files…</Key> and choose <code>uipath-risky.zip</code>.</li>
+        <li>Name it <code>Panda Test UiPath</code>, click <Key>Files…</Key> and choose <code>panda-test-uipath-risky.zip</code>.</li>
         <li>Click <Key>Finish</Key>. The application lists <code>project.json</code> and <code>Main.xaml</code>.</li>
         <li>Click <Key>&#9654; Scan</Key>, then <Key>Triage</Key>.</li>
       </ol>
@@ -83,8 +83,8 @@ export default function Rpa() {
 
       <Heading id="step-rescan">Step 4: prove the fix with a second scan</Heading>
       <ol>
-        <li>Click <Key>Configuration</Key>, select <b>Invoice robot</b> and open <Key>Properties</Key>.</li>
-        <li>Add <code>uipath-fixed.zip</code> in the file box. The file names match, so they replace the risky ones.</li>
+        <li>Click <Key>Configuration</Key>, select <b>Panda Test UiPath</b> and open <Key>Properties</Key>.</li>
+        <li>Add <code>panda-test-uipath-fixed.zip</code> in the file box. The file names match, so they replace the risky ones.</li>
         <li>Click <Key>&#9654; Scan</Key>, then <Key>Triage</Key>, then <Key>Changes</Key>.</li>
       </ol>
       <Callout kind="check" title="Check your result"><b>0 new, 11 fixed, 1 unchanged.</b></Callout>

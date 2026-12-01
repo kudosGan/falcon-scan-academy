@@ -60,6 +60,15 @@
       "frontend/src/components/workbench/NewApplicationWizard.tsx",
       "frontend/src/data/helpHints.ts"
     ],
+    "web-applications": [
+      "backend/webscan.py",
+      "backend/webfetch.py",
+      "backend/codesec.py",
+      "backend/supplychain.py",
+      "frontend/src/components/workbench/WebScanDialog.tsx",
+      "frontend/src/components/workbench/NewApplicationWizard.tsx",
+      "frontend/src/data/helpHints.ts"
+    ],
     "reports-and-controls": [
       "backend/controls.py",
       "backend/pdf.py",
@@ -99,72 +108,82 @@
     ]
   },
   "expected": {
-    "practice/risky-flow.json": {
+    "practice/panda-test-flow.json": {
       "High": 2,
       "Medium": 3,
       "Low": 2
     },
-    "practice/model-driven-risky.zip": {
+    "practice/panda-test-model-driven-risky.zip": {
       "High": 9,
       "Medium": 11,
       "Low": 5
     },
-    "practice/model-driven-fixed.zip": {
+    "practice/panda-test-model-driven-fixed.zip": {
       "High": 0,
       "Medium": 0,
       "Low": 2
     },
-    "practice/power-automate-risky.zip": {
+    "practice/panda-test-power-automate-risky.zip": {
       "High": 4,
       "Medium": 3,
       "Low": 4
     },
-    "practice/power-automate-fixed.zip": {
+    "practice/panda-test-power-automate-fixed.zip": {
       "High": 0,
       "Medium": 2,
       "Low": 1
     },
-    "practice/uipath-risky.zip": {
+    "practice/panda-test-uipath-risky.zip": {
       "High": 4,
       "Medium": 5,
       "Low": 3
     },
-    "practice/uipath-fixed.zip": {
+    "practice/panda-test-uipath-fixed.zip": {
       "High": 0,
       "Medium": 0,
       "Low": 1
     },
-    "practice/risky/lead-intake.json": {
+    "practice/risky/panda-test-n8n.json": {
       "High": 5,
       "Medium": 3,
       "Low": 2
     },
-    "practice/fixed/lead-intake.json": {
+    "practice/fixed/panda-test-n8n.json": {
       "High": 0,
       "Medium": 1,
       "Low": 0
     },
-    "practice/make-order-sync.json": {
+    "practice/panda-test-make.json": {
       "High": 3,
       "Medium": 3,
       "Low": 1
     },
-    "practice/risky/mcp.json": {
+    "practice/risky/panda-test-mcp.json": {
       "High": 6,
       "Medium": 5,
       "Low": 0
     },
-    "practice/fixed/mcp.json": {
+    "practice/fixed/panda-test-mcp.json": {
       "High": 0,
       "Medium": 0,
       "Low": 0
     },
-    "practice/risky/support-agent.json": {
+    "practice/risky/panda-test-ai-agent.json": {
       "High": 5,
       "Medium": 6,
       "Low": 3
     },
-    "practice/fixed/support-agent.json": {
+    "practice/fixed/panda-test-ai-agent.json": {
+      "High": 0,
+      "Medium": 1,
+      "Low": 0
+    },
+    "practice/panda-test-web-shop-risky.zip": {
+      "High": 7,
+      "Medium": 6,
+      "Low": 2
+    },
+    "practice/panda-test-web-shop-fixed.zip": {
       "High": 0,
       "Medium": 1,
       "Low": 0
@@ -174,8 +193,9 @@
     "backend/accounts.py": "5fa95959b9e55528",
     "backend/agentscan.py": "f77d727e57421f1d",
     "backend/audit.py": "86b5bf7ec8645596",
+    "backend/codesec.py": "021e680060150c73",
     "backend/connectors.py": "a3490e095dee8e0b",
-    "backend/controls.py": "5a8fc48623a2e610",
+    "backend/controls.py": "9c4aaa3b016286e9",
     "backend/customrules.py": "c0c377118ee0fd73",
     "backend/dispatch.py": "881f6f9158711d15",
     "backend/enterprise.py": "c213fadddec0602d",
@@ -183,7 +203,7 @@
     "backend/fixer.py": "1947ce354d707672",
     "backend/flowio.py": "149af8be80933a78",
     "backend/gate.py": "793c878a74649fdc",
-    "backend/modeldriven.py": "f9b01e4cd4a87425",
+    "backend/modeldriven.py": "9e6497f02714fa16",
     "backend/pdf.py": "cb81627c04372c9d",
     "backend/platforms.py": "e8b7bd1930829f1f",
     "backend/requirements.txt": "dc61404720b1f7e5",
@@ -191,26 +211,30 @@
     "backend/sarif.py": "6952f2e77d1980b2",
     "backend/scanner.py": "f0010410c9c765f7",
     "backend/scheduler.py": "d5029cabf39b0d90",
+    "backend/supplychain.py": "e1101a63d41fb459",
     "backend/tickets.py": "b62becd66637d683",
+    "backend/webfetch.py": "c2bb0f89c26bb8c4",
+    "backend/webscan.py": "b543a0827375c569",
     "backend/workflowscan.py": "cb6195724b6817f3",
     "frontend/src/api/client.ts": "138cb36a833c2cee",
     "frontend/src/components/workbench/AdminPanel.tsx": "f064dc2668f1c707",
     "frontend/src/components/workbench/Explorer.tsx": "5b7fca461c5d9a0b",
     "frontend/src/components/workbench/FindingsPanel.tsx": "90a259952e2269d3",
     "frontend/src/components/workbench/HelpHintTab.tsx": "d47db81569120497",
-    "frontend/src/components/workbench/NewApplicationWizard.tsx": "9d11546c56af73b8",
+    "frontend/src/components/workbench/NewApplicationWizard.tsx": "ac8d79551a163b37",
     "frontend/src/components/workbench/PropertiesTab.tsx": "73e774304c67afe0",
     "frontend/src/components/workbench/RuleLibraryTab.tsx": "60181f4ecf5b007d",
     "frontend/src/components/workbench/SaaReportDialog.tsx": "e7eb6e6bf6a7aa04",
     "frontend/src/components/workbench/ScanConfigDialog.tsx": "42253de42660b473",
     "frontend/src/components/workbench/SchedulesPanel.tsx": "93c1c7bc897eaebc",
+    "frontend/src/components/workbench/WebScanDialog.tsx": "d01c13732fd67709",
     "frontend/src/components/workbench/WelcomeTab.tsx": "03789e89c72d5500",
-    "frontend/src/data/helpHints.ts": "1caff02e0f8dcd95",
+    "frontend/src/data/helpHints.ts": "7f3d09b04edbe389",
     "frontend/src/lib/execReport.ts": "041a56b8345591a9",
     "frontend/src/lib/report.ts": "44702ed4291667ba",
     "frontend/src/lib/saaReport.ts": "9562e3adcf160c74",
     "frontend/src/lib/solutionZip.ts": "77e5f14b2fdb7e94",
     "frontend/src/pages/Login.tsx": "1aa83aaa33e12451",
-    "frontend/src/pages/Workbench.tsx": "a9d0aa69d364d944"
+    "frontend/src/pages/Workbench.tsx": "2228346f927d9121"
   }
 }

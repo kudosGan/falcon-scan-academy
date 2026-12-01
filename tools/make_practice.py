@@ -4,8 +4,8 @@
 
 They are written to public/practice/.
 
-practice/model-driven-risky.zip   a claims app with deliberate mistakes
-practice/model-driven-fixed.zip   the same app with the mistakes corrected
+practice/panda-test-model-driven-risky.zip   a claims app with deliberate mistakes
+practice/panda-test-model-driven-fixed.zip   the same app with the mistakes corrected
 
 Both use the same solution name, so adding the fixed one to the same application in Falcon Scan replaces the risky one
 and the next scan shows what was fixed.
@@ -16,6 +16,7 @@ import zipfile
 
 from make_practice_flows import build_flows
 from make_practice_platforms import build_single_files, build_uipath
+from make_practice_web import build_web
 
 OUT = pathlib.Path(__file__).resolve().parents[1] / "public" / "practice"
 
@@ -118,12 +119,14 @@ def write(path: pathlib.Path, files: dict):
 
 if __name__ == "__main__":
     OUT.mkdir(exist_ok=True)
-    write(OUT / "model-driven-risky.zip", build(fixed=False))
-    write(OUT / "model-driven-fixed.zip", build(fixed=True))
-    write(OUT / "power-automate-risky.zip", build_flows(fixed=False))
-    write(OUT / "power-automate-fixed.zip", build_flows(fixed=True))
-    write(OUT / "uipath-risky.zip", build_uipath(fixed=False))
-    write(OUT / "uipath-fixed.zip", build_uipath(fixed=True))
+    write(OUT / "panda-test-model-driven-risky.zip", build(fixed=False))
+    write(OUT / "panda-test-model-driven-fixed.zip", build(fixed=True))
+    write(OUT / "panda-test-power-automate-risky.zip", build_flows(fixed=False))
+    write(OUT / "panda-test-power-automate-fixed.zip", build_flows(fixed=True))
+    write(OUT / "panda-test-uipath-risky.zip", build_uipath(fixed=False))
+    write(OUT / "panda-test-uipath-fixed.zip", build_uipath(fixed=True))
+    write(OUT / "panda-test-web-shop-risky.zip", build_web(fixed=False))
+    write(OUT / "panda-test-web-shop-fixed.zip", build_web(fixed=True))
     for name, text in build_single_files().items():
         (OUT / name).parent.mkdir(parents=True, exist_ok=True)
         (OUT / name).write_text(text, encoding="utf-8", newline="\n")

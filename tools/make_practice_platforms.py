@@ -82,7 +82,7 @@ def n8n_workflow(fixed: bool) -> dict:
     if not fixed:
         nodes.append(node(5, "Clean up", "n8n-nodes-base.executeCommand", {"command": "rm -rf /tmp/leads/{{ $json.body.folder }}"},
                           continueOnFail=True))
-    workflow = {"name": "Lead intake to CRM", "active": True, "nodes": nodes,
+    workflow = {"name": "Panda Test n8n to CRM", "active": True, "nodes": nodes,
                 "connections": {"Incoming lead": {"main": [[{"node": "Save to CRM", "type": "main", "index": 0}]]}},
                 "settings": {"errorWorkflow": "99"} if fixed else {}}
     if not fixed:
@@ -91,7 +91,7 @@ def n8n_workflow(fixed: bool) -> dict:
 
 
 MAKE_SCENARIO = {
-    "name": "Order sync",
+    "name": "Panda Test Make",
     "flow": [
         {"id": 1, "module": "gateway:CustomWebHook", "version": 1, "parameters": {"hook": 123456, "maxResults": 1}, "mapper": {}},
         {"id": 2, "module": "http:ActionSendData", "version": 3, "parameters": {"handleErrors": False},
@@ -159,8 +159,8 @@ def build_single_files() -> dict:
     """Relative path under public/practice -> text."""
     out = {}
     for folder, fixed in (("risky", False), ("fixed", True)):
-        out[f"{folder}/lead-intake.json"] = json.dumps(n8n_workflow(fixed), indent=2) + "\n"
-        out[f"{folder}/mcp.json"] = json.dumps(mcp_config(fixed), indent=2) + "\n"
-        out[f"{folder}/support-agent.json"] = json.dumps(agent(fixed), indent=2) + "\n"
-    out["make-order-sync.json"] = json.dumps(MAKE_SCENARIO, indent=2) + "\n"
+        out[f"{folder}/panda-test-n8n.json"] = json.dumps(n8n_workflow(fixed), indent=2) + "\n"
+        out[f"{folder}/panda-test-mcp.json"] = json.dumps(mcp_config(fixed), indent=2) + "\n"
+        out[f"{folder}/panda-test-ai-agent.json"] = json.dumps(agent(fixed), indent=2) + "\n"
+    out["panda-test-make.json"] = json.dumps(MAKE_SCENARIO, indent=2) + "\n"
     return out

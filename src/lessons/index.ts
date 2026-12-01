@@ -8,6 +8,7 @@ import PowerAutomate from "./PowerAutomate";
 import Rpa from "./Rpa";
 import N8nAndMake from "./N8nAndMake";
 import McpAndAiAgents from "./McpAndAiAgents";
+import WebApps from "./WebApps";
 import ReportsAndControls from "./ReportsAndControls";
 import ReleaseChecks from "./ReleaseChecks";
 import TeamFeatures from "./TeamFeatures";
@@ -24,6 +25,7 @@ export const LESSONS: Record<string, ComponentType> = {
   "rpa": Rpa,
   "n8n-and-make": N8nAndMake,
   "mcp-and-ai-agents": McpAndAiAgents,
+  "web-applications": WebApps,
   "reports-and-controls": ReportsAndControls,
   "release-checks": ReleaseChecks,
   "team-features": TeamFeatures,

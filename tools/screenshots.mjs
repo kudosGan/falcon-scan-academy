@@ -160,7 +160,7 @@ async function run() {
 
   // Chapter 3: the first scan
   await click("button", "Create a new application");
-  await newApplication("Power Automate cloud flows", "My first scan", practice("risky-flow.json"), { type: "wizard-type", files: "wizard-files" });
+  await newApplication("Power Automate cloud flows", "Panda Test Flow", practice("panda-test-flow.json"), { type: "wizard-type", files: "wizard-files" });
   await shot("properties");
   await scan();
   await shot("analysis");
@@ -172,7 +172,7 @@ async function run() {
   await click(".perspectives button", "Configuration");
   await click(".tabstrip button", "Welcome");
   await click("button", "Create a new application");
-  await newApplication("Model-driven app (solution .zip)", "Claims app", practice("model-driven-risky.zip"), { files: "md-wizard" });
+  await newApplication("Model-driven app (solution .zip)", "Panda Test Model-driven App", practice("panda-test-model-driven-risky.zip"), { files: "md-wizard" });
   await shot("md-properties");
   await scan();
   await click(".perspectives button", "Triage");
@@ -187,7 +187,7 @@ async function run() {
 
   await click(".perspectives button", "Configuration");
   await click(".tabstrip button", "Properties");
-  await choose(".center-body input[type=file]", [practice("model-driven-fixed.zip")]);
+  await choose(".center-body input[type=file]", [practice("panda-test-model-driven-fixed.zip")]);
   await click(".bottom .tabstrip button", "Console");
   await sees("flow file(s) added");
   await scan();
@@ -200,7 +200,7 @@ async function run() {
   await click(".perspectives button", "Configuration");
   await click(".tabstrip button", "Welcome");
   await click("button", "Create a new application");
-  await newApplication("Power Platform solution package", "Order flows", practice("power-automate-risky.zip"));
+  await newApplication("Power Platform solution package", "Panda Test Power Automate", practice("panda-test-power-automate-risky.zip"));
   await scan();
   await click(".perspectives button", "Triage");
   await sees("11 finding(s)");
@@ -209,7 +209,7 @@ async function run() {
   await shot("pa-findings");
 
   await click(".perspectives button", "Configuration");
-  await evaluate(`__find(".explorer .tree-row", "Order flows").querySelector(".tw").click()`);
+  await evaluate(`__find(".explorer .tree-row", "Panda Test Power Automate").querySelector(".tw").click()`);
   await sees("Send order to partner.json");
   await evaluate(`(() => { const row = __find(".explorer .tree-row", "Send order to partner.json"), r = row.getBoundingClientRect();
     row.dispatchEvent(new MouseEvent("contextmenu", { bubbles: true, cancelable: true, clientX: r.left + 90, clientY: r.top + 10 })); })()`);
@@ -221,9 +221,9 @@ async function run() {
   await evaluate(`(() => { const c = document.querySelector(".console"); c.scrollTop = c.scrollHeight; })()`);
   await shot("pa-autofix-console");
 
-  await click(".explorer .tree-row", "Order flows");
+  await click(".explorer .tree-row", "Panda Test Power Automate");
   await click(".tabstrip button", "Properties");
-  await choose(".center-body input[type=file]", [practice("power-automate-fixed.zip")]);
+  await choose(".center-body input[type=file]", [practice("panda-test-power-automate-fixed.zip")]);
   await click(".bottom .tabstrip button", "Console");
   await sees("2 flow file(s) added");
   await sleep(600);
@@ -246,15 +246,15 @@ async function run() {
     await click("table.grid tr.row", row);
     if (picture) await shot(picture);
   }
-  await platform("UiPath", "Invoice robot", "uipath-risky.zip", 12, "Hard-coded credential", "rpa-findings");
-  await platform("n8n workflow", "Lead intake", "risky/lead-intake.json", 10, "Webhook trigger open to anyone", "n8n-findings");
-  await platform("MCP server configuration", "MCP setup", "risky/mcp.json", 11, "Hard-coded secret", "mcp-findings");
+  await platform("UiPath", "Panda Test UiPath", "panda-test-uipath-risky.zip", 12, "Hard-coded credential", "rpa-findings");
+  await platform("n8n workflow", "Panda Test n8n", "risky/panda-test-n8n.json", 10, "Webhook trigger open to anyone", "n8n-findings");
+  await platform("MCP server configuration", "Panda Test MCP", "risky/panda-test-mcp.json", 11, "Hard-coded secret", "mcp-findings");
 
   // chapter 9 quotes the auto-fix totals, so check them on the real screen
   await click(".perspectives button", "Configuration");
-  await evaluate(`__find(".explorer .tree-row", "MCP setup").querySelector(".tw").click()`);
-  await sees("mcp.json");
-  await evaluate(`(() => { const row = __find(".explorer .tree-row", "mcp.json"), r = row.getBoundingClientRect();
+  await evaluate(`__find(".explorer .tree-row", "Panda Test MCP").querySelector(".tw").click()`);
+  await sees("panda-test-mcp.json");
+  await evaluate(`(() => { const row = __find(".explorer .tree-row", "panda-test-mcp.json"), r = row.getBoundingClientRect();
     row.dispatchEvent(new MouseEvent("contextmenu", { bubbles: true, cancelable: true, clientX: r.left + 90, clientY: r.top + 10 })); })()`);
   await click("[role=menuitem]", "Generate fixed copy");
   await click(".bottom .tabstrip button", "Console");
@@ -275,15 +275,49 @@ async function run() {
     await sees(summary);
     console.log("  checked", app, summary);
   }
-  await rescan("MCP setup", "fixed/mcp.json", 1, "0 new · 11 fixed · 0 unchanged");
-  await rescan("Invoice robot", "uipath-fixed.zip", 2, "0 new · 11 fixed · 1 unchanged");
-  await rescan("Lead intake", "fixed/lead-intake.json", 1, "0 new · 9 fixed · 1 unchanged");
+  await rescan("Panda Test MCP", "fixed/panda-test-mcp.json", 1, "0 new · 11 fixed · 0 unchanged");
+  await rescan("Panda Test UiPath", "panda-test-uipath-fixed.zip", 2, "0 new · 11 fixed · 1 unchanged");
+  await rescan("Panda Test n8n", "fixed/panda-test-n8n.json", 1, "0 new · 9 fixed · 1 unchanged");
 
-  await platform("AI agent definition", "Support agent", "risky/support-agent.json", 14, "Prompt-injection path", "agent-findings");
-  await rescan("Support agent", "fixed/support-agent.json", 1, "0 new · 13 fixed · 1 unchanged");
-  await platform("Make scenario blueprint", "Order sync", "make-order-sync.json", 7, "Webhook trigger", "");   // chapter 8 quotes the count; no picture
+  await platform("AI agent definition", "Panda Test AI Agent", "risky/panda-test-ai-agent.json", 14, "Prompt-injection path", "agent-findings");
+  await rescan("Panda Test AI Agent", "fixed/panda-test-ai-agent.json", 1, "0 new · 13 fixed · 1 unchanged");
+  await platform("Make scenario blueprint", "Panda Test Make", "panda-test-make.json", 7, "Webhook trigger", "");   // chapter 8 quotes the count; no picture
 
-  // Chapters 10 and 12: report dialog, rule library, custom rules, schedules, users and audit log
+  // The web applications chapter: the setup window, the findings, then the fixed code in the same application
+  async function webDialog(name, file, picture) {
+    await fill(name ? "Application name" : "", name ?? "", ".web-row").catch((e) => { if (name) throw e; });
+    await choose(".web-scan input[type=file]", [practice(file)]);
+    await sleep(400);
+    if (picture) await shot(picture);
+    await click(".web-scan button.primary", "Scan");
+    await sleep(1500);
+    await until("the scan to finish", () => evaluate(`!!__find(".statusbar span", "Ready")`));
+    await sleep(2500);
+    await click(".perspectives button", "Triage");
+  }
+  await click(".perspectives button", "Configuration");
+  await click(".tabstrip button", "Welcome");
+  await click("button", "Create a new application");
+  await click(".wiz-radio", "Web, Node or C#/.NET application");
+  await click(".wiz-foot button", "Next");
+  await sees("Web application scan");
+  await webDialog("Panda Test Web Shop", "panda-test-web-shop-risky.zip", "web-dialog");
+  await sees("15 finding(s)");
+  await click(".bottom .tabstrip button", "Findings");
+  await click("table.grid tr.row", "Database query built from request input");
+  await shot("web-findings");
+  await click(".perspectives button", "Configuration");
+  await click(".tabstrip button", "Welcome");
+  await click("button", "Scan a web application");
+  await evaluate(`(() => { const s = document.querySelector(".web-scan select"); const o = [...s.options].find((x) => x.textContent === "Panda Test Web Shop");
+    Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value").set.call(s, o.value); s.dispatchEvent(new Event("change", { bubbles: true })); })()`);
+  await sleep(300);
+  await webDialog(null, "panda-test-web-shop-fixed.zip", "");
+  await click(".bottom .tabstrip button", "Changes");
+  await sees("0 new · 14 fixed · 1 unchanged");
+  console.log("  checked Panda Test Web Shop 0 new · 14 fixed · 1 unchanged");
+
+  // Report dialog, rule library, custom rules, schedules, users and audit log, rule library, custom rules, schedules, users and audit log
   await click(".perspectives button", "SA&A report");
   await sees("Control mapping");
   await shot("report-dialog");

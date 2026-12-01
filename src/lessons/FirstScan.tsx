@@ -14,7 +14,7 @@ export default function FirstScan() {
       <p>You need an account with the <b>Assessor</b> or <b>Administrator</b> role. About 10 minutes.</p></Callout>
 
       <Heading id="practice-file">Get the practice file</Heading>
-      <Downloads files={[{ file: "risky-flow.json", label: "Download risky-flow.json" }]} />
+      <Downloads files={[{ file: "panda-test-flow.json", label: "Download panda-test-flow.json" }]} />
       <p>It is a made-up Power Automate flow with deliberate mistakes. Its password is fake.</p>
 
       <Heading id="create">Step 1: create an application</Heading>
@@ -26,8 +26,8 @@ export default function FirstScan() {
 
       <Heading id="add-file">Step 2: name it and add the file</Heading>
       <ol>
-      <li>In <b>Name</b>, type <code>My first scan</code>.</li>
-      <li>Click <Key>Files…</Key> and choose <code>risky-flow.json</code>.</li>
+      <li>In <b>Name</b>, type <code>Panda Test Flow</code>.</li>
+      <li>Click <Key>Files…</Key> and choose <code>panda-test-flow.json</code>.</li>
       <li>Check that you see <b>1 flow file(s) loaded</b>, then click <Key>Finish</Key>.</li>
       </ol>
       <Figure image="wizard-files.png" alt="The wizard with the name filled in and one flow file loaded" />

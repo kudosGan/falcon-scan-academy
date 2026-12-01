@@ -24,7 +24,7 @@ export default function WhatIsFalconScan() {
                 ["n8n and Make", <>An exported <code>.json</code></>, "Built, not yet confirmed on real exports"],
                 ["MCP servers and AI agents", <>A configuration <code>.json</code></>, "Built; some checks are judgements"],
                 ["Automation Anywhere and Blue Prism", "Exported bot or release files", "Basic checks only"],
-                ["Web apps: HTML, CSS, JavaScript, React and Next.js", <>A source <code>.zip</code>, the site's address, or both</>, "Basic checks only; no lesson yet (see Help Hint in the app)"],
+                ["Web, Node and C#/.NET apps", <>A source <code>.zip</code>, the site's address, or both</>, "Basic checks only. See the Web applications and .NET chapter"],
               ]}
             />
 

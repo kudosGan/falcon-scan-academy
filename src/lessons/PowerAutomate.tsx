@@ -51,13 +51,13 @@ export default function PowerAutomate() {
 
       <Heading id="practice">Practice: the order flows</Heading>
       <p>A made-up shop has two flows. <b>Send order to partner</b> passes each new order to another company. <b>Weekly order report</b> emails the orders every Monday. Both have deliberate mistakes. Every password and key is fake.</p>
-      <Downloads files={[{ file: "power-automate-risky.zip", label: "Download the risky flows" }, { file: "power-automate-fixed.zip", label: "Download the fixed flows" }]} />
+      <Downloads files={[{ file: "panda-test-power-automate-risky.zip", label: "Download the risky flows" }, { file: "panda-test-power-automate-fixed.zip", label: "Download the fixed flows" }]} />
       <p>These are simplified practice files for Falcon Scan. Do not import them into Power Automate.</p>
 
       <Heading id="step-scan">Step 1: scan the risky flows</Heading>
       <ol>
         <li>Create a new application and choose <b>Power Platform solution package</b>.</li>
-        <li>Name it <code>Order flows</code>, click <Key>Files…</Key> and choose <code>power-automate-risky.zip</code>.</li>
+        <li>Name it <code>Panda Test Power Automate</code>, click <Key>Files…</Key> and choose <code>panda-test-power-automate-risky.zip</code>.</li>
         <li>Click <Key>Finish</Key>. The application lists two flows.</li>
         <li>Click <Key>&#9654; Scan</Key>, then <Key>Triage</Key>.</li>
       </ol>
@@ -111,7 +111,7 @@ export default function PowerAutomate() {
       <Heading id="autofix">Step 5: try auto-fix</Heading>
       <p>Auto-fix makes a <b>corrected copy</b> for a few simple problems.</p>
       <ol>
-        <li>Click <Key>Configuration</Key>. In the Explorer, click the arrow beside <b>Order flows</b>.</li>
+        <li>Click <Key>Configuration</Key>. In the Explorer, click the arrow beside <b>Panda Test Power Automate</b>.</li>
         <li>Right-click <b>Send order to partner.json</b>.</li>
         <li>Choose <b>Generate fixed copy…</b></li>
       </ol>
@@ -130,8 +130,8 @@ export default function PowerAutomate() {
 
       <Heading id="step-rescan">Step 6: prove the fix with a second scan</Heading>
       <ol>
-        <li>Click <b>Order flows</b>, then open <Key>Properties</Key>.</li>
-        <li>Add <code>power-automate-fixed.zip</code> in the file box. The flow names match, so both risky flows are replaced.</li>
+        <li>Click <b>Panda Test Power Automate</b>, then open <Key>Properties</Key>.</li>
+        <li>Add <code>panda-test-power-automate-fixed.zip</code> in the file box. The flow names match, so both risky flows are replaced.</li>
         <li>Click <Key>&#9654; Scan</Key>, then <Key>Triage</Key>, then <Key>Changes</Key> in the bottom panel.</li>
       </ol>
       <Callout kind="check" title="Check your result"><b>1 new, 9 fixed, 2 unchanged.</b> That leaves 3 findings, and none of them is High.</Callout>
@@ -158,7 +158,7 @@ export default function PowerAutomate() {
   "dlp": { "blocked": ["dropbox"] }
 }`} />
       <p>From the app's <code>backend</code> folder, with its Python environment active, run:</p>
-      <CodeBlock code={"python falconscan.py power-automate-risky.zip --policy gate.json"} />
+      <CodeBlock code={"python falconscan.py panda-test-power-automate-risky.zip --policy gate.json"} />
       <p>The risky flows gain a <b>Connector blocked by DLP policy</b> finding and the check fails. With the fixed file it passes, because no High finding remains. This checks the files against the rule you wrote. It does not read or change the data loss prevention (DLP) policies in your Power Platform environment.</p>
 
       <Heading id="not-checked">What is not checked</Heading>

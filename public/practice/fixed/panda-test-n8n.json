@@ -1,5 +1,5 @@
 {
-  "name": "Lead intake to CRM",
+  "name": "Panda Test n8n to CRM",
   "active": true,
   "nodes": [
     {
@@ -14,7 +14,7 @@
       "parameters": {
         "httpMethod": "POST",
         "path": "lead-intake",
-        "authentication": "none"
+        "authentication": "headerAuth"
       }
     },
     {
@@ -28,19 +28,8 @@
       ],
       "parameters": {
         "method": "POST",
-        "url": "http://crm.partner.example.com/api/leads",
-        "sendHeaders": true,
-        "headerParameters": {
-          "parameters": [
-            {
-              "name": "Authorization",
-              "value": "Bearer practice0only1c27d4e45b0a6c1d2e3f4"
-            }
-          ]
-        },
-        "options": {
-          "allowUnauthorizedCerts": true
-        }
+        "url": "https://crm.partner.example.com/api/leads",
+        "authentication": "genericCredentialType"
       }
     },
     {
@@ -54,7 +43,10 @@
       ],
       "parameters": {
         "operation": "executeQuery",
-        "query": "SELECT * FROM customers WHERE email = '{{ $json.body.email }}'"
+        "query": "SELECT * FROM customers WHERE email = $1",
+        "options": {
+          "queryReplacement": "={{ $json.body.email }}"
+        }
       }
     },
     {
@@ -69,20 +61,6 @@
       "parameters": {
         "model": "gpt-4o"
       }
-    },
-    {
-      "id": "5",
-      "name": "Clean up",
-      "type": "n8n-nodes-base.executeCommand",
-      "typeVersion": 2,
-      "position": [
-        1200,
-        0
-      ],
-      "parameters": {
-        "command": "rm -rf /tmp/leads/{{ $json.body.folder }}"
-      },
-      "continueOnFail": true
     }
   ],
   "connections": {
@@ -98,15 +76,7 @@
       ]
     }
   },
-  "settings": {},
-  "pinData": {
-    "Incoming lead": [
-      {
-        "json": {
-          "email": "jane.doe@example.com",
-          "phone": "+1 555 0100"
-        }
-      }
-    ]
+  "settings": {
+    "errorWorkflow": "99"
   }
 }

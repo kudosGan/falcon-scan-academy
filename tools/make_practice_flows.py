@@ -1,7 +1,7 @@
 """The Power Automate practice solutions (chapter 6), used by make_practice.py. Everything is made up; every credential is fake.
 
-power-automate-risky.zip   two order flows with deliberate mistakes
-power-automate-fixed.zip   the same flows corrected
+panda-test-power-automate-risky.zip   two order flows with deliberate mistakes
+panda-test-power-automate-fixed.zip   the same flows corrected
 
 The flow names and step names match, so adding the fixed file to the same application replaces the risky flows and the
 next scan shows what was fixed.

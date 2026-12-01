@@ -11,8 +11,8 @@ export default function WhatIsFalconScan() {
       <ul><li>say what Falcon Scan does in one sentence</li><li>say what a clean result does and does not mean</li><li>understand the main words used in these lessons</li></ul></Callout>
 
       <Heading id="in-one-sentence">In one sentence</Heading>
-      <p>Falcon Scan reads the files that describe an automation, an app or an AI agent, and lists the security risks it recognises, with advice on how to fix them.</p>
-      <p>Think of a building inspector who checks the <em>plans</em>. The inspector can spot a missing fire door on paper, but cannot tell you whether somebody leaves a real door propped open. Falcon Scan reads the plans. It does not run your automation, and it does not test the live system.</p>
+      <p>Falcon Scan reads the files that describe an automation, an app or an AI agent, and lists the security risks it recognises, with advice on how to fix them. For a web app, it can also check the running website.</p>
+      <p>Think of a building inspector who checks the <em>plans</em>. The inspector can spot a missing fire door on paper, but cannot tell you whether somebody leaves a real door propped open. Falcon Scan reads the plans. It does not run your automation or your uploaded code. The one live check is for websites: if you give an address and confirm you may test it, Falcon Scan makes a few read-only visits.</p>
 
       <Heading id="what-it-reads">What it can read</Heading>
       <DataTable
@@ -24,6 +24,7 @@ export default function WhatIsFalconScan() {
                 ["n8n and Make", <>An exported <code>.json</code></>, "Built, not yet confirmed on real exports"],
                 ["MCP servers and AI agents", <>A configuration <code>.json</code></>, "Built; some checks are judgements"],
                 ["Automation Anywhere and Blue Prism", "Exported bot or release files", "Basic checks only"],
+                ["Web apps: HTML, CSS, JavaScript, React and Next.js", <>A source <code>.zip</code>, the site's address, or both</>, "Basic checks only; no lesson yet (see Help Hint in the app)"],
               ]}
             />
 

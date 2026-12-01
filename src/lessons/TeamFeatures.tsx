@@ -57,8 +57,8 @@ export default function TeamFeatures() {
         <li>Click <Key>Run now</Key> to test it.</li>
       </ol>
       <Figure image="schedules.png" alt="A schedule for a saved application with its last result" />
-      <Callout kind="warn" title="What a schedule does not do">It scans the files <b>saved in Falcon Scan</b> again. It does not fetch new versions from your live platform, so it cannot see a change you have not uploaded. It does not send email or chat alerts. The backend must be running.</Callout>
-      <p>A server administrator can also allow schedules for a folder on the server, by setting <code>FALCON_SCAN_ROOT</code>. The result then covers whatever exports are in that folder. A schedule's result ignores findings marked Fixed, Accepted risk or Noise.</p>
+      <Callout kind="warn" title="What a schedule does not do">It scans the files <b>saved in Falcon Scan</b> again. The exception is a saved website address, which is visited again each time. It does not fetch new versions from your live platform, so it cannot see a change you have not uploaded. It does not send email or chat alerts. The backend must be running.</Callout>
+      <p>A server administrator can also allow schedules for a folder on the server, by setting <code>FALCON_SCAN_ROOT</code>. The result then covers whatever exports are in that folder. If a <code>.zip</code> or <code>.nupkg</code> there cannot be read at all, the schedule shows <b>NOT scanned</b> and the gate fails (a <b>Report only</b> schedule shows that the scan is incomplete). A schedule's result ignores findings marked Fixed, Accepted risk or Noise.</p>
 
       <Heading id="config">Choose which rules run</Heading>
       <p>Choose <b>Tools &#9656; Scan Configuration…</b> to turn rules on or off or change their severity. The <b>Normal scan</b> setting runs every built-in rule. The configuration applies from the next scan.</p>

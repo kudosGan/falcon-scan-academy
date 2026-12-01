@@ -39,11 +39,12 @@ export default function ReleaseChecks() {
         head={["Exit code", "Meaning"]}
         rows={[
           ["0", "The gate passed."],
-          ["1", "The gate failed: there are blocking findings."],
+          ["1", "The gate failed: there are blocking findings, or an archive in a folder was not scanned."],
           ["2", "Bad input, such as a file that does not exist or an unreadable policy."],
         ]}
       />
       <p>An <b>exit code</b> is the number a command leaves behind. A pipeline reads it to decide whether to continue.</p>
+      <Callout kind="warn" title="A folder must be fully read">When you scan a folder, a <code>.zip</code> or <code>.nupkg</code> that is damaged or has nothing readable fails the gate, and is listed as <b>NOT SCANNED</b>. A waiver cannot cover it: fix or remove the file. With <code>--fail-on none</code> it is listed but does not fail. A <code>.zip</code> that was only partly read, or a damaged single file, does not fail the gate, so check the notes the command prints.</Callout>
       <Callout kind="warn" title="The command line ignores your triage">It does not read statuses from the workbench. To allow an exception, write a waiver in a policy file.</Callout>
       <h3>Choose how strict to be</h3>
       <CodeBlock code={"python falconscan.py power-automate-fixed.zip --fail-on Medium"} />

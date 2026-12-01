@@ -6,7 +6,7 @@ const q = (ask: string, options: string[], answer: number, why: string): QuizQue
 export const QUIZZES: Record<string, QuizQuestion[]> = {
   "what-is-falcon-scan": [
     q("What does Falcon Scan do with your automation?", ["Runs it and watches what happens", "Reads its exported files and lists the risks it recognises", "Attacks the live system to test it"], 1,
-      "It reads the files that describe the automation. It does not run it or test the live system."),
+      "It reads the files that describe the automation. It does not run it."),
     q("A scan shows no findings. What can you honestly say?", ["The system is secure", "The checks that ran found nothing in the files that were scanned", "No further review is needed"], 1,
       "Missing files, rules that are off and unknown risks do not appear in a scan."),
     q("What is a finding?", ["A saved result of a whole scan", "A group of files scanned together", "One risk that a check found, with its place and advice"], 2,

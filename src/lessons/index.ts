@@ -12,6 +12,7 @@ import WebApps from "./WebApps";
 import ReportsAndControls from "./ReportsAndControls";
 import ReleaseChecks from "./ReleaseChecks";
 import TeamFeatures from "./TeamFeatures";
+import ClientQuestionnaire from "./ClientQuestionnaire";
 import Troubleshooting from "./Troubleshooting";
 
 /** The written lessons, by chapter slug (src/data/chapters.ts). */
@@ -29,5 +30,6 @@ export const LESSONS: Record<string, ComponentType> = {
   "reports-and-controls": ReportsAndControls,
   "release-checks": ReleaseChecks,
   "team-features": TeamFeatures,
+  "client-questionnaire": ClientQuestionnaire,
   "troubleshooting": Troubleshooting,
 };

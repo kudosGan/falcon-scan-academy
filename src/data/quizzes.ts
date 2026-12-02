@@ -108,6 +108,14 @@ export const QUIZZES: Record<string, QuizQuestion[]> = {
     q("Which text should you never use in a custom rule?", ["An old server name", "A forbidden word", "A real password or key"], 2,
       "Rule text is saved where other people can see it."),
   ],
+  "client-questionnaire": [
+    q("The client's answers say permission to test was given in writing. What does Falcon Scan do with that?", ["Starts a penetration test", "Treats it as the client's statement, not proof", "Ticks the permission box for you"], 1,
+      "Answers are not proof of permission. You still confirm each test yourself."),
+    q("Who can allow a scan before the required answers arrive?", ["Any viewer", "An administrator, with a written reason", "Nobody"], 1,
+      "The reason is at least 10 characters, is recorded and appears in the report."),
+    q("What happens to an assistant suggestion that does not quote the client's exact words?", ["It is shown in red", "It is thrown away", "It is added to the notes"], 1,
+      "Every suggestion has to quote the client's own words, and the assistant can only suggest."),
+  ],
   "troubleshooting": [
     q("The screen says Cannot reach the backend. What is wrong?", ["The scanner part is not running or cannot be reached", "Your file is safe", "Your password expired"], 0,
       "Start the backend, then try again."),

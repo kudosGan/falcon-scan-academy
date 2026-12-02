@@ -35,6 +35,7 @@ export const PARTS: Part[] = [
     chapter("reports-and-controls", "Reports and control mapping", "Choose, make and share reports, and use control numbers honestly.", true),
     chapter("release-checks", "Release checks and pipelines", "Release gate, waivers, exit codes and a pipeline example.", true),
     chapter("team-features", "Users, schedules, tickets and custom rules", "Accounts, audit log, schedules, scan settings and your own rules.", true),
+    chapter("client-questionnaire", "Questionnaire for the client", "Send questions, upload the answers, let the planner set up the scans, and add notes to the report.", true),
     chapter("troubleshooting", "Troubleshooting and limits", "Common problems, asking for help safely and what scans cannot tell you.", true),
   ] },
 ];

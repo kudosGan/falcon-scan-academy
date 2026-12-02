@@ -2,7 +2,7 @@
 
 The tutorial website for [Falcon Scan](https://github.com/kudosGan/FalconScan-Automation-AI-Security-Analyzer): practical lessons for IT beginners.
 
-All 14 chapters are written. Each ends with a 3-question quiz; passing it earns a badge, and all 14 badges unlock a certificate of
+All 15 chapters are written. Each ends with a 3-question quiz; passing it earns a badge, and all 15 badges unlock a certificate of
 completion. Progress and the certificate name are kept only in the learner's browser (localStorage). This records self-paced completion: identity
 and results are not verified, and it is not an accredited or professional certification. Do not add anything that suggests it can be checked.
 
@@ -36,7 +36,7 @@ It is a React + TypeScript site built with Vite. Each component and page has its
     "../Automation Scan/backend/.venv/Scripts/python" tools/check.py --app "../Automation Scan"
 
 1. Read each lesson the check lists, and correct it.
-2. If screens changed, retake the pictures: `node tools/screenshots.mjs` (it uses a temporary demo copy of the app).
+2. If screens changed, retake the pictures: `node tools/screenshots.mjs` (it uses a temporary demo copy of the app). The questionnaire chapter's pictures come from `node tools/questionnaire-screenshots.mjs "<empty folder>"`; copy its `q-*.png` files into `public/img`.
 3. Look through the pictures, then read the changed pages with `npm run dev`.
 4. Record the review: run the check again with `--reviewed`, then once more without it.
 

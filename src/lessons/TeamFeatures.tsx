@@ -69,21 +69,7 @@ export default function TeamFeatures() {
       </ul>
 
       <Heading id="questionnaire">Ask the client before you scan</Heading>
-      <p>When you assess an application for a client, first find out what it is. The <b>Questionnaire</b> menu helps you do that.</p>
-      <ol>
-        <li><b>Send to client</b>: choose the standard questionnaire, or a template for web apps, model-driven apps, flows, AI agents or RPA robots. Download the <b>client form</b> and email it.</li>
-        <li>The client fills it in on their own computer. It works offline, sends nothing anywhere, and saves a file called <code>questionnaire-answers.json</code>.</li>
-        <li><b>Upload the client's answers</b>. Falcon Scan keeps only answers to the questions it sent, and removes anything that looks like a password or key.</li>
-        <li><b>Review answers and scan plan</b>: the <b>scan planner</b> suggests which scans to run, fills in the web scan window and the SA&amp;A report details, and warns about risky choices.</li>
-      </ol>
-      <Callout kind="tip" title="The planner is not artificial intelligence">It applies fixed rules to the answers. Nothing leaves the server, and the answers are not checked against the client's real systems. You still decide.</Callout>
-      <ul>
-        <li><b>Scans wait for the required answers.</b> Only an administrator can allow a scan sooner, and must give a written reason. The reason is recorded and appears in the report.</li>
-        <li><b>Customize</b> lets you copy a template and change it. A few core questions cannot be removed. <b>Share</b> exports and imports questionnaire files, without answers.</li>
-        <li>The report includes the answers as scope and assumptions, marked as given by the client and not verified.</li>
-        <li>Never put passwords in a questionnaire. It asks only how people sign in and whether test accounts exist.</li>
-        <li>An answer is not permission to test. Penetration and signed-in tests still need the usual approvals and your confirmation.</li>
-      </ul>
+      <p>The <b>Questionnaire</b> menu collects facts about the client's application before you scan it, fills in your scan windows and the SA&amp;A report from the answers, and can hold a scan until the required answers arrive. The next chapter, <b>Questionnaire for the client</b>, walks through it step by step with pictures.</p>
 
       <Heading id="schedules">Scheduled scans</Heading>
       <ol>

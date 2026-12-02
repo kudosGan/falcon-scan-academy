@@ -1,0 +1,41 @@
+{
+  "format": "falconscan-answers",
+  "version": 1,
+  "questionnaire": {
+    "id": "web",
+    "name": "Web application",
+    "digest": "179a6a210e7c4dd2"
+  },
+  "answers": {
+    "app_name": "Panda Test Client App",
+    "org": "Panda Test Client Ltd",
+    "app_owner": "Pat Owner, product lead",
+    "purpose": "A made-up shop used for practice.",
+    "approver": "Alex Approver, head of security",
+    "declared_by": "Pat Owner",
+    "criticality": "High",
+    "data_class": "Confidential",
+    "hosting_model": "Public cloud",
+    "exposure": "The public internet",
+    "provider_allows": "Yes, we checked the provider's policy",
+    "scan_stage": "Before release",
+    "permission_written": "Yes, in writing",
+    "source_available": "Yes",
+    "libraries_ok": "Yes",
+    "data_kinds": [
+      "Personal information"
+    ],
+    "test_envs": [
+      "Test"
+    ],
+    "signin_method": [
+      "User name and password"
+    ],
+    "frameworks": [
+      "NIST 800-53"
+    ],
+    "test_url": "http://127.0.0.1:8790",
+    "known_issues": "We think the login is weak. The password: Hunter2-made-up was used in tests."
+  },
+  "savedAt": "2026-12-02T01:02:29.539Z"
+}

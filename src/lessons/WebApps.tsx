@@ -197,6 +197,7 @@ export default function WebApps() {
         <li>Plain HTTP is refused, except for a practice site on the same computer.</li>
         <li>Single sign-on and extra sign-in steps are not automated. Use a cookie or token.</li>
       </ul>
+      <Callout kind="tip" title="Pick a check page that treats visitors differently">The check page must open for your test account and show something a visitor does not get. A &ldquo;who am I&rdquo; address often answers everyone, even with no sign-in. Use a page that belongs to the test user, such as their profile or basket. If visitors can open that page too, give text that only the signed-in user sees, such as the test account's user name. If you leave the text empty, visitors must not be able to open the page at all.</Callout>
 
       <Heading id="permissions">Can one user see another user's information?</Heading>
       <p>This is called <b>broken access control</b>. The <b>two-account permission test</b> opens the first account's pages with no sign-in, and with a second account.</p>

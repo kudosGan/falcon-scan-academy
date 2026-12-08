@@ -71,12 +71,14 @@ export default function ReportsAndControls() {
       <p><b>File &#9656; Reports &#9656; Executive Summary (PDF)…</b> looks at the latest assessment of each application: the current position, open High findings and how long they have been open, where the risk is concentrated, progress and suggested next steps.</p>
 
       <Heading id="controls">Control mapping</Heading>
-      <p>Built-in rules list related control numbers from four frameworks:</p>
+      <p>Built-in rules list related control numbers from six frameworks:</p>
       <ul>
         <li>NIST SP 800-53 Rev. 5</li>
         <li>ISO/IEC 27001:2022 Annex A</li>
         <li>SOC 2 Trust Services Criteria</li>
         <li>CIS Controls v8</li>
+        <li>PCI DSS v4.0.1, the rules for handling payment card data</li>
+        <li>HIPAA Security Rule, the United States rules for protecting health information</li>
       </ul>
       <p>You see them in a finding's details, in the Rule Library, in the POA&amp;M, in the SA&amp;A report and in SARIF files. To browse them, choose <b>View &#9656; Pattern Rule Library</b>, then pick a framework in the <b>Controls</b> list. You can search for a control number.</p>
       <Figure image="rule-library.png" alt="The Rule Library showing rules with their related controls" />

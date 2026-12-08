@@ -145,6 +145,19 @@ export default function WebApps() {
       </ol>
       <p>Nothing is sent outside to make it, and you do not need the library check. It lists npm and NuGet libraries with an exact version in your files, so it <b>can be incomplete</b>. It also names private libraries, so think before you share it.</p>
 
+      <Heading id="api-files">API description files</Heading>
+      <p>Many teams describe their API in a file, called <b>OpenAPI</b> or <b>Swagger</b>. If your .zip holds one (<code>.json</code> or <code>.yaml</code>, up to 2 MB), Falcon Scan finds it and checks it.</p>
+      <DataTable
+        head={["Rule", "What the file says"]}
+        rows={[
+          [<code>WEB-APIDOC-001</code>, "An action can be used without signing in. Changing data is Medium, reading is Low."],
+          [<code>WEB-APIDOC-002</code>, "No action asks for sign-in at all."],
+          [<code>WEB-APIDOC-003</code>, "A key or password goes in the web address."],
+          [<code>WEB-APIDOC-004</code>, "The API is offered without encryption (http://)."],
+        ]}
+      />
+      <Callout kind="warn" title="It checks the description, not the API">The real API may be better protected than the file says, or worse. Nothing is called. Confirm each finding with the people who run the API.</Callout>
+
       <Heading id="dotnet">C# and .NET</Heading>
       <p>Use the same window. Falcon Scan reads <code>.cs</code>, <code>.cshtml</code>, <code>.sql</code>, <code>.csproj</code> and the common settings files. It skips <code>obj</code>, <code>bin/Debug</code> and <code>bin/Release</code>. It does not open compiled <code>.dll</code> or <code>.exe</code> files. <code>.aspx</code> pages and Visual Basic code are reported as not scanned.</p>
       <p>The app's code includes a second practice file, <code>samples/Panda Test .NET.zip</code>.</p>

@@ -29,7 +29,7 @@ export default function UnderstandingResults() {
       <ol>
       <li><b>What and where:</b> the title, a sentence about the problem, and the step it is in.</li>
       <li><b>Codes:</b> the rule code, and references such as CWE and OWASP that other security tools also use.</li>
-      <li><b>Related controls:</b> NIST, ISO 27001, SOC 2 and CIS numbers. They show which controls a finding relates to. They have not been checked by an assessor and do not prove compliance.</li>
+      <li><b>Related controls:</b> NIST, ISO 27001, SOC 2, CIS, PCI DSS and HIPAA numbers. They show which controls a finding relates to. They have not been checked by an assessor and do not prove compliance.</li>
       <li><b>How to fix:</b> steps, sometimes a before and after example, and often another way to solve it.</li>
       </ol>
 

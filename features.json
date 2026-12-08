@@ -253,7 +253,7 @@
     "frontend/src/components/workbench/QuestionnaireEditorDialog.tsx": "f12cd4237d878bc5",
     "frontend/src/components/workbench/ReviewQuestionnaireDialog.tsx": "b9b38bd09b8eb0b0",
     "frontend/src/components/workbench/RuleLibraryTab.tsx": "60181f4ecf5b007d",
-    "frontend/src/components/workbench/SaaReportDialog.tsx": "04d25cd4c6d2c3cb",
+    "frontend/src/components/workbench/SaaReportDialog.tsx": "b06ebc8694c286a4",
     "frontend/src/components/workbench/ScanConfigDialog.tsx": "42253de42660b473",
     "frontend/src/components/workbench/SchedulesPanel.tsx": "93c1c7bc897eaebc",
     "frontend/src/components/workbench/SendQuestionnaireDialog.tsx": "f08d4f64fa48a6fc",

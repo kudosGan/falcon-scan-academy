@@ -46,7 +46,7 @@ export default function ReportsAndControls() {
       <Heading id="saa">Make the SA&amp;A report</Heading>
       <ol>
         <li>Click <Key>SA&amp;A report</Key> in the toolbar.</li>
-        <li>Fill in the system name, organization, assessor and authorizing official. A field left blank prints as "Not stated".</li>
+        <li>Fill in the system name, organization, assessor and authorizing official. <b>Assessor</b> starts with your own name: change it if someone else did the assessment. A field left blank prints as "Not stated".</li>
         <li>Choose a <b>Report type</b>.</li>
         <li>Decide whether to keep <b>List High findings only</b> ticked.</li>
         <li>Choose the control frameworks to include. NIST is ticked to start with.</li>

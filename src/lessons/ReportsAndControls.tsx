@@ -39,6 +39,7 @@ export default function ReportsAndControls() {
           ["Export POA&M (CSV)…", "Whoever tracks the fixes", "A spreadsheet of open findings"],
           ["Export Report (CSV)…", "Analysts", "A spreadsheet of the findings with statuses and comments"],
           ["Export Report (HTML / PDF)…", "A simple record of one assessment", "A page you can print to PDF"],
+          ["Software Parts List (SBOM)…", "Customers and auditors", "The libraries in the selected web application (see chapter 10)"],
         ]}
       />
 

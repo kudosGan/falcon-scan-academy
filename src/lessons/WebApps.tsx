@@ -130,10 +130,20 @@ export default function WebApps() {
         <li>It needs exact versions, so include the lock file or the .NET project file.</li>
         <li>The choice is saved with the code. Later and repeat scans send the list again, and the app records each time in the audit log.</li>
         <li><code>WEB-LIB-001</code> names the package, the advisory and, when known, the version with the fix. Update, then test your application.</li>
+        <li><b>Library flaw that attackers are already using</b> means the problem is on the <b>Known Exploited Vulnerabilities</b> list kept by CISA, a US government security agency. Fix these first. Falcon Scan downloads that public list and compares it on its own server. A finding without this mark still needs fixing.</li>
         <li><code>WEB-LIB-002</code> means the check was <b>not complete</b>. Do not treat the libraries as passed.</li>
         <li>No finding means the database listed nothing for those versions at that time. It does not prove a library is safe.</li>
       </ul>
       <p>The practice shop uses made-up packages, so <b>leave the box empty</b> in this lesson.</p>
+
+      <Heading id="sbom">Download a software parts list</Heading>
+      <p>A <b>software parts list</b>, often called an <b>SBOM</b>, names the libraries inside an application. Customers and auditors may ask for one.</p>
+      <ol>
+        <li>Select your web application.</li>
+        <li>Choose <b>File</b> &#9656; <b>Reports</b> &#9656; <b>Software Parts List (SBOM)…</b></li>
+        <li>A file ending in <code>.cdx.json</code> is saved. It uses a common format called CycloneDX.</li>
+      </ol>
+      <p>Nothing is sent outside to make it, and you do not need the library check. It lists npm and NuGet libraries with an exact version in your files, so it <b>can be incomplete</b>. It also names private libraries, so think before you share it.</p>
 
       <Heading id="dotnet">C# and .NET</Heading>
       <p>Use the same window. Falcon Scan reads <code>.cs</code>, <code>.cshtml</code>, <code>.sql</code>, <code>.csproj</code> and the common settings files. It skips <code>obj</code>, <code>bin/Debug</code> and <code>bin/Release</code>. It does not open compiled <code>.dll</code> or <code>.exe</code> files. <code>.aspx</code> pages and Visual Basic code are reported as not scanned.</p>

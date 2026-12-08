@@ -158,6 +158,22 @@ export default function WebApps() {
       />
       <Callout kind="warn" title="It checks the description, not the API">The real API may be better protected than the file says, or worse. Nothing is called. Confirm each finding with the people who run the API.</Callout>
 
+      <Heading id="cloud-files">Cloud setup files</Heading>
+      <p>Teams often write their cloud setup as files, so servers, storage and networks are built the same way every time. Falcon Scan reads <b>Terraform</b> (<code>.tf</code>), <b>Bicep</b> and <b>Kubernetes</b> (<code>.yaml</code>) files in your .zip.</p>
+      <DataTable
+        head={["Rule", "What it found"]}
+        rows={[
+          [<code>WEB-CLOUD-001</code>, "A network anyone on the internet can reach."],
+          [<code>WEB-CLOUD-002</code>, "Storage or a database open to the public."],
+          [<code>WEB-CLOUD-003</code>, "Encryption turned off, or an old version of it."],
+          [<code>WEB-CLOUD-004</code>, "Permission to do everything."],
+          [<code>WEB-CLOUD-005</code>, "A container with more power than it should have."],
+          [<code>WEB-CLOUD-006</code>, "A container image with no fixed version."],
+          [<code>WEB-CLOUD-007</code>, "A Terraform state file, which often holds passwords. It is reported and never read or saved."],
+        ]}
+      />
+      <Callout kind="warn" title="No finding does not mean the cloud is safe">Only settings written plainly in the files are judged. Values from variables or templates are not followed, settings that are left out are not reported, and your real cloud account is never contacted.</Callout>
+
       <Heading id="dotnet">C# and .NET</Heading>
       <p>Use the same window. Falcon Scan reads <code>.cs</code>, <code>.cshtml</code>, <code>.sql</code>, <code>.csproj</code> and the common settings files. It skips <code>obj</code>, <code>bin/Debug</code> and <code>bin/Release</code>. It does not open compiled <code>.dll</code> or <code>.exe</code> files. <code>.aspx</code> pages and Visual Basic code are reported as not scanned.</p>
       <p>The app's code includes a second practice file, <code>samples/Panda Test .NET.zip</code>.</p>

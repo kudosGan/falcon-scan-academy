@@ -341,7 +341,7 @@ async function run() {
   await click("button", "Run now");
   await sees("ran.");
   await shot("schedules");
-  await click(".tabstrip button", "Administration");
+  await click(".wb-title button", "Administration");
   await sees("Add a user");
   await shot("admin-users");
   await click(".subtabs button", "Audit log");

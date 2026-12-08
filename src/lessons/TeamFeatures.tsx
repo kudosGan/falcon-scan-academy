@@ -24,7 +24,7 @@ export default function TeamFeatures() {
 
       <Heading id="users">Add people</Heading>
       <ol>
-        <li>Open the <Key>Administration</Key> tab, then <Key>Users</Key>.</li>
+        <li>Click <Key>Administration</Key> at the top right, next to <Key>Connect</Key>. A window opens on <Key>Users</Key>. Only administrators see this button. Close the window with &#10005; or the Escape key.</li>
         <li>Under <b>Add a user</b>, type a username, a display name and a password of at least 12 characters.</li>
         <li>Choose a role and click <Key>Add user</Key>.</li>
       </ol>

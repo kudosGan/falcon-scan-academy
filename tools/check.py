@@ -67,6 +67,8 @@ def practice_problems(app: pathlib.Path, expected: dict) -> list[str]:
             items = [(f["filename"], f["content"]) for f in webscan.read_project_zip(path.name, path.read_bytes())["flows"]]
         elif path.suffix == ".zip":
             items = [(f["filename"], f["content"]) for f in extract_solution(path.read_bytes())["flows"]]
+        elif path.suffix in (".bot", ".bpprocess"):
+            items = [(path.name, dispatch.wrap_text(path.name, path.read_text(encoding="utf-8")))]
         else:
             items = [(path.name, json.loads(path.read_text(encoding="utf-8")))]
         found = {"High": 0, "Medium": 0, "Low": 0}

@@ -282,6 +282,10 @@ async function run() {
   await platform("AI agent definition", "Panda Test AI Agent", "risky/panda-test-ai-agent.json", 14, "Prompt-injection path", "agent-findings");
   await rescan("Panda Test AI Agent", "fixed/panda-test-ai-agent.json", 1, "0 new · 13 fixed · 1 unchanged");
   await platform("Make scenario blueprint", "Panda Test Make", "panda-test-make.json", 7, "Webhook trigger", "");   // chapter 8 quotes the count; no picture
+  await platform("Automation Anywhere", "Panda Test Automation Anywhere", "risky/panda-test-automation-anywhere.bot", 3, "Hard-coded credential", "aa-findings");
+  await platform("Blue Prism", "Panda Test Blue Prism", "risky/panda-test-blue-prism.bpprocess", 3, "Hard-coded credential", "bp-findings");
+  await rescan("Panda Test Automation Anywhere", "fixed/panda-test-automation-anywhere.bot", 1, "0 new · 3 fixed · 0 unchanged");
+  await rescan("Panda Test Blue Prism", "fixed/panda-test-blue-prism.bpprocess", 1, "0 new · 3 fixed · 0 unchanged");
 
   // The web applications chapter: the setup window, the findings, then the fixed code in the same application
   async function webDialog(name, file, picture, beforeScan) {

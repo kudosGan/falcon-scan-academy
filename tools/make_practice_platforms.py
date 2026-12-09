@@ -155,12 +155,41 @@ def agent(fixed: bool) -> dict:
             "handoffs": [{"name": "Billing Agent", "url": "http://billing-agent.example.com/a2a"}]}
 
 
+# ---- Automation Anywhere and Blue Prism (simplified files for scanning only; not meant to run in the products) ------------
+def aa_bot(fixed: bool) -> dict:
+    token = "${vault.partner.password}" if fixed else "PandaTest-fake-pw-8841aa27"
+    commands = [
+        {"command": "Variable", "name": "partner_password", "value": token},
+        {"command": "RestWebService", "name": "Send invoice",
+         "uri": ("https" if fixed else "http") + "://billing.panda-test.invalid/invoices", "method": "POST"},
+    ]
+    if not fixed:
+        commands.append({"command": "RunScript", "name": "Archive", "value": "powershell.exe -Command Remove-Item C:\\\\invoices\\\\old"})
+    return {"name": "Panda Test Invoice Bot", "note": "Practice file for scanning only. Not meant to run in Automation Anywhere.", "commands": commands}
+
+
+def bp_process(fixed: bool) -> str:
+    secret = "" if fixed else "<initialvalue>PandaTest-fake-pw-5521</initialvalue>"
+    url = ("https" if fixed else "http") + "://billing.panda-test.invalid/invoices"
+    code = "" if fixed else '<stage name="Archive old files" type="Code"><code>File.Delete(path)</code></stage>'
+    return f"""<?xml version="1.0" encoding="utf-8"?>
+<!-- Practice file for scanning only. Not meant to run in Blue Prism. -->
+<process name="Panda Test Invoice Process">
+  <stage name="Partner address" type="Data"><datatype>text</datatype><initialvalue>{url}</initialvalue></stage>
+  <stage name="Partner password" type="Data"><datatype>password</datatype>{secret}</stage>
+  {code}
+</process>
+"""
+
+
 def build_single_files() -> dict:
     """Relative path under public/practice -> text."""
     out = {}
     for folder, fixed in (("risky", False), ("fixed", True)):
         out[f"{folder}/panda-test-n8n.json"] = json.dumps(n8n_workflow(fixed), indent=2) + "\n"
         out[f"{folder}/panda-test-mcp.json"] = json.dumps(mcp_config(fixed), indent=2) + "\n"
+        out[f"{folder}/panda-test-automation-anywhere.bot"] = json.dumps(aa_bot(fixed), indent=2) + "\n"
+        out[f"{folder}/panda-test-blue-prism.bpprocess"] = bp_process(fixed)
         out[f"{folder}/panda-test-ai-agent.json"] = json.dumps(agent(fixed), indent=2) + "\n"
     out["panda-test-make.json"] = json.dumps(MAKE_SCENARIO, indent=2) + "\n"
     return out

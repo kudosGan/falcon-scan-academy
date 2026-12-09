@@ -99,6 +99,29 @@ export default function Rpa() {
       </ol>
       <p>Falcon Scan looks for credential-looking values, passwords in connection strings, plain HTTP and shell commands. For Blue Prism it also reports code stages. It has no rules that understand how these products work.</p>
 
+      <h3>Practice: Automation Anywhere</h3>
+      <p>A made-up bot that sends an invoice to a partner and archives old files. Every value is fake and the address ends in <code>.invalid</code>. It is a simplified file for scanning, not one that runs in Automation Anywhere.</p>
+      <Downloads files={[{ file: "risky/panda-test-automation-anywhere.bot", label: "Download the risky bot" }, { file: "fixed/panda-test-automation-anywhere.bot", label: "Download the fixed bot" }]} />
+      <ol>
+        <li>Create a new application, choose <b>Automation Anywhere</b> and name it <code>Panda Test Automation Anywhere</code>.</li>
+        <li>Click <Key>Files…</Key>, choose the risky <code>.bot</code> file and click <Key>Finish</Key>.</li>
+        <li>Click <Key>&#9654; Scan</Key>, then <Key>Triage</Key>.</li>
+      </ol>
+      <Callout kind="check" title="Check your result">You should see <b>3 findings</b>: 2 High (a typed-in password and a plain <code>http://</code> address) and 1 Medium (a PowerShell command).</Callout>
+      <Figure image="aa-findings.png" alt="Three findings from the Automation Anywhere practice bot, with a hard-coded credential selected" />
+      <p>To rescan, open the application's <Key>Properties</Key>, add the fixed file (the same name replaces the risky one) and scan again. <b>Changes</b> should show <b>0 new, 3 fixed, 0 unchanged</b>.</p>
+
+      <h3>Practice: Blue Prism</h3>
+      <p>A made-up process with a partner address, a password item and one code stage. It is a simplified file for scanning, not one that runs in Blue Prism.</p>
+      <Downloads files={[{ file: "risky/panda-test-blue-prism.bpprocess", label: "Download the risky process" }, { file: "fixed/panda-test-blue-prism.bpprocess", label: "Download the fixed process" }]} />
+      <ol>
+        <li>Create a new application, choose <b>Blue Prism</b> and name it <code>Panda Test Blue Prism</code>.</li>
+        <li>Choose the risky <code>.bpprocess</code> file, click <Key>Finish</Key>, then <Key>&#9654; Scan</Key> and <Key>Triage</Key>.</li>
+      </ol>
+      <Callout kind="check" title="Check your result">You should see <b>3 findings</b>: 2 High (a password with a value typed in, and a plain <code>http://</code> address) and 1 Low (a code stage).</Callout>
+      <Figure image="bp-findings.png" alt="Three findings from the Blue Prism practice process, with a hard-coded credential selected" />
+      <p>Rescan with the fixed file. <b>Changes</b> should show <b>0 new, 3 fixed, 0 unchanged</b>. The fixed file has no findings, which only means these basic checks found nothing.</p>
+
       <Heading id="not-checked">What is not checked</Heading>
       <ul>
         <li>UiPath Orchestrator assets, queues, robot settings and <code>Config.xlsx</code></li>

@@ -1,0 +1,22 @@
+{
+  "name": "Panda Test Invoice Bot",
+  "note": "Practice file for scanning only. Not meant to run in Automation Anywhere.",
+  "commands": [
+    {
+      "command": "Variable",
+      "name": "partner_password",
+      "value": "PandaTest-fake-pw-8841aa27"
+    },
+    {
+      "command": "RestWebService",
+      "name": "Send invoice",
+      "uri": "http://billing.panda-test.invalid/invoices",
+      "method": "POST"
+    },
+    {
+      "command": "RunScript",
+      "name": "Archive",
+      "value": "powershell.exe -Command Remove-Item C:\\\\invoices\\\\old"
+    }
+  ]
+}

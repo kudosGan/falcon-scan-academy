@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Practice file for scanning only. Not meant to run in Blue Prism. -->
+<process name="Panda Test Invoice Process">
+  <stage name="Partner address" type="Data"><datatype>text</datatype><initialvalue>http://billing.panda-test.invalid/invoices</initialvalue></stage>
+  <stage name="Partner password" type="Data"><datatype>password</datatype><initialvalue>PandaTest-fake-pw-5521</initialvalue></stage>
+  <stage name="Archive old files" type="Code"><code>File.Delete(path)</code></stage>
+</process>

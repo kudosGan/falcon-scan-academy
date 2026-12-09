@@ -1,0 +1,17 @@
+{
+  "name": "Panda Test Invoice Bot",
+  "note": "Practice file for scanning only. Not meant to run in Automation Anywhere.",
+  "commands": [
+    {
+      "command": "Variable",
+      "name": "partner_password",
+      "value": "${vault.partner.password}"
+    },
+    {
+      "command": "RestWebService",
+      "name": "Send invoice",
+      "uri": "https://billing.panda-test.invalid/invoices",
+      "method": "POST"
+    }
+  ]
+}

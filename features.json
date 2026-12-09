@@ -173,6 +173,10 @@
       "Medium": 1,
       "Low": 0
     },
+    "practice/risky/panda-test-automation-anywhere.bot": {"High": 2, "Medium": 1, "Low": 0},
+    "practice/fixed/panda-test-automation-anywhere.bot": {"High": 0, "Medium": 0, "Low": 0},
+    "practice/risky/panda-test-blue-prism.bpprocess": {"High": 2, "Medium": 0, "Low": 1},
+    "practice/fixed/panda-test-blue-prism.bpprocess": {"High": 0, "Medium": 0, "Low": 0},
     "practice/panda-test-make.json": {
       "High": 3,
       "Medium": 3,

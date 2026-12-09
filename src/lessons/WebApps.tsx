@@ -120,14 +120,14 @@ export default function WebApps() {
       </ul>
 
       <Heading id="libraries">Check libraries for known weaknesses</Heading>
-      <p>After you choose a source code .zip, you can tick <b>Check libraries for known vulnerabilities</b>. Falcon Scan then asks <b>OSV.dev</b>, a public database of known problems, about your npm and NuGet packages.</p>
+      <p>After you choose a source code .zip, you can tick <b>Check libraries for known vulnerabilities</b>. Falcon Scan then asks <b>OSV.dev</b>, a public database of known problems, about your packages (npm, NuGet, Python, Java, Go, Ruby, PHP and Rust).</p>
       <DataTable
         head={["Sent to OSV.dev", "Not sent"]}
-        rows={[["Package names, versions and whether each is npm or NuGet", "Your code, file names and application name"]]}
+        rows={[["Package names, versions and the kind of package (for example npm or Python)", "Your code, file names and application name"]]}
       />
       <Callout kind="warn" title="Ask before you tick it">The box starts empty. A list of packages can reveal private names or how your system is built. Check that your organisation allows sending it. Falcon Scan holds back packages it can see come from a private registry, but it cannot always tell. An administrator can name private prefixes in <code>FALCON_LIBRARY_PRIVATE_PREFIXES</code>, or turn the check off with <code>FALCON_LIBRARY_LOOKUP=off</code>.</Callout>
       <ul>
-        <li>It needs exact versions, so include the lock file or the .NET project file.</li>
+        <li>It needs exact versions, so include the lock file (such as <code>package-lock.json</code>, <code>poetry.lock</code>, <code>go.mod</code>, <code>Gemfile.lock</code> or <code>Cargo.lock</code>) or the project file. A file such as <code>requirements.txt</code> or <code>pom.xml</code> names direct libraries only, and a version written as a range is left out.</li>
         <li>The choice is saved with the code. Later and repeat scans send the list again, and the app records each time in the audit log.</li>
         <li><code>WEB-LIB-001</code> names the package, the advisory and, when known, the version with the fix. Update, then test your application.</li>
         <li><b>Library flaw that attackers are already using</b> means the problem is on the <b>Known Exploited Vulnerabilities</b> list kept by CISA, a US government security agency. Fix these first. Falcon Scan downloads that public list and compares it on its own server. A finding without this mark still needs fixing.</li>
@@ -143,7 +143,7 @@ export default function WebApps() {
         <li>Choose <b>File</b> &#9656; <b>Reports</b> &#9656; <b>Software Parts List (SBOM)…</b></li>
         <li>A file ending in <code>.cdx.json</code> is saved. It uses a common format called CycloneDX.</li>
       </ol>
-      <p>Nothing is sent outside to make it, and you do not need the library check. It lists npm and NuGet libraries with an exact version in your files, so it <b>can be incomplete</b>. It also names private libraries, so think before you share it.</p>
+      <p>Nothing is sent outside to make it, and you do not need the library check. It lists the libraries with an exact version in your files (the same languages as the library check), so it <b>can be incomplete</b>. It also names private libraries, so think before you share it.</p>
 
       <Heading id="api-files">API description files</Heading>
       <p>Many teams describe their API in a file, called <b>OpenAPI</b> or <b>Swagger</b>. If your .zip holds one (<code>.json</code> or <code>.yaml</code>, up to 2 MB), Falcon Scan finds it and checks it.</p>
@@ -163,16 +163,16 @@ export default function WebApps() {
       <DataTable
         head={["Rule", "What it found"]}
         rows={[
-          [<code>WEB-CLOUD-001</code>, "A network anyone on the internet can reach."],
-          [<code>WEB-CLOUD-002</code>, "Storage or a database open to the public."],
+          [<code>WEB-CLOUD-001</code>, "A network anyone on the internet can reach, or an allow-list that includes every address."],
+          [<code>WEB-CLOUD-002</code>, "Storage or a database open to the public, or a policy that lets any user in."],
           [<code>WEB-CLOUD-003</code>, "Encryption turned off, or an old version of it."],
-          [<code>WEB-CLOUD-004</code>, "Permission to do everything."],
+          [<code>WEB-CLOUD-004</code>, "Permission to do everything, or everything in a whole service."],
           [<code>WEB-CLOUD-005</code>, "A container with more power than it should have."],
           [<code>WEB-CLOUD-006</code>, "A container image with no fixed version."],
           [<code>WEB-CLOUD-007</code>, "A Terraform state file, which often holds passwords. It is reported and never read or saved."],
         ]}
       />
-      <Callout kind="warn" title="No finding does not mean the cloud is safe">Only settings written plainly in the files are judged. Values from variables or templates are not followed, settings that are left out are not reported, and your real cloud account is never contacted.</Callout>
+      <Callout kind="warn" title="No finding does not mean the cloud is safe">Only settings written plainly in the files are judged. Values from variables or templates are not followed, settings that are left out are not reported, and your real cloud account is never contacted. Helm templates cannot be judged until Helm fills them in, so you get one note about them: run <code>helm template</code> and scan the result. These checks were tried on public practice projects with deliberately weak settings, but not yet on real company files.</Callout>
 
       <Heading id="dotnet">C# and .NET</Heading>
       <p>Use the same window. Falcon Scan reads <code>.cs</code>, <code>.cshtml</code>, <code>.sql</code>, <code>.csproj</code> and the common settings files. It skips <code>obj</code>, <code>bin/Debug</code> and <code>bin/Release</code>. It does not open compiled <code>.dll</code> or <code>.exe</code> files. <code>.aspx</code> pages and Visual Basic code are reported as not scanned.</p>

@@ -266,13 +266,13 @@
     "frontend/src/components/workbench/SchedulesPanel.tsx": "93c1c7bc897eaebc",
     "frontend/src/components/workbench/SendQuestionnaireDialog.tsx": "f08d4f64fa48a6fc",
     "frontend/src/components/workbench/WebScanDialog.tsx": "1ae2552d0c413fa6",
-    "frontend/src/components/workbench/WelcomeTab.tsx": "03789e89c72d5500",
+    "frontend/src/components/workbench/WelcomeTab.tsx": "b0c633dcb7e3629e",
     "frontend/src/data/helpHints.ts": "b85c69be573e982a",
     "frontend/src/lib/execReport.ts": "041a56b8345591a9",
     "frontend/src/lib/report.ts": "44702ed4291667ba",
     "frontend/src/lib/saaReport.ts": "f3d7d18c4e30c0d1",
     "frontend/src/lib/solutionZip.ts": "77e5f14b2fdb7e94",
     "frontend/src/pages/Login.tsx": "22a02f116dd79725",
-    "frontend/src/pages/Workbench.tsx": "6ef51637bf83e866"
+    "frontend/src/pages/Workbench.tsx": "20972da752b80415"
   }
 }

@@ -224,7 +224,7 @@
     "backend/customrules.py": "c0c377118ee0fd73",
     "backend/directory.py": "786877f82d43231c",
     "backend/dispatch.py": "881f6f9158711d15",
-    "backend/enterprise.py": "701cb374b6de6a14",
+    "backend/enterprise.py": "bc9e2c8d42a9f6a5",
     "backend/falconscan.py": "bdbe635a9d5e920a",
     "backend/fixer.py": "1947ce354d707672",
     "backend/flowio.py": "149af8be80933a78",
@@ -272,7 +272,7 @@
     "frontend/src/lib/report.ts": "44702ed4291667ba",
     "frontend/src/lib/saaReport.ts": "f3d7d18c4e30c0d1",
     "frontend/src/lib/solutionZip.ts": "77e5f14b2fdb7e94",
-    "frontend/src/pages/Login.tsx": "22a02f116dd79725",
+    "frontend/src/pages/Login.tsx": "5cad1a2648bc9217",
     "frontend/src/pages/Workbench.tsx": "20972da752b80415"
   }
 }

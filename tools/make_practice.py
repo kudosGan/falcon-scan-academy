@@ -17,6 +17,7 @@ import zipfile
 from make_practice_flows import build_flows
 from make_practice_platforms import build_single_files, build_uipath
 from make_practice_web import build_web
+from make_practice_cloud import build_api_cloud, build_libraries
 
 OUT = pathlib.Path(__file__).resolve().parents[1] / "public" / "practice"
 
@@ -127,6 +128,9 @@ if __name__ == "__main__":
     write(OUT / "panda-test-uipath-fixed.zip", build_uipath(fixed=True))
     write(OUT / "panda-test-web-shop-risky.zip", build_web(fixed=False))
     write(OUT / "panda-test-web-shop-fixed.zip", build_web(fixed=True))
+    write(OUT / "panda-test-web-api-cloud-risky.zip", build_api_cloud(fixed=False))
+    write(OUT / "panda-test-web-api-cloud-fixed.zip", build_api_cloud(fixed=True))
+    write(OUT / "panda-test-web-libraries.zip", build_libraries())
     for name, text in build_single_files().items():
         (OUT / name).parent.mkdir(parents=True, exist_ok=True)
         (OUT / name).write_text(text, encoding="utf-8", newline="\n")

@@ -207,6 +207,21 @@
       "High": 0,
       "Medium": 1,
       "Low": 0
+    },
+    "practice/panda-test-web-api-cloud-risky.zip": {
+      "High": 4,
+      "Medium": 2,
+      "Low": 1
+    },
+    "practice/panda-test-web-api-cloud-fixed.zip": {
+      "High": 0,
+      "Medium": 0,
+      "Low": 0
+    },
+    "practice/panda-test-web-libraries.zip": {
+      "High": 0,
+      "Medium": 0,
+      "Low": 0
     }
   },
   "reviewed": {

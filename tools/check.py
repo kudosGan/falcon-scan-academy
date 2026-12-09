@@ -62,7 +62,7 @@ def practice_problems(app: pathlib.Path, expected: dict) -> list[str]:
     problems = []
     for name, want in expected.items():
         path = ROOT / "public" / name
-        if "web-shop" in path.name:                       # a project's source code is read the way the web scan reads it
+        if "panda-test-web-" in path.name:                       # a project's source code is read the way the web scan reads it
             import webscan
             items = [(f["filename"], f["content"]) for f in webscan.read_project_zip(path.name, path.read_bytes())["flows"]]
         elif path.suffix == ".zip":

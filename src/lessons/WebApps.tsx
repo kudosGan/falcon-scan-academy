@@ -134,7 +134,21 @@ export default function WebApps() {
         <li><code>WEB-LIB-002</code> means the check was <b>not complete</b>. Do not treat the libraries as passed.</li>
         <li>No finding means the database listed nothing for those versions at that time. It does not prove a library is safe.</li>
       </ul>
-      <p>The practice shop uses made-up packages, so <b>leave the box empty</b> in this lesson.</p>
+      <p>The practice shop uses made-up packages, so <b>leave the box empty</b> for the shop. To see the check work, use the separate library practice below.</p>
+      <h3>Practice: old libraries</h3>
+      <p>A made-up project whose lock files name old, real public versions of Python, Go, Ruby and Rust libraries that have published flaws. There is no real code in it.</p>
+      <Downloads files={[{ file: "panda-test-web-libraries.zip", label: "Download the old libraries project" }]} />
+      <Callout kind="warn" title="This one is sent to OSV.dev">Ticking the box sends the package names and versions in this practice file to OSV.dev. They are public packages and nothing else is sent. Skip this practice if your organisation does not allow it.</Callout>
+      <ol>
+        <li>Click <Key>Create a new application</Key>, choose <b>Web, Node or C#/.NET application</b> and click <Key>Next</Key>.</li>
+        <li>In <b>Application name</b>, type <code>Panda Test Libraries</code>.</li>
+        <li>Choose <code>panda-test-web-libraries.zip</code> as the source code.</li>
+        <li>Tick <b>Check libraries for known vulnerabilities</b>, then click <Key>Scan</Key>.</li>
+        <li>Click <Key>Triage</Key>, then <Key>Findings</Key>. The <b>Source</b> column names each library and its version.</li>
+      </ol>
+      <Figure image="web-libraries-dialog.png" alt="The Web application scan window with the old libraries project chosen and the library check ticked" />
+      <Callout kind="check" title="Check your result">You should see about <b>seven findings</b>, each <b>Library with a known vulnerability</b>. Without the tick there are none. The public database changes over time, so the exact number can differ a little.</Callout>
+      <Figure image="web-library-findings.png" alt="Library findings listing each package name, its version and its system in the Source column" />
 
       <Heading id="sbom">Download a software parts list</Heading>
       <p>A <b>software parts list</b>, often called an <b>SBOM</b>, names the libraries inside an application. Customers and auditors may ask for one.</p>
@@ -173,6 +187,20 @@ export default function WebApps() {
         ]}
       />
       <Callout kind="warn" title="No finding does not mean the cloud is safe">Only settings written plainly in the files are judged. Values from variables or templates are not followed, settings that are left out are not reported, and your real cloud account is never contacted. Helm templates cannot be judged until Helm fills them in, so you get one note about them: run <code>helm template</code> and scan the result. These checks were tried on public practice projects with deliberately weak settings, but not yet on real company files.</Callout>
+
+      <Heading id="api-cloud-practice">Practice: API and cloud setup files</Heading>
+      <p>One .zip with an API description, a Terraform file and a Kubernetes file. They are made up and unsafe on purpose. The fixed version closes the same holes.</p>
+      <Downloads files={[{ file: "panda-test-web-api-cloud-risky.zip", label: "Download the risky files" }, { file: "panda-test-web-api-cloud-fixed.zip", label: "Download the fixed files" }]} />
+      <Callout kind="warn" title="Only scan these files">Do not apply the Terraform file or the Kubernetes file. Nothing here is ever contacted.</Callout>
+      <ol>
+        <li>Click <Key>Create a new application</Key>, choose <b>Web, Node or C#/.NET application</b> and click <Key>Next</Key>.</li>
+        <li>In <b>Application name</b>, type <code>Panda Test Web API and Cloud</code>.</li>
+        <li>Choose <code>panda-test-web-api-cloud-risky.zip</code>, leave the box for libraries empty and click <Key>Scan</Key>.</li>
+        <li>Click <Key>Triage</Key>, then <Key>Findings</Key>.</li>
+      </ol>
+      <Callout kind="check" title="Check your result">You should see <b>7 findings</b>: 4 High, 2 Medium and 1 Low. Two come from the API description (no sign-in named, no encryption) and five from the cloud files (open network, public storage, permission to do everything, a container with too much power, an image with no fixed version).</Callout>
+      <Figure image="web-cloud-findings.png" alt="Seven findings from the API and cloud practice files, with the open network finding selected" />
+      <p>For the second scan, choose <b>Scan a web application</b>, pick the same application and use <code>panda-test-web-api-cloud-fixed.zip</code>. The <b>Changes</b> tab should show <b>0 new, 7 fixed, 0 unchanged</b>.</p>
 
       <Heading id="dotnet">C# and .NET</Heading>
       <p>Use the same window. Falcon Scan reads <code>.cs</code>, <code>.cshtml</code>, <code>.sql</code>, <code>.csproj</code> and the common settings files. It skips <code>obj</code>, <code>bin/Debug</code> and <code>bin/Release</code>. It does not open compiled <code>.dll</code> or <code>.exe</code> files. <code>.aspx</code> pages and Visual Basic code are reported as not scanned.</p>

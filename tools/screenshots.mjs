@@ -284,10 +284,11 @@ async function run() {
   await platform("Make scenario blueprint", "Panda Test Make", "panda-test-make.json", 7, "Webhook trigger", "");   // chapter 8 quotes the count; no picture
 
   // The web applications chapter: the setup window, the findings, then the fixed code in the same application
-  async function webDialog(name, file, picture) {
+  async function webDialog(name, file, picture, beforeScan) {
     await fill(name ? "Application name" : "", name ?? "", ".web-row").catch((e) => { if (name) throw e; });
     await choose(".web-scan input[type=file]", [practice(file)]);
     await sleep(400);
+    if (beforeScan) await beforeScan();
     if (picture) await shot(picture);
     await click(".web-scan button.primary", "Scan");
     await sleep(1500);
@@ -316,6 +317,41 @@ async function run() {
   await click(".bottom .tabstrip button", "Changes");
   await sees("0 new · 14 fixed · 1 unchanged");
   console.log("  checked Panda Test Web Shop 0 new · 14 fixed · 1 unchanged");
+
+  // API description and cloud setup files, then the library check (this one asks OSV.dev, so it needs the internet)
+  async function newWebApplication() {
+    await click(".perspectives button", "Configuration");
+    await click(".tabstrip button", "Welcome");
+    await click("button", "Create a new application");
+    await click(".wiz-radio", "Web, Node or C#/.NET application");
+    await click(".wiz-foot button", "Next");
+    await sees("Web application scan");
+    await evaluate(`(() => { const s = document.querySelector(".web-scan select"); if (!s) return;
+      Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value").set.call(s, ""); s.dispatchEvent(new Event("change", { bubbles: true })); })()`);
+    await sleep(300);
+  }
+  await newWebApplication();
+  await webDialog("Panda Test Web API and Cloud", "panda-test-web-api-cloud-risky.zip", "");
+  await sees("7 finding(s)");
+  await click(".bottom .tabstrip button", "Findings");
+  await click("table.grid tr.row", "Network open to the whole internet");
+  await shot("web-cloud-findings");
+  await click(".perspectives button", "Configuration");
+  await click(".tabstrip button", "Welcome");
+  await click("button", "Scan a web application");
+  await evaluate(`(() => { const s = document.querySelector(".web-scan select"); const o = [...s.options].find((x) => x.textContent === "Panda Test Web API and Cloud");
+    Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value").set.call(s, o.value); s.dispatchEvent(new Event("change", { bubbles: true })); })()`);
+  await sleep(300);
+  await webDialog(null, "panda-test-web-api-cloud-fixed.zip", "");
+  await click(".bottom .tabstrip button", "Changes");
+  await sees("0 new · 7 fixed · 0 unchanged");
+  console.log("  checked Panda Test Web API and Cloud 0 new · 7 fixed · 0 unchanged");
+  await newWebApplication();
+  await webDialog("Panda Test Libraries", "panda-test-web-libraries.zip", "web-libraries-dialog",
+    () => evaluate(`document.querySelector(".web-confirm input").click()`));
+  await click(".bottom .tabstrip button", "Findings");
+  await click("table.grid tr.row", "Library with a known vulnerability");
+  await shot("web-library-findings");
 
   // Report dialog, rule library, custom rules, schedules, users and audit log, rule library, custom rules, schedules, users and audit log
   await click(".perspectives button", "SA&A report");

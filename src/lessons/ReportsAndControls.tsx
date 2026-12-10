@@ -83,6 +83,16 @@ export default function ReportsAndControls() {
       </ul>
       <p>ITSG-33 numbers its controls like NIST 800-53, so the two lists are nearly the same. Where they differ, Falcon Scan uses the ITSG-33 number: NIST's supply chain control <code>SR-3</code> appears as <code>SA-12</code>, and <code>AU-3(3)</code>, which ITSG-33 does not have, is left out.</p>
       <Callout kind="tip" title="ITSG-33 is a process, not a pass mark">In an ITSG-33 assessment the department chooses a profile, such as Protected B with medium integrity and availability (PBMM), and gathers evidence for every control in it. A Falcon Scan report is evidence for some technical controls only. Policies, people, physical security and operations need other evidence, and a person still has to accept the remaining risk.</Callout>
+      <p>When you tick <b>ITSG-33 Annex 3A</b> in the SA&amp;A report window, an <b>ITSG-33 profile</b> box appears. Type the profile's name, such as <code>PBMM</code>, and paste its control list from your department's copy of the profile. The report then gets an <b>ITSG-33 coverage</b> table with every control marked one of three ways:</p>
+      <DataTable
+        head={["Mark", "What it means"]}
+        rows={[
+          [<b>Open findings</b>, "The scan found problems related to this control. They are in the POA&M."],
+          [<b>Checked: no open findings</b>, "Falcon Scan has checks related to this control and they found nothing open in the files scanned. It does not show the control is met."],
+          [<b>Needs other evidence</b>, "Falcon Scan has no check for this control. Assess it another way, for example from policies, interviews or other tools."],
+        ]}
+      />
+      <p>If you leave the list empty, the table shows the 17 control families instead, with the controls Falcon Scan has checks for in each.</p>
       <p>You see them in a finding's details, in the Rule Library, in the POA&amp;M, in the SA&amp;A report and in SARIF files. To browse them, choose <b>View &#9656; Pattern Rule Library</b>, then pick a framework in the <b>Controls</b> list. You can search for a control number.</p>
       <Figure image="rule-library.png" alt="The Rule Library showing rules with their related controls" />
       <p>Findings also carry a category from the <b>OWASP Low-Code/No-Code Top 10</b>, a list of common risks in tools like these. Where that table in the SA&amp;A report says "None yet", Falcon Scan has no check for that risk. An empty row is not evidence that the risk is absent.</p>

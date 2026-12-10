@@ -302,7 +302,7 @@
     "frontend/src/components/workbench/QuestionnaireEditorDialog.tsx": "f12cd4237d878bc5",
     "frontend/src/components/workbench/ReviewQuestionnaireDialog.tsx": "b9b38bd09b8eb0b0",
     "frontend/src/components/workbench/RuleLibraryTab.tsx": "60181f4ecf5b007d",
-    "frontend/src/components/workbench/SaaReportDialog.tsx": "b06ebc8694c286a4",
+    "frontend/src/components/workbench/SaaReportDialog.tsx": "0edd21704af140ca",
     "frontend/src/components/workbench/ScanConfigDialog.tsx": "42253de42660b473",
     "frontend/src/components/workbench/SchedulesPanel.tsx": "93c1c7bc897eaebc",
     "frontend/src/components/workbench/SendQuestionnaireDialog.tsx": "f08d4f64fa48a6fc",
@@ -311,7 +311,7 @@
     "frontend/src/data/helpHints.ts": "b85c69be573e982a",
     "frontend/src/lib/execReport.ts": "041a56b8345591a9",
     "frontend/src/lib/report.ts": "44702ed4291667ba",
-    "frontend/src/lib/saaReport.ts": "f3d7d18c4e30c0d1",
+    "frontend/src/lib/saaReport.ts": "c34fbfdc94f3f6dc",
     "frontend/src/lib/solutionZip.ts": "77e5f14b2fdb7e94",
     "frontend/src/pages/Login.tsx": "5cad1a2648bc9217",
     "frontend/src/pages/Workbench.tsx": "20972da752b80415"

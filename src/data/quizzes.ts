@@ -84,6 +84,22 @@ export const QUIZZES: Record<string, QuizQuestion[]> = {
     q("What does Falcon Scan do when it checks a running website?", ["Sends attacks to find weaknesses", "Signs in and clicks through every page", "Makes a few read-only requests, after you confirm you may test it"], 2,
       "It is not a penetration test."),
   ],
+  "libraries-and-parts-list": [
+    q("What is sent to OSV.dev when you tick the library check?", ["Your source code", "Package names, versions and the kind of package", "Your application name and file names"], 1,
+      "Nothing else is sent. Ask your organisation first, because a package list can show how a system is built."),
+    q("The library check finds nothing. What can you say?", ["The libraries are safe", "The database listed nothing for those versions at that time", "The application has no weaknesses"], 1,
+      "It is not proof of safety."),
+    q("Why can a software parts list be incomplete?", ["It only lists libraries with an exact version in your files", "It lists every library on the server", "It is made by calling the live application"], 0,
+      "Version ranges and unread file types are left out. It also names private libraries, so think before sharing it."),
+  ],
+  "api-and-cloud-files": [
+    q("What does the API description check look at?", ["The running API", "Only the description file", "The server's firewall"], 1,
+      "Nothing is called. Confirm findings with the people who run the API."),
+    q("A Terraform setting comes from a variable. What does Falcon Scan do with it?", ["Follows the variable and judges the value", "Does not judge it, because only settings written plainly are read", "Reports it as High"], 1,
+      "So a clean result does not prove the cloud is safe."),
+    q("What proves a fix to a cloud file?", ["Marking the finding Fixed", "A second scan of the corrected file showing the finding fixed", "Applying the file to a cloud account"], 1,
+      "Setting Fixed only records what you say. The proof is a new scan."),
+  ],
   "reports-and-controls": [
     q("Which findings does the POA&M export list?", ["Open and In progress findings", "Only fixed findings", "Only findings marked Noise"], 0,
       "It is the plan for the work that is still open."),

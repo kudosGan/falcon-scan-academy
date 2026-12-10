@@ -63,7 +63,7 @@ export default function Troubleshooting() {
         head={["Problem", "What to check"]}
         rows={[
           [<><Key>&#9654; Scan</Key> is greyed out</>, "Select an application that has files. A viewer cannot scan."],
-          ["Fewer findings than expected", "Check the Scan Configuration for rules that are off (chapter 13), and that the part you expect is really in the file."],
+          ["Fewer findings than expected", "Check the Scan Configuration for rules that are off (chapter 15), and that the part you expect is really in the file."],
           ["A finding you think is wrong", "Look at the place it names. If it is a false alarm, mark it Noise and say why (chapter 4)."],
           ["No guidance on an old finding", "Scan again to refresh it."],
           ["Changes is empty", "It needs an earlier assessment of the same application."],

@@ -30,6 +30,8 @@ export const PARTS: Part[] = [
     chapter("n8n-and-make", "n8n and Make", "Open webhooks, typed keys and risky queries in workflow exports.", true),
     chapter("mcp-and-ai-agents", "MCP and AI agents", "Limit what an AI agent and its tools can do.", true),
     chapter("web-applications", "Web applications and .NET", "API, SQL injection, backdoor and pipeline checks, and safe website checks.", true),
+    chapter("libraries-and-parts-list", "Libraries and the software parts list", "Check libraries for known weaknesses, see what is sent out, and make a parts list (SBOM).", true),
+    chapter("api-and-cloud-files", "API description and cloud setup files", "Scan an OpenAPI file, Terraform and Kubernetes files, fix them and prove it.", true),
   ] },
   { title: "Going further", chapters: [
     chapter("reports-and-controls", "Reports and control mapping", "Choose, make and share reports, and use control numbers honestly.", true),

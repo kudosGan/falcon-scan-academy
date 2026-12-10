@@ -69,14 +69,20 @@
       "frontend/src/components/workbench/NewApplicationWizard.tsx",
       "frontend/src/data/helpHints.ts",
       "backend/activetest.py",
-      "backend/vulnlib.py",
       "frontend/src/components/workbench/PentestDialog.tsx",
       "backend/signin.py",
-      "frontend/src/components/workbench/PentestSignInFields.tsx",
+      "frontend/src/components/workbench/PentestSignInFields.tsx"
+    ],
+    "libraries-and-parts-list": [
+      "backend/vulnlib.py",
       "backend/pkgfiles.py",
       "backend/sbom.py",
+      "frontend/src/components/workbench/WebScanDialog.tsx"
+    ],
+    "api-and-cloud-files": [
       "backend/apispec.py",
-      "backend/cloudconf.py"
+      "backend/cloudconf.py",
+      "frontend/src/components/workbench/WebScanDialog.tsx"
     ],
     "reports-and-controls": [
       "backend/controls.py",
@@ -173,10 +179,26 @@
       "Medium": 1,
       "Low": 0
     },
-    "practice/risky/panda-test-automation-anywhere.bot": {"High": 2, "Medium": 1, "Low": 0},
-    "practice/fixed/panda-test-automation-anywhere.bot": {"High": 0, "Medium": 0, "Low": 0},
-    "practice/risky/panda-test-blue-prism.bpprocess": {"High": 2, "Medium": 0, "Low": 1},
-    "practice/fixed/panda-test-blue-prism.bpprocess": {"High": 0, "Medium": 0, "Low": 0},
+    "practice/risky/panda-test-automation-anywhere.bot": {
+      "High": 2,
+      "Medium": 1,
+      "Low": 0
+    },
+    "practice/fixed/panda-test-automation-anywhere.bot": {
+      "High": 0,
+      "Medium": 0,
+      "Low": 0
+    },
+    "practice/risky/panda-test-blue-prism.bpprocess": {
+      "High": 2,
+      "Medium": 0,
+      "Low": 1
+    },
+    "practice/fixed/panda-test-blue-prism.bpprocess": {
+      "High": 0,
+      "Medium": 0,
+      "Low": 0
+    },
     "practice/panda-test-make.json": {
       "High": 3,
       "Medium": 3,

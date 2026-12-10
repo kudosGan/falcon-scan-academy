@@ -9,6 +9,8 @@ import Rpa from "./Rpa";
 import N8nAndMake from "./N8nAndMake";
 import McpAndAiAgents from "./McpAndAiAgents";
 import WebApps from "./WebApps";
+import LibrariesAndParts from "./LibrariesAndParts";
+import ApiAndCloudFiles from "./ApiAndCloudFiles";
 import ReportsAndControls from "./ReportsAndControls";
 import ReleaseChecks from "./ReleaseChecks";
 import TeamFeatures from "./TeamFeatures";
@@ -27,6 +29,8 @@ export const LESSONS: Record<string, ComponentType> = {
   "n8n-and-make": N8nAndMake,
   "mcp-and-ai-agents": McpAndAiAgents,
   "web-applications": WebApps,
+  "libraries-and-parts-list": LibrariesAndParts,
+  "api-and-cloud-files": ApiAndCloudFiles,
   "reports-and-controls": ReportsAndControls,
   "release-checks": ReleaseChecks,
   "team-features": TeamFeatures,

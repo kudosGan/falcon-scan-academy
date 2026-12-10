@@ -8,6 +8,7 @@ import Heading from "../components/Heading";
 import Key from "../components/Key";
 import Question from "../components/Question";
 import SectionLink from "../components/SectionLink";
+import { Link } from "react-router-dom";
 
 export default function WebApps() {
   return (
@@ -114,93 +115,11 @@ export default function WebApps() {
       <Heading id="supply">Packages, pipelines and suppliers</Heading>
       <ul>
         <li>Falcon Scan reads package settings and build pipeline files: GitHub Actions, Azure Pipelines, GitLab CI and Dockerfiles. Several pipeline rules work for GitHub Actions only.</li>
-        <li>Known weaknesses in libraries are checked <b>only if you ask for it</b>. See <SectionLink section="libraries">the library check</SectionLink>.</li>
+        <li>Known weaknesses in libraries are checked <b>only if you ask for it</b>. See <Link className="section-link" to="/libraries-and-parts-list">chapter 11</Link>.</li>
         <li>The scan details list outside addresses named in the files. Use it to start a list of suppliers to review. It cannot judge whether a supplier is safe, and it is not a complete list.</li>
         <li>Hardware and operational technology cannot be checked by scanning code.</li>
+        <li>A software parts list and the API and cloud setup file checks have their own chapters: <Link className="section-link" to="/libraries-and-parts-list">chapter 11</Link> and <Link className="section-link" to="/api-and-cloud-files">chapter 12</Link>.</li>
       </ul>
-
-      <Heading id="libraries">Check libraries for known weaknesses</Heading>
-      <p>After you choose a source code .zip, you can tick <b>Check libraries for known vulnerabilities</b>. Falcon Scan then asks <b>OSV.dev</b>, a public database of known problems, about your packages (npm, NuGet, Python, Java, Go, Ruby, PHP and Rust).</p>
-      <DataTable
-        head={["Sent to OSV.dev", "Not sent"]}
-        rows={[["Package names, versions and the kind of package (for example npm or Python)", "Your code, file names and application name"]]}
-      />
-      <Callout kind="warn" title="Ask before you tick it">The box starts empty. A list of packages can reveal private names or how your system is built. Check that your organisation allows sending it. Falcon Scan holds back packages it can see come from a private registry, but it cannot always tell. An administrator can name private prefixes in <code>FALCON_LIBRARY_PRIVATE_PREFIXES</code>, or turn the check off with <code>FALCON_LIBRARY_LOOKUP=off</code>.</Callout>
-      <ul>
-        <li>It needs exact versions, so include the lock file (such as <code>package-lock.json</code>, <code>poetry.lock</code>, <code>go.mod</code>, <code>Gemfile.lock</code> or <code>Cargo.lock</code>) or the project file. A file such as <code>requirements.txt</code> or <code>pom.xml</code> names direct libraries only, and a version written as a range is left out.</li>
-        <li>The choice is saved with the code. Later and repeat scans send the list again, and the app records each time in the audit log.</li>
-        <li><code>WEB-LIB-001</code> names the package, the advisory and, when known, the version with the fix. Update, then test your application.</li>
-        <li><b>Library flaw that attackers are already using</b> means the problem is on the <b>Known Exploited Vulnerabilities</b> list kept by CISA, a US government security agency. Fix these first. Falcon Scan downloads that public list and compares it on its own server. A finding without this mark still needs fixing.</li>
-        <li><code>WEB-LIB-002</code> means the check was <b>not complete</b>. Do not treat the libraries as passed.</li>
-        <li>No finding means the database listed nothing for those versions at that time. It does not prove a library is safe.</li>
-      </ul>
-      <p>The practice shop uses made-up packages, so <b>leave the box empty</b> for the shop. To see the check work, use the separate library practice below.</p>
-      <h3>Practice: old libraries</h3>
-      <p>A made-up project whose lock files name old, real public versions of Python, Go, Ruby and Rust libraries that have published flaws. There is no real code in it.</p>
-      <Downloads files={[{ file: "panda-test-web-libraries.zip", label: "Download the old libraries project" }]} />
-      <Callout kind="warn" title="This one is sent to OSV.dev">Ticking the box sends the package names and versions in this practice file to OSV.dev. They are public packages and nothing else is sent. Skip this practice if your organisation does not allow it.</Callout>
-      <ol>
-        <li>Click <Key>Create a new application</Key>, choose <b>Web, Node or C#/.NET application</b> and click <Key>Next</Key>.</li>
-        <li>In <b>Application name</b>, type <code>Panda Test Libraries</code>.</li>
-        <li>Choose <code>panda-test-web-libraries.zip</code> as the source code.</li>
-        <li>Tick <b>Check libraries for known vulnerabilities</b>, then click <Key>Scan</Key>.</li>
-        <li>Click <Key>Triage</Key>, then <Key>Findings</Key>. The <b>Source</b> column names each library and its version.</li>
-      </ol>
-      <Figure image="web-libraries-dialog.png" alt="The Web application scan window with the old libraries project chosen and the library check ticked" />
-      <Callout kind="check" title="Check your result">You should see about <b>seven findings</b>, each <b>Library with a known vulnerability</b>. Without the tick there are none. The public database changes over time, so the exact number can differ a little.</Callout>
-      <Figure image="web-library-findings.png" alt="Library findings listing each package name, its version and its system in the Source column" />
-
-      <Heading id="sbom">Download a software parts list</Heading>
-      <p>A <b>software parts list</b>, often called an <b>SBOM</b>, names the libraries inside an application. Customers and auditors may ask for one.</p>
-      <ol>
-        <li>Select your web application.</li>
-        <li>Choose <b>File</b> &#9656; <b>Reports</b> &#9656; <b>Software Parts List (SBOM)…</b></li>
-        <li>A file ending in <code>.cdx.json</code> is saved. It uses a common format called CycloneDX.</li>
-      </ol>
-      <p>Nothing is sent outside to make it, and you do not need the library check. It lists the libraries with an exact version in your files (the same languages as the library check), so it <b>can be incomplete</b>. It also names private libraries, so think before you share it.</p>
-
-      <Heading id="api-files">API description files</Heading>
-      <p>Many teams describe their API in a file, called <b>OpenAPI</b> or <b>Swagger</b>. If your .zip holds one (<code>.json</code> or <code>.yaml</code>, up to 2 MB), Falcon Scan finds it and checks it.</p>
-      <DataTable
-        head={["Rule", "What the file says"]}
-        rows={[
-          [<code>WEB-APIDOC-001</code>, "An action can be used without signing in. Changing data is Medium, reading is Low."],
-          [<code>WEB-APIDOC-002</code>, "No action asks for sign-in at all."],
-          [<code>WEB-APIDOC-003</code>, "A key or password goes in the web address."],
-          [<code>WEB-APIDOC-004</code>, "The API is offered without encryption (http://)."],
-        ]}
-      />
-      <Callout kind="warn" title="It checks the description, not the API">The real API may be better protected than the file says, or worse. Nothing is called. Confirm each finding with the people who run the API.</Callout>
-
-      <Heading id="cloud-files">Cloud setup files</Heading>
-      <p>Teams often write their cloud setup as files, so servers, storage and networks are built the same way every time. Falcon Scan reads <b>Terraform</b> (<code>.tf</code>), <b>Bicep</b> and <b>Kubernetes</b> (<code>.yaml</code>) files in your .zip.</p>
-      <DataTable
-        head={["Rule", "What it found"]}
-        rows={[
-          [<code>WEB-CLOUD-001</code>, "A network anyone on the internet can reach, or an allow-list that includes every address."],
-          [<code>WEB-CLOUD-002</code>, "Storage or a database open to the public, or a policy that lets any user in."],
-          [<code>WEB-CLOUD-003</code>, "Encryption turned off, or an old version of it."],
-          [<code>WEB-CLOUD-004</code>, "Permission to do everything, or everything in a whole service."],
-          [<code>WEB-CLOUD-005</code>, "A container with more power than it should have."],
-          [<code>WEB-CLOUD-006</code>, "A container image with no fixed version."],
-          [<code>WEB-CLOUD-007</code>, "A Terraform state file, which often holds passwords. It is reported and never read or saved."],
-        ]}
-      />
-      <Callout kind="warn" title="No finding does not mean the cloud is safe">Only settings written plainly in the files are judged. Values from variables or templates are not followed, settings that are left out are not reported, and your real cloud account is never contacted. Helm templates cannot be judged until Helm fills them in, so you get one note about them: run <code>helm template</code> and scan the result. These checks were tried on public practice projects with deliberately weak settings, but not yet on real company files.</Callout>
-
-      <Heading id="api-cloud-practice">Practice: API and cloud setup files</Heading>
-      <p>One .zip with an API description, a Terraform file and a Kubernetes file. They are made up and unsafe on purpose. The fixed version closes the same holes.</p>
-      <Downloads files={[{ file: "panda-test-web-api-cloud-risky.zip", label: "Download the risky files" }, { file: "panda-test-web-api-cloud-fixed.zip", label: "Download the fixed files" }]} />
-      <Callout kind="warn" title="Only scan these files">Do not apply the Terraform file or the Kubernetes file. Nothing here is ever contacted.</Callout>
-      <ol>
-        <li>Click <Key>Create a new application</Key>, choose <b>Web, Node or C#/.NET application</b> and click <Key>Next</Key>.</li>
-        <li>In <b>Application name</b>, type <code>Panda Test Web API and Cloud</code>.</li>
-        <li>Choose <code>panda-test-web-api-cloud-risky.zip</code>, leave the box for libraries empty and click <Key>Scan</Key>.</li>
-        <li>Click <Key>Triage</Key>, then <Key>Findings</Key>.</li>
-      </ol>
-      <Callout kind="check" title="Check your result">You should see <b>7 findings</b>: 4 High, 2 Medium and 1 Low. Two come from the API description (no sign-in named, no encryption) and five from the cloud files (open network, public storage, permission to do everything, a container with too much power, an image with no fixed version).</Callout>
-      <Figure image="web-cloud-findings.png" alt="Seven findings from the API and cloud practice files, with the open network finding selected" />
-      <p>For the second scan, choose <b>Scan a web application</b>, pick the same application and use <code>panda-test-web-api-cloud-fixed.zip</code>. The <b>Changes</b> tab should show <b>0 new, 7 fixed, 0 unchanged</b>.</p>
 
       <Heading id="dotnet">C# and .NET</Heading>
       <p>Use the same window. Falcon Scan reads <code>.cs</code>, <code>.cshtml</code>, <code>.sql</code>, <code>.csproj</code> and the common settings files. It skips <code>obj</code>, <code>bin/Debug</code> and <code>bin/Release</code>. It does not open compiled <code>.dll</code> or <code>.exe</code> files. <code>.aspx</code> pages and Visual Basic code are reported as not scanned.</p>

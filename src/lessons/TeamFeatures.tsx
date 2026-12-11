@@ -57,8 +57,10 @@ export default function TeamFeatures() {
       <Figure image="audit-log.png" alt="The audit log with the Log intact indicator" />
       <ul>
         <li><b>Log intact</b> means the chain of entries still matches. <b>Log altered</b> means an entry was changed or removed in the middle: tell whoever is responsible for security.</li>
-        <li>Removing the newest entries cannot be detected from inside the log.</li>
-        <li><Key>Export CSV</Key> saves the <b>whole log</b>, oldest entry first. Export often, and keep the copies somewhere else, so that you can tell if recent entries are later removed.</li>
+        <li>Removing the newest entries cannot be detected from inside the log alone. So the person who runs the server can set an <b>outside copy</b>: a file on another disk or a shared folder (<code>FALCON_AUDIT_ANCHOR</code>). Falcon Scan adds the newest entry number and its fingerprint to that file at start-up, at shut-down and about every hour.</li>
+        <li>Next to <b>Log intact</b> you then see <b>Outside copy: entry N</b> with the time. If recent entries were removed, an older copy of the database was put back, or the file was edited, the badge turns red and says what it found. Tell whoever is responsible for security, and keep the file as evidence.</li>
+        <li>If it says <b>No outside copy of the log head is set up</b>, ask the person who runs the server to set one.</li>
+        <li><Key>Export CSV</Key> saves the <b>whole log</b>, oldest entry first. Export copies too, and keep them somewhere else.</li>
       </ul>
 
       <Heading id="directory">Sign in with Active Directory or LDAP</Heading>

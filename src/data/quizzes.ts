@@ -119,8 +119,8 @@ export const QUIZZES: Record<string, QuizQuestion[]> = {
   "team-features": [
     q("What does a scheduled application scan check?", ["The latest version on your live platform", "The files saved in Falcon Scan", "Your email"], 1,
       "It cannot see a change that was never uploaded."),
-    q("Why keep exported copies of the audit log somewhere else?", ["Removing the newest entries cannot be detected from inside the log", "The export only holds failed sign-ins", "The log is deleted every day"], 0,
-      "An earlier copy shows what the log held, so later removal can be noticed."),
+    q("Why does the audit log keep an outside copy of its newest entry?", ["Removing the newest entries cannot be detected from inside the log", "The outside copy only holds failed sign-ins", "The log is deleted every day"], 0,
+      "The copy shows what the log held, so later removal, or an older database put back, can be noticed."),
     q("Which text should you never use in a custom rule?", ["An old server name", "A forbidden word", "A real password or key"], 2,
       "Rule text is saved where other people can see it."),
   ],

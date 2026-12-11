@@ -40,6 +40,18 @@ export default function TeamFeatures() {
       />
       <p>Give each person the lowest role that lets them work, and their own account. Here you can also change a role, turn an account off, unlock it or reset its password. There must always be at least one active administrator. Changing a role or a password signs that person out. Send passwords by a safe route, and ask people to change them with the <Key>Password</Key> button.</p>
 
+      <Heading id="two-step">Two-step sign-in</Heading>
+      <p>With two-step sign-in, signing in needs a password <b>and</b> a 6-digit code from an authenticator app on your phone, so a stolen password is not enough on its own. It is for local accounts; directory and GitHub accounts use their own provider's second step.</p>
+      <ol>
+        <li>Click <Key>Two-step</Key> at the top right, then <Key>Set up</Key>.</li>
+        <li>In your authenticator app, add an account and choose to <b>enter a setup key</b>. Type the key Falcon Scan shows.</li>
+        <li>Type the 6-digit code the app shows and click <Key>Turn on</Key>.</li>
+        <li>Save the ten <b>recovery codes</b> somewhere safe and offline. Each works once, if you lose your phone. They are shown only once.</li>
+      </ol>
+      <p>From then on the sign-in page asks for the code after the password. The button shows <b>Two-step &#10003;</b> while it is on.</p>
+      <Callout kind="tip" title="Lost your phone?">Type a recovery code instead of the app code. If you have none left, an administrator clicks <Key>Reset two-step</Key> next to your name under <Key>Administration</Key> &#9656; <Key>Users</Key>. That also signs you out, and you set it up again.</Callout>
+      <p>An administrator of the server can make it compulsory with <code>FALCON_MFA_REQUIRED=admins</code> (administrators) or <code>all</code> (everyone). Until you set it up, Falcon Scan shows only the set-up window. Wrong codes count towards the account lock, just like wrong passwords.</p>
+
       <Heading id="audit">The audit log</Heading>
       <p><b>Administration &#9656; Audit log</b> records sign-ins (including failed ones), refused requests, user changes, scans, report exports, deletions, triage changes, schedules and tickets. It does not record passwords or tokens.</p>
       <Figure image="audit-log.png" alt="The audit log with the Log intact indicator" />

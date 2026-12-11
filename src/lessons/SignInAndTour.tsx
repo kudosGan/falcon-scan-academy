@@ -20,6 +20,7 @@ export default function SignInAndTour() {
       </ul>
       <Figure image="sign-in.png" alt="The Falcon Scan sign-in screen with username and password fields" caption={"The sign-in screen. Your version may also show \"Sign in with GitHub\" if your administrator turned it on."} />
       <Callout kind="tip" title="Tip">Passwords need at least 12 characters. Five wrong passwords lock the account for 15 minutes. You are signed out after 2 hours without activity, and after 12 hours in any case.</Callout>
+      <Callout kind="tip" title="Asked for a code?">If your account has two-step sign-in, the page asks for the 6-digit code from your authenticator app after the password. Chapter 15 shows how to set it up, and what to do if you lose your phone.</Callout>
       <Callout kind="tip" title="Set up GitHub sign-in?">If you run the server and expected the GitHub button, open the first-administrator screen before any account exists. It names the settings the server cannot see, and similar names it can see, so you can spot a typo. It never shows values, and it disappears once an account exists.</Callout>
 
       <Heading id="roles">Roles: what you are allowed to do</Heading>

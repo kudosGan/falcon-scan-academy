@@ -252,7 +252,7 @@
   },
   "reviewed": {
     "backend/access.py": "845f640638540468",
-    "backend/accounts.py": "8b94e8e331464ca8",
+    "backend/accounts.py": "a30339d50fefc1d8",
     "backend/activetest.py": "0651c8a510f8c290",
     "backend/agentscan.py": "a14425d8195caa95",
     "backend/apispec.py": "296f3d6a81c14211",
@@ -265,7 +265,7 @@
     "backend/customrules.py": "c0c377118ee0fd73",
     "backend/directory.py": "786877f82d43231c",
     "backend/dispatch.py": "06f9c759cffc1727",
-    "backend/enterprise.py": "7d496b057db7452f",
+    "backend/enterprise.py": "0af06b486c743843",
     "backend/falconscan.py": "bdbe635a9d5e920a",
     "backend/fixer.py": "1947ce354d707672",
     "backend/flowio.py": "149af8be80933a78",
@@ -288,8 +288,8 @@
     "backend/webfetch.py": "fae3ade0a49bc84e",
     "backend/webscan.py": "48da1f8b4aab3747",
     "backend/workflowscan.py": "cb6195724b6817f3",
-    "frontend/src/api/client.ts": "5975d77951f3c026",
-    "frontend/src/components/workbench/AdminPanel.tsx": "ff7b3b5d0301aafe",
+    "frontend/src/api/client.ts": "a0939bde5639f88b",
+    "frontend/src/components/workbench/AdminPanel.tsx": "66877a883db1684e",
     "frontend/src/components/workbench/DirectoryAccess.tsx": "ab2efe01c6595625",
     "frontend/src/components/workbench/Explorer.tsx": "5b7fca461c5d9a0b",
     "frontend/src/components/workbench/FindingsPanel.tsx": "90a259952e2269d3",
@@ -313,7 +313,7 @@
     "frontend/src/lib/report.ts": "44702ed4291667ba",
     "frontend/src/lib/saaReport.ts": "c34fbfdc94f3f6dc",
     "frontend/src/lib/solutionZip.ts": "77e5f14b2fdb7e94",
-    "frontend/src/pages/Login.tsx": "5cad1a2648bc9217",
+    "frontend/src/pages/Login.tsx": "af6979eab4364954",
     "frontend/src/pages/Workbench.tsx": "20972da752b80415"
   }
 }

@@ -21,7 +21,8 @@ export default function TeamFeatures() {
 
       <Heading id="shared">One shared workspace</Heading>
       <p>With sign-in on, everyone uses the same applications, assessments, triage decisions and scan configuration. They are stored in a database file on the Falcon Scan server. It holds uploaded files, findings and password fingerprints, so whoever runs the server must keep it private and back it up.</p>
-      <p>Before an uploaded file or a scan result is saved, Falcon Scan replaces the passwords, keys and tokens it recognises with a stand-in of the same shape, such as <code>ghp_QQQQ…7777</code>. The real value is never stored, and later scans still report the secret. It cannot recognise every secret, and other private data in the files is kept, so the database file still needs protecting: on a PC, turn on BitLocker.</p>
+      <p>Before an uploaded file or a scan result is saved, Falcon Scan replaces the passwords, keys and tokens it recognises with a stand-in of the same shape, such as <code>ghp_QQQQ…7777</code>. The real value is never stored, and later scans still report the secret. It cannot recognise every secret, and other private data in the files is kept.</p>
+      <p>The database file itself is <b>encrypted</b>. Copied on its own, it cannot be read. The key is kept in a separate file next to it, which on Windows opens only for the Windows account that runs Falcon Scan, or is given by the server's secret store. Whoever runs the server should keep a copy of the key apart from the backups (<code>python dbcrypt.py show-key</code>), because without it a backup cannot be opened. BitLocker on the PC is still a good idea.</p>
 
       <Heading id="users">Add people</Heading>
       <ol>

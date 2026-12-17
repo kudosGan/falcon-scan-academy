@@ -58,6 +58,22 @@ export default function ApiAndCloudFiles() {
           [<code>WEB-CLOUD-007</code>, "A Terraform state file, which often holds passwords. It is reported and never read or saved."],
         ]}
       />
+      <p><b>Dockerfiles and Docker Compose files</b> are checked too, against the <b>CIS Docker Benchmark</b>, a public list of good practice for containers:</p>
+      <DataTable
+        head={["Rule", "What it found"]}
+        rows={[
+          [<code>WEB-CTR-001</code>, "The container runs as the administrator (root)."],
+          [<code>WEB-CTR-002</code>, "No health check, so a broken container is not noticed."],
+          [<code>WEB-CTR-003</code>, "The package list is updated in a step of its own, so later builds can install old versions."],
+          [<code>WEB-CTR-004</code>, "ADD is used instead of COPY."],
+          [<code>WEB-CTR-005</code>, "A key, credential or .env file is copied into the image. High."],
+          [<code>WEB-CTR-006</code>, "Package signature or certificate checks are turned off."],
+          [<code>WEB-CTR-007</code>, "SSH, sudo or network tools are installed, or setuid is added."],
+          [<code>WEB-CTR-008</code>, "A Compose service gets the Docker socket or system folders of the host. High."],
+          [<code>WEB-CTR-009</code>, "A Compose service has no memory or CPU limit, a writable file system or no no-new-privileges."],
+        ]}
+      />
+      <p>Two items of that list cannot be seen in a file: scanning and rebuilding images for patches, and Docker Content Trust. Show other evidence for those, such as an image scan in your build pipeline.</p>
       <Callout kind="warn" title="No finding does not mean the cloud is safe">Only settings written plainly in the files are judged. Values from variables or templates are not followed, settings that are left out are not reported, and your real cloud account is never contacted. Helm templates cannot be judged until Helm fills them in, so you get one note about them: run <code>helm template</code> and scan the result. These checks were tried on public practice projects with deliberately weak settings, but not yet on real company files.</Callout>
 
       <Heading id="api-cloud-practice">Practice: API and cloud setup files</Heading>

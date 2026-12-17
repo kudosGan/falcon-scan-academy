@@ -29,7 +29,8 @@ export default function LibrariesAndParts() {
       <ul>
         <li>It needs exact versions, so include the lock file (such as <code>package-lock.json</code>, <code>poetry.lock</code>, <code>go.mod</code>, <code>Gemfile.lock</code> or <code>Cargo.lock</code>) or the project file. A file such as <code>requirements.txt</code> or <code>pom.xml</code> names direct libraries only, and a version written as a range is left out.</li>
         <li>The choice is saved with the code. Later and repeat scans send the list again, and the app records each time in the audit log.</li>
-        <li><code>WEB-LIB-001</code> names the package, the advisory and, when known, the version with the fix. Update, then test your application.</li>
+        <li><code>WEB-LIB-001</code> names the package, the advisory and, when known, the version with the fix.</li>
+        <li>Each finding ends with <b>patch advice</b>. <b>PATCH AVAILABLE: update to X or later</b> is the one version that fixes every flaw listed for that library. It also says whether that is a <b>small update</b> (same major version, usually safe) or a <b>major upgrade</b> (test before release). <b>PARTIAL PATCH</b> means some flaws have no fix yet; <b>NO PATCH YET</b> means none do, so limit or replace the package. The summary counts how many libraries have a patch available.</li>
         <li><b>Library flaw that attackers are already using</b> means the problem is on the <b>Known Exploited Vulnerabilities</b> list kept by CISA, a US government security agency. Fix these first. Falcon Scan downloads that public list and compares it on its own server. A finding without this mark still needs fixing.</li>
         <li><code>WEB-LIB-002</code> means the check was <b>not complete</b>. Do not treat the libraries as passed.</li>
         <li>No finding means the database listed nothing for those versions at that time. It does not prove a library is safe.</li>

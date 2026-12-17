@@ -73,10 +73,15 @@ info:
 servers:
   - url: https://orders.panda-test.invalid/v1
 security:
-  - bearer: []
+  - oauth: [orders.read]
 components:
   securitySchemes:
-    bearer: { type: http, scheme: bearer }
+    oauth:
+      type: oauth2
+      flows:
+        clientCredentials:
+          tokenUrl: https://login.panda-test.invalid/token
+          scopes: { orders.read: read orders, orders.delete: delete own orders }
 paths:
   /orders:
     get:
@@ -85,7 +90,9 @@ paths:
         "200": { description: ok }
   /orders/{id}:
     delete:
-      summary: Delete an order
+      summary: Delete an order (only the caller's own order)
+      security:
+        - oauth: [orders.delete]
       responses:
         "204": { description: deleted }
 ''',

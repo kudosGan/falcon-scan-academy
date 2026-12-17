@@ -28,8 +28,20 @@ export default function ApiAndCloudFiles() {
           [<code>WEB-APIDOC-002</code>, "No action asks for sign-in at all."],
           [<code>WEB-APIDOC-003</code>, "A key or password goes in the web address."],
           [<code>WEB-APIDOC-004</code>, "The API is offered without encryption (http://)."],
+          [<code>WEB-APIDOC-005</code>, "An action picks a record by its ID and names no role or scope. Check that one user cannot reach another's record."],
+          [<code>WEB-APIDOC-006</code>, "A weak or outdated sign-in method: Basic, or the OAuth implicit or password flow."],
+          [<code>WEB-APIDOC-007</code>, "Callers can send fields the server should decide, such as role or price."],
+          [<code>WEB-APIDOC-008</code>, "Answers include passwords, keys or personal numbers. High."],
+          [<code>WEB-APIDOC-009</code>, "Inputs have no maximum size, number of items or page size."],
+          [<code>WEB-APIDOC-010</code>, "An admin action asks only for sign-in, with no role or scope."],
+          [<code>WEB-APIDOC-011</code>, "Sign-up, password reset, codes or payments with no visible limit on repeats."],
+          [<code>WEB-APIDOC-012</code>, "An input is an address the server may fetch or send people to."],
+          [<code>WEB-APIDOC-013</code>, "Error answers include stack traces or queries."],
+          [<code>WEB-APIDOC-014</code>, "Test servers, old versions or deprecated actions are still listed."],
+          [<code>WEB-APIDOC-015</code>, "Webhooks or callbacks with no sign-in, over http, or to an address the caller chose."],
         ]}
       />
+      <p>Together these cover all ten risks of the <b>OWASP API Security Top 10 (2023)</b>, a public list of the most common API weaknesses. That is why the API card on the home page says <b>Full</b>. Each finding shows its risk number, for example <i>API1:2023 Broken Object Level Authorization</i>, under the finding and in the Rule Library.</p>
       <Callout kind="warn" title="It checks the description, not the API">The real API may be better protected than the file says, or worse. Nothing is called. Confirm each finding with the people who run the API.</Callout>
 
       <Heading id="cloud-files">Cloud setup files</Heading>

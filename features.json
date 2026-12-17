@@ -237,7 +237,7 @@
     "practice/panda-test-web-api-cloud-risky.zip": {
       "High": 4,
       "Medium": 2,
-      "Low": 1
+      "Low": 4
     },
     "practice/panda-test-web-api-cloud-fixed.zip": {
       "High": 0,
@@ -258,10 +258,10 @@
     "backend/apispec.py": "5c7d4d724b4cd46b",
     "backend/assistant.py": "27aeaaa489475d67",
     "backend/audit.py": "9372e42a5bc03ed6",
-    "backend/cloudconf.py": "274e9544310afef7",
+    "backend/cloudconf.py": "0a7c6ed6a50e5fde",
     "backend/codesec.py": "021e680060150c73",
     "backend/connectors.py": "a3490e095dee8e0b",
-    "backend/controls.py": "d3ac5c5d68eade0d",
+    "backend/controls.py": "544672a741948f16",
     "backend/customrules.py": "c0c377118ee0fd73",
     "backend/directory.py": "786877f82d43231c",
     "backend/dispatch.py": "06f9c759cffc1727",
@@ -286,7 +286,7 @@
     "backend/tickets.py": "b62becd66637d683",
     "backend/vulnlib.py": "86bfdc6383bcf298",
     "backend/webfetch.py": "fae3ade0a49bc84e",
-    "backend/webscan.py": "43c31c357d94f817",
+    "backend/webscan.py": "1d40495ac51e0c43",
     "backend/workflowscan.py": "cb6195724b6817f3",
     "frontend/src/api/client.ts": "a0939bde5639f88b",
     "frontend/src/components/workbench/AdminPanel.tsx": "5e0b54e235175f06",

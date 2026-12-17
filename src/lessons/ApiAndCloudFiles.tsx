@@ -58,6 +58,21 @@ export default function ApiAndCloudFiles() {
           [<code>WEB-CLOUD-007</code>, "A Terraform state file, which often holds passwords. It is reported and never read or saved."],
         ]}
       />
+      <p>Kubernetes files are measured against the <b>OWASP Kubernetes Top 10 (2022)</b>. Besides the rules above, Falcon Scan reports:</p>
+      <DataTable
+        head={["Rule", "What it found"]}
+        rows={[
+          [<code>WEB-K8S-001</code>, "Risky permissions: reading secrets, running commands in pods, or rights for anyone not signed in."],
+          [<code>WEB-K8S-002</code>, "A namespace that does not refuse unsafe pods (no Pod Security label)."],
+          [<code>WEB-K8S-003</code>, "A pod gets the default service account token without needing it."],
+          [<code>WEB-K8S-004</code>, "No network policy in any file, so every pod can reach every other pod."],
+          [<code>WEB-K8S-005</code>, "Secret values written in the file. Base64 is not encryption."],
+          [<code>WEB-K8S-006</code>, "A cluster part (API server, kubelet, etcd) that lets anyone in. High."],
+          [<code>WEB-K8S-007</code>, "API versions removed from current Kubernetes, a sign of an old cluster."],
+          [<code>WEB-K8S-008</code>, "A container without limits, read-only files, non-root, dropped capabilities or seccomp."],
+        ]}
+      />
+      <p>One risk, logging and monitoring, cannot be seen in these files. Show the cluster's audit settings as other evidence.</p>
       <p><b>Dockerfiles and Docker Compose files</b> are checked too, against the <b>CIS Docker Benchmark</b>, a public list of good practice for containers:</p>
       <DataTable
         head={["Rule", "What it found"]}
@@ -86,9 +101,9 @@ export default function ApiAndCloudFiles() {
         <li>Choose <code>panda-test-web-api-cloud-risky.zip</code>, leave the box for libraries empty and click <Key>Scan</Key>.</li>
         <li>Click <Key>Triage</Key>, then <Key>Findings</Key>.</li>
       </ol>
-      <Callout kind="check" title="Check your result">You should see <b>7 findings</b>: 4 High, 2 Medium and 1 Low. Two come from the API description (no sign-in named, no encryption) and five from the cloud files (open network, public storage, permission to do everything, a container with too much power, an image with no fixed version).</Callout>
+      <Callout kind="check" title="Check your result">You should see <b>10 findings</b>: 4 High, 2 Medium and 4 Low. Two come from the API description (no sign-in named, no encryption) and eight from the cloud files (open network, public storage, permission to do everything, a container with too much power, an image with no fixed version, the default service account token, no network policy, and container hardening not set).</Callout>
       <Figure image="web-cloud-findings.png" alt="Seven findings from the API and cloud practice files, with the open network finding selected" />
-      <p>For the second scan, choose <b>Scan a web application</b>, pick the same application and use <code>panda-test-web-api-cloud-fixed.zip</code>. The <b>Changes</b> tab should show <b>0 new, 7 fixed, 0 unchanged</b>.</p>
+      <p>For the second scan, choose <b>Scan a web application</b>, pick the same application and use <code>panda-test-web-api-cloud-fixed.zip</code>. The <b>Changes</b> tab should show <b>0 new, 10 fixed, 0 unchanged</b>.</p>
 
 
       <Callout kind="check" title="Check yourself">

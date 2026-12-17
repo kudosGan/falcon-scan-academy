@@ -348,8 +348,8 @@ async function run() {
   await sleep(300);
   await webDialog(null, "panda-test-web-api-cloud-fixed.zip", "");
   await click(".bottom .tabstrip button", "Changes");
-  await sees("0 new · 7 fixed · 0 unchanged");
-  console.log("  checked Panda Test Web API and Cloud 0 new · 7 fixed · 0 unchanged");
+  await sees("0 new · 10 fixed · 0 unchanged");
+  console.log("  checked Panda Test Web API and Cloud 0 new · 10 fixed · 0 unchanged");
   await newWebApplication();
   await webDialog("Panda Test Libraries", "panda-test-web-libraries.zip", "web-libraries-dialog",
     () => evaluate(`document.querySelector(".web-confirm input").click()`));

@@ -45,7 +45,8 @@ export default function WebApps() {
         ]}
       />
       <p><b>Python</b> code (Flask, Django and FastAPI) is checked too. Falcon Scan reads it the way Python does, so it can follow a value from the request through the function to a database query, a command, a file path or an outside address. It also reports unsafe loading of pickle or YAML data, debug mode, open CORS, CSRF turned off, weak password hashing, predictable tokens and passwords written to logs.</p>
-      <Callout kind="warn" title="PHP, Java, Go and other languages are not checked yet">When the scan sees program files in a language it cannot read, it reports that part of the application was not scanned. Do not treat those files as passed.</Callout>
+      <p><b>Java</b> code (Spring and servlets) and Spring settings files (<code>application.properties</code> or <code>.yml</code>) are checked for the same kinds of problem, plus Spring Security settings such as CSRF turned off or every request allowed, and Actuator endpoints left open.</p>
+      <Callout kind="warn" title="PHP, Go and other languages are not checked yet">When the scan sees program files in a language it cannot read, it reports that part of the application was not scanned. Do not treat those files as passed.</Callout>
 
       <Heading id="prepare">Prepare your own project</Heading>
       <ol>

@@ -286,7 +286,7 @@
     "backend/tickets.py": "b62becd66637d683",
     "backend/vulnlib.py": "ef50e6079da7f570",
     "backend/webfetch.py": "fae3ade0a49bc84e",
-    "backend/webscan.py": "0ff3ed927a1058ec",
+    "backend/webscan.py": "2343321f4f43808a",
     "backend/workflowscan.py": "cb6195724b6817f3",
     "frontend/src/api/client.ts": "a0939bde5639f88b",
     "frontend/src/components/workbench/AdminPanel.tsx": "5e0b54e235175f06",

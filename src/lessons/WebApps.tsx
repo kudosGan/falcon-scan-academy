@@ -44,7 +44,8 @@ export default function WebApps() {
           ["Both", "Does each, and keeps the results in one application."],
         ]}
       />
-      <Callout kind="warn" title="Python, PHP, Java and other languages are not checked">When the scan sees program files in a language it cannot read, it reports that part of the application was not scanned. Do not treat those files as passed.</Callout>
+      <p><b>Python</b> code (Flask, Django and FastAPI) is checked too. Falcon Scan reads it the way Python does, so it can follow a value from the request through the function to a database query, a command, a file path or an outside address. It also reports unsafe loading of pickle or YAML data, debug mode, open CORS, CSRF turned off, weak password hashing, predictable tokens and passwords written to logs.</p>
+      <Callout kind="warn" title="PHP, Java, Go and other languages are not checked yet">When the scan sees program files in a language it cannot read, it reports that part of the application was not scanned. Do not treat those files as passed.</Callout>
 
       <Heading id="prepare">Prepare your own project</Heading>
       <ol>

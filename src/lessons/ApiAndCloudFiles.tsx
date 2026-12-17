@@ -58,6 +58,21 @@ export default function ApiAndCloudFiles() {
           [<code>WEB-CLOUD-007</code>, "A Terraform state file, which often holds passwords. It is reported and never read or saved."],
         ]}
       />
+      <p>Terraform and Bicep files are measured against the <b>CIS AWS and Azure Foundations</b> benchmarks, public lists of good practice for each cloud:</p>
+      <DataTable
+        head={["Rule", "What it found"]}
+        rows={[
+          [<code>WEB-CLOUD-008</code>, "A weak password policy, or sign-in with shared keys or a built-in admin account."],
+          [<code>WEB-CLOUD-009</code>, "A long-lived access key created in the code."],
+          [<code>WEB-CLOUD-010</code>, "Backups, deletion protection, versioning or purge protection turned off."],
+          [<code>WEB-CLOUD-011</code>, "Automatic security updates turned off."],
+          [<code>WEB-CLOUD-012</code>, "Audit logging off or incomplete, or Defender left on the free tier."],
+          [<code>WEB-CLOUD-013</code>, "An encryption key that is never rotated, or a secret with no expiry date."],
+          [<code>WEB-CLOUD-014</code>, "A server that allows the old instance metadata version, which attackers use to steal cloud credentials."],
+          [<code>WEB-CLOUD-015</code>, "Remote debugging or plain FTP turned on for a web app."],
+        ]}
+      />
+      <p>With the Kubernetes and Docker checks below, every item of these standards that a file can show is checked, so the cloud card on the home page says <b>Full</b>. Seven items are account settings or processes (such as root account MFA or alarms) that no file shows: keep other evidence for those.</p>
       <p>Kubernetes files are measured against the <b>OWASP Kubernetes Top 10 (2022)</b>. Besides the rules above, Falcon Scan reports:</p>
       <DataTable
         head={["Rule", "What it found"]}

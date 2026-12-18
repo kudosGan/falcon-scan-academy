@@ -50,7 +50,7 @@ export default function McpAndAiAgents() {
         <li>Name it <code>Panda Test MCP</code>, add the risky <code>panda-test-mcp.json</code> and click <Key>Finish</Key>.</li>
         <li>Click <Key>&#9654; Scan</Key>, then <Key>Triage</Key>.</li>
       </ol>
-      <Callout kind="check" title="Check your result"><b>11 findings</b>: 6 High and 5 Medium.</Callout>
+      <Callout kind="check" title="Check your result"><b>12 findings</b>: 6 High, 5 Medium and 1 Low. The Low one says the GitHub server runs with a personal access token, so it acts as one person.</Callout>
       <Figure image="mcp-findings.png" alt="Eleven findings from the MCP configuration, with a hard-coded secret selected" />
       <DataTable
         head={["Server", "What is risky", "The fixed version"]}
@@ -75,7 +75,7 @@ export default function McpAndAiAgents() {
         <li>Open <Key>Properties</Key> for <b>Panda Test MCP</b> and add the fixed <code>panda-test-mcp.json</code>.</li>
         <li>Scan again, then open <Key>Triage</Key> and <Key>Changes</Key>.</li>
       </ol>
-      <Callout kind="check" title="Check your result"><b>0 new, 11 fixed, 0 unchanged.</b> No findings means these checks found nothing. It does not prove the servers themselves are trustworthy.</Callout>
+      <Callout kind="check" title="Check your result"><b>0 new, 12 fixed, 0 unchanged.</b> No findings means these checks found nothing. It does not prove the servers themselves are trustworthy.</Callout>
 
       <Heading id="agent">Part B: an AI agent</Heading>
       <p>A made-up <b>Support Assistant</b> can read web pages, search files, run code and database commands, and send email.</p>
@@ -84,7 +84,7 @@ export default function McpAndAiAgents() {
         <li>Create a new application, choose <b>AI agent definition</b>, add the risky <code>panda-test-ai-agent.json</code> and finish.</li>
         <li>Scan it and open <Key>Triage</Key>.</li>
       </ol>
-      <Callout kind="check" title="Check your result"><b>14 findings</b>: 5 High, 6 Medium and 3 Low.</Callout>
+      <Callout kind="check" title="Check your result"><b>16 findings</b>: 5 High, 6 Medium and 5 Low. Two of the Low ones are new: the agent has no description or owner, and nothing turns on logging or tracing of its tool calls.</Callout>
       <Figure image="agent-findings.png" alt="Findings from the AI agent, with the prompt-injection path selected" />
       <h3>The most important one: the prompt-injection path</h3>
       <p>The agent reads outside content with <code>browse_web</code> and it can also run code. A web page could contain hidden instructions that steer those tools. No single tool is "the bug". The <b>combination</b> is the risk.</p>
@@ -100,10 +100,11 @@ export default function McpAndAiAgents() {
 
       <Heading id="agent-rescan">Prove the fix, then judge what remains</Heading>
       <ol><li>Add the fixed <code>panda-test-ai-agent.json</code> to the same application, scan again and open <Key>Changes</Key>.</li></ol>
-      <Callout kind="check" title="Check your result"><b>0 new, 13 fixed, 1 unchanged.</b></Callout>
+      <Callout kind="check" title="Check your result"><b>0 new, 15 fixed, 1 unchanged.</b></Callout>
       <p>The remaining finding is <b>Private data can leave through a tool</b>. It names only <code>send_email</code>: a name and description with "email" in them suggest both reading private mail and sending data out. This tool only sends, to the customer on the open case, after approval.</p>
       <p>Falcon Scan's path checks are <b>judgements based on tool names and descriptions</b>, not proof. Check what the tool's real code can read and where it can send. If it cannot read private mail, mark the finding <b>Noise</b> and write what you checked. If it can, keep it open.</p>
 
+      <p>Three more checks complete the picture for AI tools: a server that runs with a <b>personal access token</b> acts as one person (<code>AG-MCP-009</code>), an agent with <b>no description or owner</b> will never be reviewed (<code>AG-GOV-001</code>), and an agent that can act but has <b>no logging or tracing</b> leaves nothing to investigate (<code>AG-LOG-001</code>).</p>
       <Heading id="not-checked">What is not checked</Heading>
       <ul>
         <li>What a server or tool really does. Nothing is started or contacted.</li>

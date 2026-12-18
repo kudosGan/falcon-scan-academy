@@ -73,6 +73,7 @@ FIXED = {
     "shop/.env.local": "# " + NOTE + "\nADMIN_SECRET=${ADMIN_SECRET}\n",
     "shop/server/orders.js": "// " + NOTE + '''
 const express = require("express");
+const rateLimit = require("express-rate-limit");
 const app = express();
 
 app.get("/orders", requireAuth, (req, res) => {
@@ -87,7 +88,7 @@ app.get("/preview", requireAuth, async (req, res) => {
   res.send(await page.text());
 });
 
-app.post("/login", signIn);
+app.post("/login", rateLimit({ windowMs: 60000, max: 5 }), signIn);
 ''',
     "shop/src/Review.jsx": "// " + NOTE + '''
 export default function Review({ comment }) {

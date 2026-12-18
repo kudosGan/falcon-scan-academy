@@ -193,7 +193,7 @@ async function run() {
   await scan();
   await click(".perspectives button", "Triage");
   await click(".bottom .tabstrip button", "Changes");
-  await sees("0 new · 23 fixed · 2 unchanged");
+  await sees("0 new · 24 fixed · 2 unchanged");
   await shot("md-changes");
 
   // Chapter 6: the Power Automate order flows, auto-fix, then before and after
@@ -275,12 +275,12 @@ async function run() {
     await sees(summary);
     console.log("  checked", app, summary);
   }
-  await rescan("Panda Test MCP", "fixed/panda-test-mcp.json", 1, "0 new · 11 fixed · 0 unchanged");
+  await rescan("Panda Test MCP", "fixed/panda-test-mcp.json", 1, "0 new · 12 fixed · 0 unchanged");
   await rescan("Panda Test UiPath", "panda-test-uipath-fixed.zip", 2, "0 new · 11 fixed · 1 unchanged");
   await rescan("Panda Test n8n", "fixed/panda-test-n8n.json", 1, "0 new · 9 fixed · 1 unchanged");
 
   await platform("AI agent definition", "Panda Test AI Agent", "risky/panda-test-ai-agent.json", 14, "Prompt-injection path", "agent-findings");
-  await rescan("Panda Test AI Agent", "fixed/panda-test-ai-agent.json", 1, "0 new · 13 fixed · 1 unchanged");
+  await rescan("Panda Test AI Agent", "fixed/panda-test-ai-agent.json", 1, "0 new · 15 fixed · 1 unchanged");
   await platform("Make scenario blueprint", "Panda Test Make", "panda-test-make.json", 7, "Webhook trigger", "");   // chapter 8 quotes the count; no picture
   await platform("Automation Anywhere", "Panda Test Automation Anywhere", "risky/panda-test-automation-anywhere.bot", 3, "Hard-coded credential", "aa-findings");
   await platform("Blue Prism", "Panda Test Blue Prism", "risky/panda-test-blue-prism.bpprocess", 3, "Hard-coded credential", "bp-findings");
@@ -319,8 +319,8 @@ async function run() {
   await sleep(300);
   await webDialog(null, "panda-test-web-shop-fixed.zip", "");
   await click(".bottom .tabstrip button", "Changes");
-  await sees("0 new · 14 fixed · 1 unchanged");
-  console.log("  checked Panda Test Web Shop 0 new · 14 fixed · 1 unchanged");
+  await sees("0 new · 15 fixed · 1 unchanged");
+  console.log("  checked Panda Test Web Shop 0 new · 15 fixed · 1 unchanged");
 
   // API description and cloud setup files, then the library check (this one asks OSV.dev, so it needs the internet)
   async function newWebApplication() {

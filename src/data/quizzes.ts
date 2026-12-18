@@ -140,4 +140,28 @@ export const QUIZZES: Record<string, QuizQuestion[]> = {
     q("Everything shows as both new and fixed after an update. What is a likely cause?", ["The file name or step names changed, so findings could not be matched", "The system became secure", "The reports were deleted"], 0,
       "Falcon Scan compares findings by file and place."),
   ],
+  "web-code-languages": [
+    q("What does Falcon Scan mean by a source and a sink?", ["Where a value enters (the request) and where it is dangerous (a query, command, file or address)", "The first and last lines of a file", "A library and the version it needs"], 0,
+      "A finding is a path from a source to a sink that no cleaner stopped."),
+    q("A value goes through int() or Path.GetFileName() before it reaches a query or a file. What happens to the trace?", ["It continues as before", "It ends, because the value is now a number or a bare file name", "Falcon Scan reports it twice"], 1,
+      "Cleaners end the trace. Values passed between files are not followed at all."),
+    q("A Ruby file is in the zip. What does a scan tell you about it?", ["That it is safe", "That it was listed as not scanned, so it needs another review", "That it holds no passwords"], 1,
+      "Only the languages in this chapter are read."),
+  ],
+  "cloud-benchmarks": [
+    q("Which benchmark are Dockerfiles measured against?", ["OWASP Top 10", "CIS Docker Benchmark, section 4", "ITSG-33 only"], 1,
+      "Kubernetes files use the OWASP Kubernetes Top 10, and Terraform and Bicep use the CIS AWS and Azure Foundations."),
+    q("A Terraform file is clean. What can you say?", ["The cloud account is secure", "The settings written plainly in the file passed. Account settings such as root MFA need other evidence", "Nothing was checked"], 1,
+      "Variables and modules are not followed, and some items are not in files at all."),
+    q("Why is mounting /var/run/docker.sock into a container High?", ["The file is large", "The container can start other containers and so take over the host", "It slows the build"], 1,
+      "Access to the Docker socket is as good as administrator access to the machine."),
+  ],
+  "full-and-standards": [
+    q("What does Full on a card promise?", ["The application is secure", "Every item of the named standard that a file can show has a rule and a test; the rest is listed as needing other evidence", "A penetration test was done"], 1,
+      "It is a claim about coverage, not a guarantee."),
+    q("Which risk of the web Top 10 still needs a person after a scan?", ["Injection", "Insecure design (A04), which is about decisions", "Debug settings"], 1,
+      "Rules can spot symptoms, but not whether the design is sound."),
+    q("How do you list the rules for logging and monitoring across every low-code platform?", ["Search the Rule Library for LCNC-SEC-10", "Scan every file twice", "Ask for a new scan type"], 0,
+      "Use A09:2021 for the web code."),
+  ],
 };

@@ -90,6 +90,7 @@ export default function N8nAndMake() {
       <p><b>Data sent to an AI service</b> is still there, because the workflow still sends text to an AI model. Falcon Scan cannot know whether that is allowed. Find out what is sent, whether it contains personal data, whether the service is approved and how long it keeps the data. Then record your decision.</p>
       <p>There is no automatic fix for n8n or Make findings. If you choose <b>Generate fixed copy…</b>, the Console lists each finding as needing a decision.</p>
 
+      <p>More n8n checks: a webhook that uses a <b>personal OAuth connection</b> lets callers act as that person (<code>WF-ACC-001</code>); a file path, workflow ID or n8n administration step <b>controlled by incoming data</b> lets a caller choose what the workflow touches (<code>WF-ACT-001</code>); a webhook that allows <b>every origin</b>, or a workflow that <b>any other workflow</b> may start (<code>WF-CFG-004</code>); and <b>community nodes</b>, which are unreviewed code inside n8n (<code>WF-DEP-001</code>).</p>
       <Heading id="make">Make</Heading>
       <p>Make works the same way. This made-up scenario has open webhook, typed key, plain HTTP, certificate, database, AI and ignored-error problems, including one step inside a router branch.</p>
       <Downloads files={[{ file: "panda-test-make.json", label: "Download the Make practice scenario" }]} />

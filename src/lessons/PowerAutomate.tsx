@@ -97,6 +97,7 @@ export default function PowerAutomate() {
       <Callout kind="warn" title="A removed secret is still exposed">Replace any real key that was typed into a flow. Old exports and earlier versions may still contain it.</Callout>
       <p>The other step in this flow, <code>Stop_if_it_failed</code>, ends the run as <b>Succeeded</b> after the call has failed, so nobody notices. The fixed flow ends it as <b>Failed</b>, with a message.</p>
 
+      <p>Two more checks: a flow that can be started by a request but uses the <b>author's own connection</b> lets every caller act with the author's access (<code>PA-CON-004</code>), and a <b>query built from dynamic content</b> can be changed by whoever sends the data (<code>PA-ACT-005</code>). Use run-only users or a service account, and pass values as parameters.</p>
       <Heading id="step-data">Step 4: where does the data go?</Heading>
       <p>Select <b>Sensitive data flows to a third party</b>. The weekly flow reads orders from SharePoint and then copies them to Dropbox. Falcon Scan follows the reference from one step to the next and reports where the data goes.</p>
       <p>A second finding shows the report being emailed to a personal mailbox. Ask the same questions about both:</p>

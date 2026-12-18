@@ -46,7 +46,8 @@
       "backend/fixer.py",
       "backend/flowio.py",
       "frontend/src/components/workbench/NewApplicationWizard.tsx",
-      "frontend/src/data/helpHints.ts"
+      "frontend/src/data/helpHints.ts",
+      "backend/rpavendor.py"
     ],
     "n8n-and-make": [
       "backend/workflowscan.py",
@@ -131,6 +132,24 @@
       "backend/dispatch.py",
       "frontend/src/lib/solutionZip.ts",
       "frontend/src/components/workbench/PropertiesTab.tsx"
+    ],
+    "web-code-languages": [
+      "backend/pycode.py",
+      "backend/javacode.py",
+      "backend/phpcode.py",
+      "backend/gocode.py",
+      "backend/jscs.py",
+      "backend/weakdesign.py",
+      "backend/codesec.py"
+    ],
+    "cloud-benchmarks": [
+      "backend/containerconf.py",
+      "backend/cloudconf.py"
+    ],
+    "full-and-standards": [
+      "backend/rules.py",
+      "frontend/src/pages/Landing.tsx",
+      "frontend/src/components/workbench/RuleLibraryTab.tsx"
     ]
   },
   "expected": {
@@ -142,7 +161,7 @@
     "practice/panda-test-model-driven-risky.zip": {
       "High": 9,
       "Medium": 11,
-      "Low": 5
+      "Low": 6
     },
     "practice/panda-test-model-driven-fixed.zip": {
       "High": 0,
@@ -207,7 +226,7 @@
     "practice/risky/panda-test-mcp.json": {
       "High": 6,
       "Medium": 5,
-      "Low": 0
+      "Low": 1
     },
     "practice/fixed/panda-test-mcp.json": {
       "High": 0,
@@ -217,7 +236,7 @@
     "practice/risky/panda-test-ai-agent.json": {
       "High": 5,
       "Medium": 6,
-      "Low": 3
+      "Low": 5
     },
     "practice/fixed/panda-test-ai-agent.json": {
       "High": 0,
@@ -225,7 +244,7 @@
       "Low": 0
     },
     "practice/panda-test-web-shop-risky.zip": {
-      "High": 7,
+      "High": 8,
       "Medium": 6,
       "Low": 2
     },
@@ -248,20 +267,101 @@
       "High": 0,
       "Medium": 0,
       "Low": 0
+    },
+    "practice/panda-test-web-benchmarks-risky.zip": {
+      "High": 14,
+      "Medium": 35,
+      "Low": 19
+    },
+    "practice/panda-test-web-go-risky.zip": {
+      "High": 8,
+      "Medium": 13,
+      "Low": 2
+    },
+    "practice/panda-test-web-java-risky.zip": {
+      "High": 10,
+      "Medium": 17,
+      "Low": 1
+    },
+    "practice/panda-test-web-node-dotnet-risky.zip": {
+      "High": 4,
+      "Medium": 31,
+      "Low": 3
+    },
+    "practice/panda-test-web-php-risky.zip": {
+      "High": 10,
+      "Medium": 16,
+      "Low": 1
+    },
+    "practice/panda-test-web-python-risky.zip": {
+      "High": 9,
+      "Medium": 16,
+      "Low": 1
+    },
+    "practice/risky/panda-test-automation-anywhere-vendor.bot": {
+      "High": 1,
+      "Medium": 6,
+      "Low": 3
+    },
+    "practice/risky/panda-test-blue-prism-vendor.bpprocess": {
+      "High": 1,
+      "Medium": 7,
+      "Low": 5
+    },
+    "practice/panda-test-web-benchmarks-fixed.zip": {
+      "High": 0,
+      "Medium": 0,
+      "Low": 0
+    },
+    "practice/panda-test-web-go-fixed.zip": {
+      "High": 0,
+      "Medium": 0,
+      "Low": 0
+    },
+    "practice/panda-test-web-java-fixed.zip": {
+      "High": 0,
+      "Medium": 0,
+      "Low": 0
+    },
+    "practice/panda-test-web-node-dotnet-fixed.zip": {
+      "High": 0,
+      "Medium": 0,
+      "Low": 0
+    },
+    "practice/panda-test-web-php-fixed.zip": {
+      "High": 0,
+      "Medium": 0,
+      "Low": 0
+    },
+    "practice/panda-test-web-python-fixed.zip": {
+      "High": 0,
+      "Medium": 0,
+      "Low": 0
+    },
+    "practice/fixed/panda-test-automation-anywhere-vendor.bot": {
+      "High": 0,
+      "Medium": 0,
+      "Low": 0
+    },
+    "practice/fixed/panda-test-blue-prism-vendor.bpprocess": {
+      "High": 0,
+      "Medium": 0,
+      "Low": 0
     }
   },
   "reviewed": {
     "backend/access.py": "845f640638540468",
     "backend/accounts.py": "a30339d50fefc1d8",
     "backend/activetest.py": "0651c8a510f8c290",
-    "backend/agentscan.py": "a14425d8195caa95",
+    "backend/agentscan.py": "df701177a0d04c64",
     "backend/apispec.py": "5c7d4d724b4cd46b",
     "backend/assistant.py": "27aeaaa489475d67",
     "backend/audit.py": "9372e42a5bc03ed6",
     "backend/cloudconf.py": "23ae81c7a627a68b",
-    "backend/codesec.py": "021e680060150c73",
+    "backend/codesec.py": "304e17c5191fd19d",
     "backend/connectors.py": "a3490e095dee8e0b",
-    "backend/controls.py": "9af9d9f2051371ad",
+    "backend/containerconf.py": "03c111880698afae",
+    "backend/controls.py": "c3a9420c440879b9",
     "backend/customrules.py": "c0c377118ee0fd73",
     "backend/directory.py": "786877f82d43231c",
     "backend/dispatch.py": "06f9c759cffc1727",
@@ -270,24 +370,32 @@
     "backend/fixer.py": "1947ce354d707672",
     "backend/flowio.py": "149af8be80933a78",
     "backend/gate.py": "793c878a74649fdc",
-    "backend/modeldriven.py": "435a328306039e92",
+    "backend/gocode.py": "bc5777bbc96497a3",
+    "backend/javacode.py": "3cdb8ed6910fae62",
+    "backend/jscs.py": "27d6cb0987e75419",
+    "backend/modeldriven.py": "0c5506d922328182",
     "backend/pdf.py": "7e3c31cec5da7cf5",
+    "backend/phpcode.py": "420d119759ed7dc4",
     "backend/pkgfiles.py": "f70f75fdc5b870d5",
     "backend/platforms.py": "210ecb496e501d06",
+    "backend/pycode.py": "de9010b0ef4b4d19",
     "backend/questionnaire.py": "e1fd5afadf52fb2f",
     "backend/requirements.txt": "4526bb305d8be4f6",
-    "backend/rpascan.py": "826e183c0d1bfef5",
+    "backend/rpascan.py": "b4937dda75bca1b4",
+    "backend/rpavendor.py": "c6c7f0d4655973af",
+    "backend/rules.py": "54a87c74dcb1d460",
     "backend/sarif.py": "6952f2e77d1980b2",
     "backend/sbom.py": "efe2efc8c71cabb5",
-    "backend/scanner.py": "f0010410c9c765f7",
+    "backend/scanner.py": "50f612f6b595b9f4",
     "backend/scheduler.py": "9c1767509238de00",
     "backend/signin.py": "b032d5d5d0919683",
     "backend/supplychain.py": "e1101a63d41fb459",
     "backend/tickets.py": "b62becd66637d683",
     "backend/vulnlib.py": "ef50e6079da7f570",
+    "backend/weakdesign.py": "1f77c5eedd62e35b",
     "backend/webfetch.py": "fae3ade0a49bc84e",
-    "backend/webscan.py": "9c7102583b96fa0e",
-    "backend/workflowscan.py": "cb6195724b6817f3",
+    "backend/webscan.py": "77fe3db5def7dd5e",
+    "backend/workflowscan.py": "065183393851ed8f",
     "frontend/src/api/client.ts": "a0939bde5639f88b",
     "frontend/src/components/workbench/AdminPanel.tsx": "5e0b54e235175f06",
     "frontend/src/components/workbench/DirectoryAccess.tsx": "ab2efe01c6595625",
@@ -313,6 +421,7 @@
     "frontend/src/lib/report.ts": "44702ed4291667ba",
     "frontend/src/lib/saaReport.ts": "c34fbfdc94f3f6dc",
     "frontend/src/lib/solutionZip.ts": "77e5f14b2fdb7e94",
+    "frontend/src/pages/Landing.tsx": "da7dadac2dcf7d73",
     "frontend/src/pages/Login.tsx": "af6979eab4364954",
     "frontend/src/pages/Workbench.tsx": "20972da752b80415"
   }

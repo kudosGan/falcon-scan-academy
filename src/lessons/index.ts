@@ -16,6 +16,9 @@ import ReleaseChecks from "./ReleaseChecks";
 import TeamFeatures from "./TeamFeatures";
 import ClientQuestionnaire from "./ClientQuestionnaire";
 import Troubleshooting from "./Troubleshooting";
+import WebCodeLanguages from "./WebCodeLanguages";
+import CloudBenchmarks from "./CloudBenchmarks";
+import FullAndStandards from "./FullAndStandards";
 
 /** The written lessons, by chapter slug (src/data/chapters.ts). */
 export const LESSONS: Record<string, ComponentType> = {
@@ -36,4 +39,7 @@ export const LESSONS: Record<string, ComponentType> = {
   "team-features": TeamFeatures,
   "client-questionnaire": ClientQuestionnaire,
   "troubleshooting": Troubleshooting,
+  "web-code-languages": WebCodeLanguages,
+  "cloud-benchmarks": CloudBenchmarks,
+  "full-and-standards": FullAndStandards,
 };

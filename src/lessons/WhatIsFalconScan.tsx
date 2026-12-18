@@ -18,15 +18,18 @@ export default function WhatIsFalconScan() {
       <DataTable
               head={["You work with", "You give Falcon Scan", "Level of checking"]}
               rows={[
-                ["Power Platform model-driven apps", <>A solution <code>.zip</code></>, "Built, not yet confirmed on a real export"],
-                ["Power Automate cloud flows", <>A solution <code>.zip</code> or a flow <code>.json</code></>, "Built"],
-                ["UiPath", <>Project files or a <code>.nupkg</code> package</>, "Built"],
-                ["n8n and Make", <>An exported <code>.json</code></>, "Built, not yet confirmed on real exports"],
-                ["MCP servers and AI agents", <>A configuration <code>.json</code></>, "Built; some checks are judgements"],
-                ["Automation Anywhere and Blue Prism", "Exported bot or release files", "Basic checks only"],
-                ["Web, Node and C#/.NET apps", <>A source <code>.zip</code>, the site's address, or both</>, "Basic checks only. See the Web applications and .NET chapter"],
+                ["Power Platform model-driven apps", <>A solution <code>.zip</code></>, "Full: OWASP Low-Code/No-Code Top 10. Not yet confirmed on a real export"],
+                ["Power Automate cloud flows", <>A solution <code>.zip</code> or a flow <code>.json</code></>, "Full: OWASP Low-Code/No-Code Top 10"],
+                ["UiPath", <>Project files or a <code>.nupkg</code> package</>, "Full: OWASP Low-Code/No-Code Top 10"],
+                ["n8n and Make", <>An exported <code>.json</code></>, "Full: OWASP Low-Code/No-Code Top 10. Not yet confirmed on real exports"],
+                ["MCP servers and AI agents", <>A configuration <code>.json</code></>, "Full: OWASP Low-Code/No-Code Top 10; some checks are judgements"],
+                ["Automation Anywhere and Blue Prism", "Exported bot or release files", "Full: OWASP Low-Code/No-Code Top 10. Tried on made-up files, not real exports"],
+                ["Web apps: JavaScript, C#, Python, Java, PHP and Go", <>A source <code>.zip</code>, the site's address, or both</>, "Full: OWASP Top 10 (2021). See the Web applications chapters"],
+                ["API description files, cloud setup files and libraries", <>OpenAPI or Swagger files, Terraform, Bicep, Kubernetes, Dockerfile and Docker Compose files, and lock files</>, "Full: OWASP API Top 10, CIS and OWASP Kubernetes benchmarks, OWASP open source risks"],
               ]}
             />
+
+      <p><b>"Full"</b> on the home page does not mean "nothing can go wrong". It means every category of a named public standard has at least one rule and a test, and what a file cannot show is listed as needing other evidence. Full is not a penetration test, and a clean result is only as good as what a file shows.</p>
 
       <Heading id="what-it-looks-for">What it looks for</Heading>
       <p>The checks depend on the kind of file. Typical examples are:</p>

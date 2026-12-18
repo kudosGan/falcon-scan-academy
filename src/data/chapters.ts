@@ -40,6 +40,11 @@ export const PARTS: Part[] = [
     chapter("client-questionnaire", "Questionnaire for the client", "Send questions, upload the answers, let the planner set up the scans, and add notes to the report.", true),
     chapter("troubleshooting", "Troubleshooting and limits", "Common problems, asking for help safely and what scans cannot tell you.", true),
   ] },
+  { title: "In depth", chapters: [
+    chapter("web-code-languages", "Web code in six languages", "How Falcon Scan follows data, then scan Python, Java, PHP, Go, JavaScript and C# projects.", true),
+    chapter("cloud-benchmarks", "Containers, Kubernetes and cloud benchmarks", "Scan Dockerfiles, Compose, Kubernetes, Terraform and Bicep against their public benchmarks.", true),
+    chapter("full-and-standards", "Reading Full: the standards behind each card", "What Full promises, the standard for each card, and how to report coverage honestly.", true),
+  ] },
 ];
 
 export type NumberedChapter = Chapter & { number: number; part: string };

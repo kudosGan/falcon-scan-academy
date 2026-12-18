@@ -18,6 +18,7 @@ from make_practice_flows import build_flows
 from make_practice_platforms import build_single_files, build_uipath
 from make_practice_web import build_web
 from make_practice_cloud import build_api_cloud, build_libraries
+from make_practice_languages import build_benchmarks, build_languages, build_rpa
 
 OUT = pathlib.Path(__file__).resolve().parents[1] / "public" / "practice"
 
@@ -100,6 +101,8 @@ def build(fixed: bool) -> dict:
     kind, default = ("100000005", "") if fixed else ("100000000", "<defaultvalue>Tg6yP1sNf4Bz8QcMe7Ru</defaultvalue>")
     files = {
         "solution.xml": "<ImportExportXml><SolutionManifest><UniqueName>ClaimsDemo</UniqueName>"
+                        + ("<Publisher><UniqueName>pandatestclaims</UniqueName></Publisher>" if fixed else "")
+                        +
                         f"<Version>1.0.0.{5 if fixed else 4}</Version><Managed>0</Managed></SolutionManifest></ImportExportXml>",
         "customizations.xml": customizations,
         **{f"WebResources/file{i}": text for i, text in enumerate(web.values())},
@@ -131,6 +134,13 @@ if __name__ == "__main__":
     write(OUT / "panda-test-web-api-cloud-risky.zip", build_api_cloud(fixed=False))
     write(OUT / "panda-test-web-api-cloud-fixed.zip", build_api_cloud(fixed=True))
     write(OUT / "panda-test-web-libraries.zip", build_libraries())
+    for kind in ("risky", "fixed"):
+        for lang, files in build_languages(kind).items():
+            write(OUT / f"panda-test-web-{lang}-{kind}.zip", files)
+        write(OUT / f"panda-test-web-benchmarks-{kind}.zip", build_benchmarks(kind))
+        for name, text in build_rpa(kind).items():
+            (OUT / kind).mkdir(parents=True, exist_ok=True)
+            (OUT / kind / name).write_text(text, encoding="utf-8", newline="\n")
     for name, text in build_single_files().items():
         (OUT / name).parent.mkdir(parents=True, exist_ok=True)
         (OUT / name).write_text(text, encoding="utf-8", newline="\n")

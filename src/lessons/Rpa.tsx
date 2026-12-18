@@ -27,8 +27,8 @@ export default function Rpa() {
         head={["Product", "What you give Falcon Scan", "Level of checking"]}
         rows={[
           [<b>UiPath</b>, <><code>project.json</code> and <code>.xaml</code> files, or a <code>.nupkg</code> or <code>.zip</code> package</>, "Built"],
-          [<b>Automation Anywhere</b>, <><code>.bot</code> or <code>.atmx</code> files</>, "Basic checks only"],
-          [<b>Blue Prism</b>, <><code>.bprelease</code>, <code>.bpobject</code> or <code>.bpprocess</code> files</>, "Basic checks only"],
+          [<b>Automation Anywhere</b>, <><code>.bot</code> or <code>.atmx</code> files</>, "Full against the OWASP Low-Code/No-Code Top 10, tried on made-up files"],
+          [<b>Blue Prism</b>, <><code>.bprelease</code>, <code>.bpobject</code> or <code>.bpprocess</code> files</>, "Full against the OWASP Low-Code/No-Code Top 10, tried on made-up files"],
         ]}
       />
 
@@ -92,12 +92,13 @@ export default function Rpa() {
       <Callout kind="warn" title="Change real secrets">Removing a password from a project does not make the old one safe. Change it, and remember that source control history may still hold it.</Callout>
 
       <Heading id="other-rpa">Automation Anywhere and Blue Prism</Heading>
-      <Callout kind="warn" title="Basic checks only, not confirmed on real exports">Treat the results as a first pass. No findings tells you very little for these products.</Callout>
+      <p>Besides the shared checks for secrets, <code>http://</code> addresses and shell commands, Falcon Scan reads the structure of these products and measures them against the <b>OWASP Low-Code/No-Code Top 10</b>. It reports: a named person's account typed into a bot, powerful system actions such as registry or account changes, data sent to personal mailboxes, plain FTP or file-sharing services, certificate checks switched off, errors ignored, queries and commands built from variables, code downloaded while the bot runs, passwords exposed as environment data, bots with no description, test addresses inside a bot, and logging that is off or leaks secrets.</p>
+      <Callout kind="warn" title="Tried on made-up files, not on real exports">The file layouts follow the vendors' documentation, but Falcon Scan has not yet been checked against real Automation Anywhere or Blue Prism exports. Treat a clean result as "these checks found nothing", and have a person review anything important. Which accounts run each bot is a control room setting that no file shows.</Callout>
       <ol>
         <li>Ask the developer for the exported bot files, or the Blue Prism release, object or process export.</li>
         <li>Create a new application and choose <b>Automation Anywhere</b> or <b>Blue Prism</b>.</li>
       </ol>
-      <p>Falcon Scan looks for credential-looking values, passwords in connection strings, plain HTTP and shell commands. For Blue Prism it also reports code stages. It has no rules that understand how these products work.</p>
+      <p>First come the shared checks: credential-looking values, passwords in connection strings, plain HTTP and shell commands, and code stages in Blue Prism. Then the product-aware rules read the structure: the commands of an Automation Anywhere bot, and the stages, data items and resource actions of a Blue Prism process. The first two practice files below show the shared checks; the third pair shows the product-aware ones.</p>
 
       <h3>Practice: Automation Anywhere</h3>
       <p>A made-up bot that sends an invoice to a partner and archives old files. Every value is fake and the address ends in <code>.invalid</code>. It is a simplified file for scanning, not one that runs in Automation Anywhere.</p>
@@ -120,7 +121,34 @@ export default function Rpa() {
       </ol>
       <Callout kind="check" title="Check your result">You should see <b>3 findings</b>: 2 High (a password with a value typed in, and a plain <code>http://</code> address) and 1 Low (a code stage).</Callout>
       <Figure image="bp-findings.png" alt="Three findings from the Blue Prism practice process, with a hard-coded credential selected" />
-      <p>Rescan with the fixed file. <b>Changes</b> should show <b>0 new, 3 fixed, 0 unchanged</b>. The fixed file has no findings, which only means these basic checks found nothing.</p>
+      <p>Rescan with the fixed file. <b>Changes</b> should show <b>0 new, 3 fixed, 0 unchanged</b>. The fixed file has no findings, which only means these checks found nothing.</p>
+
+      <h3>Practice: the product-aware checks</h3>
+      <p>Two more made-up files, laid out the way the vendors document their formats. They hold one example of each kind of problem. Every value is fake and the addresses end in <code>.invalid</code>.</p>
+      <Downloads files={[{ file: "risky/panda-test-automation-anywhere-vendor.bot", label: "Download the risky bot" }, { file: "fixed/panda-test-automation-anywhere-vendor.bot", label: "Download the fixed bot" },
+        { file: "risky/panda-test-blue-prism-vendor.bpprocess", label: "Download the risky process" }, { file: "fixed/panda-test-blue-prism-vendor.bpprocess", label: "Download the fixed process" }]} />
+      <ol>
+        <li>Create a new application, choose <b>Automation Anywhere</b> and name it <code>Panda Test Automation Anywhere Vendor</code>. Choose the risky <code>.bot</code> file and scan.</li>
+        <li>Do the same with <b>Blue Prism</b> and the risky <code>.bpprocess</code> file, in an application named <code>Panda Test Blue Prism Vendor</code>.</li>
+      </ol>
+      <Callout kind="check" title="Check your result">The bot should show <b>10 findings</b>: 1 High, 6 Medium and 3 Low. The process should show <b>13 findings</b>: 1 High, 7 Medium and 5 Low. Each has a High for code that is <b>downloaded and run straight away</b>.</Callout>
+      <DataTable
+        head={["Rule", "What it found in the practice file", "Category"]}
+        rows={[
+          [<code>RPA-ACC-001</code>, <>The account <code>PANDA\jsmith</code> typed into the bot. A named person, not a service account.</>, "01 Account impersonation"],
+          [<code>RPA-ACT-001</code>, "A recursive delete in a script, and in Blue Prism a Windows registry action.", "02 Authorization misuse"],
+          [<code>RPA-DATA-001</code>, "A personal mailbox, plain FTP, and a file-sharing service as destinations.", "03 Data leakage"],
+          [<code>RPA-NET-002</code>, <>Certificate and SSL checks turned off (<code>verifySsl</code>, <code>useSsl</code>, <b>Use SSL</b>).</>, "04 Secure communication"],
+          [<code>RPA-CFG-001</code>, "A Try block that catches errors and does nothing; Blue Prism Recover and Resume with no alert.", "05 Misconfiguration"],
+          [<code>RPA-INJ-001</code>, <>A <code>$customer$</code> variable inside an SQL statement; a data item joined into SQL.</>, "06 Injection"],
+          [<code>RPA-DEP-001</code>, "A script that downloads code and runs it at once. High.", "07 Untrusted components"],
+          [<code>RPA-SEC-002</code>, "A Blue Prism password data item exposed as environment data.", "08 Secret handling"],
+          [<><code>RPA-GOV-001</code>, <code>002</code></>, "No description or owner; addresses of a staging and a development system.", "09 Asset management"],
+          [<code>RPA-LOG-001</code>, "A password written to a log, and Blue Prism logging switched off for a stage.", "10 Logging and monitoring"],
+        ]}
+      />
+      <p>Rescan with the fixed files, in the same applications. <b>Changes</b> should show <b>0 new, 10 fixed, 0 unchanged</b> for the bot and <b>0 new, 13 fixed, 0 unchanged</b> for the process. The fixed files use secure transfer, error handling that writes a log, a stored procedure instead of joined text, and a description with an owner.</p>
+      <Callout kind="warn" title="Made-up files">These rules follow the vendors' documentation but have not been checked on real exports. When you scan a real bot, read the findings with the same care as any others, and ask the developer if a name or layout looks unusual.</Callout>
 
       <Heading id="not-checked">What is not checked</Heading>
       <ul>
@@ -130,7 +158,7 @@ export default function Rpa() {
       </ul>
 
       <Callout kind="check" title="Check yourself">
-        <Question ask="A Blue Prism release shows no findings. What do you report?"><p>That the basic checks found nothing. Product-specific risks were not checked, so it still needs a review.</p></Question>
+        <Question ask="A Blue Prism release shows no findings. What do you report?"><p>That the checks found nothing. They have only been tried on made-up files, and some risks, such as which accounts run the bots, are control room settings, so it still needs a review.</p></Question>
         <Question ask="Auto-fix pinned one package. Why is the package finding still there?"><p>Another package uses <code>*</code>. Auto-fix does not choose a version for you.</p></Question>
         <Question ask="The password is now in an Excel configuration file that was not scanned. Is the problem fixed?"><p>No. It only moved to a place Falcon Scan does not read. Put secrets in a credential store.</p></Question>
       </Callout>

@@ -76,7 +76,7 @@ export default function ModelDrivenApps() {
       <ol start={4}>
       <li>Click <Key>▶ Scan</Key>, then <Key>Triage</Key>.</li>
       </ol>
-      <Callout kind="check" title="Check your result">You should see <b>25 findings</b>: 9 High, 11 Medium and 5 Low.</Callout>
+      <Callout kind="check" title="Check your result">You should see <b>26 findings</b>: 9 High, 11 Medium and 6 Low.</Callout>
       <Figure image="md-findings.png" alt="Twenty-five findings, with the role that can act on behalf of another user selected" />
 
       <Heading id="step-script">Step 2: investigate a password in JavaScript</Heading>
@@ -114,8 +114,9 @@ export default function ModelDrivenApps() {
       <li>Click <Key>▶ Scan</Key>, then <Key>Triage</Key>, then <Key>Changes</Key> in the bottom panel.</li>
       </ol>
       <Figure image="md-changes.png" alt="The Changes tab showing no new findings, 23 fixed and 2 unchanged" />
-      <Callout kind="check" title="Check your result"><b>0 new, 23 fixed, 2 unchanged.</b></Callout>
+      <Callout kind="check" title="Check your result"><b>0 new, 24 fixed, 2 unchanged.</b></Callout>
 
+      <p>A solution that still belongs to the environment's <b>default publisher</b> has no clear owner, so Falcon Scan notes it (<code>MD-GOV-001</code>). Create your own publisher and record the owner and purpose.</p>
       <Heading id="remaining">The two findings that remain</Heading>
       <DataTable
               head={["Finding", "Why it is still there", "What a reviewer does"]}

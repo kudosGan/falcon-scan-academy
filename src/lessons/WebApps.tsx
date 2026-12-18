@@ -48,6 +48,9 @@ export default function WebApps() {
       <p><b>Java</b> code (Spring and servlets) and Spring settings files (<code>application.properties</code> or <code>.yml</code>) are checked for the same kinds of problem, plus Spring Security settings such as CSRF turned off or every request allowed, and Actuator endpoints left open.</p>
       <p><b>PHP</b> code (plain PHP, Laravel and WordPress) and Blade templates are checked too, including files included because of the request, <code>unserialize()</code>, debug settings in <code>.env</code>, and Laravel routes that change data without sign-in.</p>
       <p><b>Go</b> code (net/http, Gin, Echo and chi) is checked for the same kinds of problem, including commands run through a shell, templates built from request data and tokens read without checking the signature.</p>
+      <p>In every one of these languages, Falcon Scan also looks for design and sign-in weaknesses: cookies that scripts can read, no limit on sign-in attempts, tokens that never expire, error details shown to users, errors silently ignored, whole requests saved into records (so a caller could make themselves an administrator), and uploads with no type or size checks.</p>
+      <p><b>JavaScript, TypeScript and C#</b> now get the same checks as the other languages, and Falcon Scan follows a request value through several copies and renames, not just one: unsafe object loading, file paths and redirects taken from the request, weak password hashing and tokens made with <code>Math.random()</code>, passwords in logs, CSRF turned off, XML with outside entities, and debug settings in <code>web.config</code> and <code>appsettings.json</code>.</p>
+      <p>Together these checks cover every category of the <b>OWASP Top 10 (2021)</b> for the six languages, which is why the web applications card says <b>Full</b>. Whether the design of an application is sound still needs a person: do a design review as well.</p>
       <Callout kind="warn" title="Ruby, Kotlin, Rust and other languages are not checked">When the scan sees program files in a language it cannot read, it reports that part of the application was not scanned. Do not treat those files as passed.</Callout>
 
       <Heading id="prepare">Prepare your own project</Heading>
@@ -71,7 +74,7 @@ export default function WebApps() {
         <li>When the scan finishes, click <Key>Triage</Key>.</li>
       </ol>
       <Figure image="web-dialog.png" alt="The Web application scan window with the Panda Test Web Shop source code chosen" />
-      <Callout kind="check" title="Check your result">You should see <b>15 findings</b>: 7 High, 6 Medium and 2 Low.</Callout>
+      <Callout kind="check" title="Check your result">You should see <b>16 findings</b>: 8 High, 6 Medium and 2 Low.</Callout>
       <Figure image="web-findings.png" alt="Fifteen findings from the Panda Test Web Shop, with a database query built from request input selected" />
 
       <Heading id="read">Read the findings in groups</Heading>
@@ -101,7 +104,7 @@ export default function WebApps() {
         <li>Choose <code>panda-test-web-shop-fixed.zip</code> and click <Key>Scan</Key>. The new code replaces the old code.</li>
         <li>Click <Key>Triage</Key>, then <Key>Changes</Key>.</li>
       </ol>
-      <Callout kind="check" title="Check your result"><b>0 new, 14 fixed, 1 unchanged.</b></Callout>
+      <Callout kind="check" title="Check your result"><b>0 new, 15 fixed, 1 unchanged.</b></Callout>
       <h3>Judge what remains</h3>
       <p>The finding that stays is <b>API action with no visible sign-in check</b> in the C# file. A comment says that sign-in is required for the whole application in another file. Falcon Scan reads one file at a time, so it cannot see that rule.</p>
       <p>A comment is not proof. On a real project, find the rule, check that it covers this action and requires the right role, and test that a visitor who is not signed in is refused. Only then mark the finding <b>Noise</b> and write what you checked. If you cannot confirm it, keep it open.</p>
@@ -211,7 +214,7 @@ export default function WebApps() {
         <li>Pages behind sign-in, other pages of a site, and attacks beyond the three safe probes</li>
         <li>Server settings that cannot be seen from outside</li>
       </ul>
-      <p>Say <b>"basic web code and website security checks"</b>. Do not call this a full vulnerability assessment.</p>
+      <p>Say <b>"web code and website checks against the OWASP Top 10 (2021)"</b>. Do not call this a penetration test, and keep other evidence for what a scan cannot show: the design review, and anything that happens only when the application runs.</p>
 
       <Callout kind="check" title="Check yourself">
         <Question ask="The code scan shows no WEB-BD findings. Can you say there is no backdoor?"><p>No. You can only say these checks found no sign of one in the files they read.</p></Question>
